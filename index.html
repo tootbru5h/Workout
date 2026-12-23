@@ -1989,7 +1989,24 @@ html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:non
   function toggleCard(card){
     var key = card.getAttribute('data-open'), on = !OPEN[key];
     if(on) OPEN[key] = true; else delete OPEN[key];
-    card.classList.toggle('open', on); card.setAttribute('aria-expanded', String(on));
+    card.setAttribute('aria-expanded', String(on));
+    var m = card.querySelector('.c-more');
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!m || !m.animate || calm){ card.classList.toggle('open', on); return; }
+    if(m._anim){ m._anim.cancel(); m._anim = null; }
+    var shut = {height:'0px', opacity:0, marginTop:'0px', paddingTop:'0px'};
+    if(on) card.classList.add('open');
+    var cs = getComputedStyle(m);
+    var full = {height:m.scrollHeight + 'px', opacity:1, marginTop:cs.marginTop, paddingTop:cs.paddingTop};
+    if(!on){ full.height = m.offsetHeight + 'px'; }
+    m.style.overflow = 'hidden';
+    var a = m.animate(on ? [shut, full] : [full, shut], {duration:on ? 460 : 380, easing:'cubic-bezier(.32,.72,0,1)', fill:'forwards'});
+    m._anim = a;
+    a.onfinish = function(){
+      if(m._anim !== a) return;
+      m._anim = null; a.cancel(); m.style.overflow = '';
+      if(!on) card.classList.remove('open');
+    };
   }
   planEl.addEventListener('keydown', function(e){
     if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-open]')){ e.preventDefault(); toggleCard(e.target); }
