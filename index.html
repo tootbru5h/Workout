@@ -487,6 +487,15 @@ html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:non
 
 .mtog,.top .mtog{border-radius:999px!important}
 .mtog button,.top .mtog button{border-radius:999px!important}
+/* True black background, darker grays, full-bleed on phones */
+:root:root{--bg:#000;--canvas:#000;--field:#151515;--field-hover:#1f1f1f;--chip:#151515;--line:#141414;--line-strong:#2a2a2a;--band:#000;--row-hover:#0b0b0b;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.055);--card-h:rgba(255,255,255,.085);--gfill:rgba(255,255,255,.08)}
+html,body{background:#000!important}
+@media (max-width:640px){
+:root:root{padding-bottom:0!important}
+.app{padding:0!important}
+.sheet{border-radius:0!important}
+.scroll{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important}
+}
 </style>
 </head>
 <body>
