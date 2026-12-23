@@ -455,7 +455,6 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .top .sbtn:hover,.top .addb:hover,.player .sbtn:hover{filter:brightness(1.2)}
 .sbtn[aria-pressed="true"]{background:var(--gact)}
 .player{background:rgba(24,24,24,.6);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:0;box-shadow:var(--gedge)}
-@media(hover:hover) and (pointer:fine){[data-mag]>svg,[data-mag]>span{translate:var(--mx,0px) var(--my,0px);transition:translate .7s cubic-bezier(.16,1,.3,1)}}
 
 /* Smoother open and close for the settings popup, exercise library and their scrim */
 .pop{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px) scale(.98);transform-origin:top right;transition:opacity .22s cubic-bezier(.32,.72,0,1),transform .42s cubic-bezier(.32,.72,0,1),visibility 0s linear .42s}
@@ -470,10 +469,7 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .phead .sbtn svg,.libtop .sbtn svg{width:18px;height:18px}
 
 /* Firmer feel: tiny, damped movement and a quick, tight press */
-[data-mag]>svg,[data-mag]>span{transition:translate .35s cubic-bezier(.2,.8,.2,1)!important}
-.sbtn,.addb,.chip,.tab,.mtog button{transition:background-color .22s cubic-bezier(.2,.8,.2,1),color .22s cubic-bezier(.2,.8,.2,1),transform .16s cubic-bezier(.2,.8,.2,1),filter .2s ease}
-.sbtn:active,.addb:active,.chip:active{transform:scale(.97)}
-.tab:active,.mtog button:active{transform:scale(.985)}
+
 .tab,.mtog button{translate:none!important}
 .tab>*,.mtog button>*{translate:none!important}
 
@@ -487,6 +483,7 @@ html,body{overscroll-behavior:none}
 .scroll{overflow-x:hidden;overscroll-behavior:none}
 .hdr,.hdr *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 button,.tab,.chip,.mtog{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:none!important;cursor:pointer!important}
 </style>
 </head>
 <body>
