@@ -39,8 +39,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     if (!b || b.disabled) return;
     if (!b.hasAttribute('data-mag')) b.setAttribute('data-mag', '');
     const r = b.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-    b.style.setProperty('--mx', (Math.tanh(dx * .6) * 2).toFixed(2) + 'px');
-    b.style.setProperty('--my', (Math.tanh(dy * .6) * 2).toFixed(2) + 'px');
+    b.style.setProperty('--mx', (Math.tanh(dx * .4) * 1).toFixed(2) + 'px');
+    b.style.setProperty('--my', (Math.tanh(dy * .4) * 1).toFixed(2) + 'px');
   }, { passive: true, capture: true });
   document.documentElement.addEventListener('mouseleave', () => { reset(cur); cur = null; });
 }

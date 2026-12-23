@@ -469,6 +469,14 @@ html.lg-on .top .mtog,html.lg-on .top .addb,html.lg-on .top .sbtn,html.lg-on .pl
 @media (prefers-reduced-motion:reduce){.pop,.pop.on,.popscrim,.popscrim.on{transition:none}}
 .phead .sbtn,.libtop .sbtn{width:40px;height:40px}
 .phead .sbtn svg,.libtop .sbtn svg{width:18px;height:18px}
+
+/* Firmer feel: tiny, damped movement and a quick, tight press */
+[data-mag]>svg,[data-mag]>span{transition:translate .35s cubic-bezier(.2,.8,.2,1)!important}
+.sbtn,.addb,.chip,.tab,.mtog button{transition:background-color .22s cubic-bezier(.2,.8,.2,1),color .22s cubic-bezier(.2,.8,.2,1),transform .16s cubic-bezier(.2,.8,.2,1),filter .2s ease}
+.sbtn:active,.addb:active,.chip:active{transform:scale(.97)}
+.tab:active,.mtog button:active{transform:scale(.985)}
+.tab,.mtog button{translate:none!important}
+.tab>*,.mtog button>*{translate:none!important}
 </style>
 </head>
 <body>
