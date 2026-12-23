@@ -443,10 +443,9 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .ztip{font-size:19px;padding:14px 16px;border-radius:14px}
 }
 
-/* Liquid glass: the exact dark-mode button recipe from the Notes app */
-:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.09) 100%);--gin:inset 0 0 0 .5px rgba(255,255,255,.09),inset 0 .5px 0 0 rgba(255,255,255,.16);--gout:0 2px 10px rgba(0,0,0,.25);--gedge:var(--gin),var(--gout);--gact:rgba(255,255,255,.13)}
-.top .mtog,.top .addb,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.libtop .sbtn,.libacts .addb,.phead .sbtn,.sec .sacts .addb,.sec .sacts .sbtn{background:var(--gfill);box-shadow:var(--gedge);border:0;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
-html.lg-on .top .mtog,html.lg-on .top .addb,html.lg-on .top .sbtn,html.lg-on .player .sbtn{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Notes dark buttons as they actually look: flat soft gray, one hairline, no blur, no shadow */
+:root{--gfill:rgba(255,255,255,.1);--gedge:inset 0 0 0 .5px rgba(255,255,255,.08);--gact:rgba(255,255,255,.16)}
+.top .mtog,.top .addb,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.libtop .sbtn,.libacts .addb,.phead .sbtn,.sec .sacts .addb,.sec .sacts .sbtn{background:var(--gfill);box-shadow:var(--gedge);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top .acts .sbtn,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.phead .sbtn,.libtop .sbtn,.sec .sacts .sbtn,.r .sbtn,.lrow .sbtn{border-radius:50%!important}
 .top .acts .sbtn{width:40px;height:40px}
 .top .acts .addb{height:40px;padding:0 16px}
@@ -477,6 +476,17 @@ html.lg-on .top .mtog,html.lg-on .top .addb,html.lg-on .top .sbtn,html.lg-on .pl
 .tab:active,.mtog button:active{transform:scale(.985)}
 .tab,.mtog button{translate:none!important}
 .tab>*,.mtog button>*{translate:none!important}
+
+.top .mtog,.bar .tabs,#tabs{background:rgba(255,255,255,.07);box-shadow:var(--gedge);-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+.top .mtog button[aria-pressed="true"],.tab[aria-pressed="true"]{background:var(--gact);box-shadow:none}
+.sbtn:hover,.addb:hover,.chip:hover,.r .sbtn:hover,.lrow .sbtn:hover{filter:none;background:rgba(255,255,255,.15)}
+.sbtn:active,.addb:active,.chip:active{filter:none;background:rgba(255,255,255,.2)}
+
+/* Resistance: the header, tabs and buttons cannot be dragged, selected or rubber-banded */
+html,body{overscroll-behavior:none}
+.scroll{overflow-x:hidden;overscroll-behavior:none}
+.hdr,.hdr *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+button,.tab,.chip,.mtog{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -2083,7 +2093,7 @@ html.lg-on .top .mtog,html.lg-on .top .addb,html.lg-on .top .sbtn,html.lg-on .pl
     }, {passive:true});
   })();
 </script>
-<script type="module" src="js/lg.js"></script>
+<script src="js/lg.js"></script>
 </body>
 </html>
 
