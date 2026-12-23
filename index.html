@@ -443,16 +443,14 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .ztip{font-size:19px;padding:14px 16px;border-radius:14px}
 }
 
-/* Liquid glass, matched to the Notes dark look: soft gray fill, no borders */
-:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.09) 100%);--gedge:inset 0 .5px 0 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.25);--gact:rgba(255,255,255,.16)}
-.top .mtog,.top .addb,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.libtop .sbtn,.libacts .addb,.phead .sbtn{background:var(--gfill);box-shadow:var(--gedge);border:0;-webkit-backdrop-filter:blur(12px) saturate(190%);backdrop-filter:blur(12px) saturate(190%)}
+/* Liquid glass: the exact dark-mode button recipe from the Notes app */
+:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.09) 100%);--gin:inset 0 0 0 .5px rgba(255,255,255,.09),inset 0 .5px 0 0 rgba(255,255,255,.16);--gout:0 2px 10px rgba(0,0,0,.25);--gedge:var(--gin),var(--gout);--gact:rgba(255,255,255,.13)}
+.top .mtog,.top .addb,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.libtop .sbtn,.libacts .addb,.phead .sbtn,.sec .sacts .addb,.sec .sacts .sbtn{background:var(--gfill);box-shadow:var(--gedge);border:0;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 html.lg-on .top .mtog,html.lg-on .top .addb,html.lg-on .top .sbtn,html.lg-on .player .sbtn{-webkit-backdrop-filter:none;backdrop-filter:none}
 .top .acts .sbtn,.top .sbtn,.player .sbtn,.zoom .sbtn,.zfb .sbtn,.phead .sbtn,.libtop .sbtn,.sec .sacts .sbtn,.r .sbtn,.lrow .sbtn{border-radius:50%!important}
 .top .acts .sbtn{width:40px;height:40px}
 .top .acts .addb{height:40px;padding:0 16px}
 .top .addb,.sec .sacts .addb{border-radius:999px!important}
-.sec .sacts .addb,.sec .sacts .sbtn{background:var(--gfill);box-shadow:var(--gedge)}
-.top .addb,.top .mtog{border-radius:999px}
 .top .mtog button{border-radius:999px;background:none;box-shadow:none}
 .top .mtog button[aria-pressed="true"]{background:var(--gact);box-shadow:none;color:var(--ink)}
 .top .sbtn:hover,.top .addb:hover,.player .sbtn:hover{filter:brightness(1.2)}

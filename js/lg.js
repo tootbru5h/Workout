@@ -1,9 +1,9 @@
 /* Glass lens (liquidglass.dev, MIT) on the planner's static controls, plus the hover lean from the Notes app. */
 import { createGlass, engine } from './liquid-glass.js';
 const SEL = '.top .mtog, .top .addb, .top .sbtn, .player .sbtn';
-const FALLBACK = 'blur(12px) saturate(190%) brightness(1.04)';
+const FALLBACK = 'blur(22px) saturate(150%)';
 const PLAIN = engine !== 'blink' || /[?&]lg=plain/.test(location.search);
-const OPT = { refraction: 9, bezel: 0.45, curvature: 3, ior: 1.5, blur: 3, specular: 0, specularWidth: 1 };
+const OPT = { refraction: 9, bezel: 0.45, curvature: 3, ior: 1.5, blur: 3, specular: 0.25, specularWidth: 1.5 };
 const done = new WeakSet();
 function radiusOf(el) {
   const w = el.offsetWidth, h = el.offsetHeight, v = getComputedStyle(el).borderTopLeftRadius || '0';
