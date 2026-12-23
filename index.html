@@ -485,36 +485,6 @@ html,body{overscroll-behavior:none}
 button,.tab,.chip,.mtog{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:none!important;cursor:pointer!important}
 
-/* Every button is the Notes "New note" button: 40px circle (pill when it has text), same gradient fill, hairline, shadow and blur */
-:root{--nb-fill:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.09) 100%);--nb-edge:inset 0 0 0 .5px rgba(255,255,255,.09),inset 0 .5px 0 0 rgba(255,255,255,.16),0 2px 10px rgba(0,0,0,.25);--nb-on:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.2) 100%)}
-.sbtn,.addb,.chip,.mtog,.tabs,.mtog button,.tab,.zctl .zpct{border:0!important;color:#f2f2f4}
-.sbtn,.addb,.chip{background:var(--nb-fill)!important;box-shadow:var(--nb-edge)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important;transition:background .2025s cubic-bezier(.32,.72,0,1),opacity .2025s cubic-bezier(.32,.72,0,1),transform .2025s cubic-bezier(.32,.72,0,1)}
-.sbtn{width:40px!important;height:40px!important;min-width:40px;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center}
-.sbtn svg{width:23px!important;height:23px!important;stroke-width:1.5}
-.zoom .sbtn,.player .sbtn{width:52px!important;height:52px!important}
-.addb,.chip{height:40px!important;padding:0 16px!important;border-radius:999px!important}
-.chip{height:36px!important;padding:0 14px!important}
-.chip.star{width:36px;padding:0!important}
-.mtog,.tabs{background:var(--nb-fill)!important;box-shadow:var(--nb-edge)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important;border-radius:999px!important;padding:4px!important}
-.mtog button,.tab{background:none!important;box-shadow:none!important;border-radius:999px!important;height:32px;transition:background .2025s cubic-bezier(.32,.72,0,1)}
-.mtog button{width:46px!important;height:32px!important}
-.mtog button[aria-pressed="true"],.tab[aria-pressed="true"]{background:rgba(255,255,255,.16)!important}
-.sbtn[aria-pressed="true"],.sbtn[aria-expanded="true"],.addb[aria-expanded="true"],.chip[aria-pressed="true"]{background:var(--nb-on)!important}
-.sbtn:hover,.addb:hover,.chip:hover{filter:none}
-.sbtn:disabled{opacity:.35}
-.c-act{grid-template-columns:repeat(3,40px)!important;gap:8px!important}
-.r:not(.th) .c-fb{gap:8px!important}
-.r:not(.th) .c-act>.sbtn[data-swap]{margin:0!important}
-.r,.th{grid-template-columns:152px minmax(200px,1fr) 120px 64px 140px!important}
-@media (max-width:640px){
-.r,.th{grid-template-columns:revert-layer!important}
-.r:not(.th){grid-template-columns:112px minmax(0,1fr) auto!important;column-gap:12px!important}
-.r:not(.th) .sbtn{width:34px!important;height:34px!important;min-width:34px}
-.r:not(.th) .sbtn svg{width:19px!important;height:19px!important}
-.r:not(.th) .c-fb{gap:6px!important}
-.r:not(.th)>*{min-width:0}
-}
-.sbtn,.r:not(.th) .c-act>.sbtn[data-swap]{color:#f2f2f4!important}
 </style>
 </head>
 <body>
