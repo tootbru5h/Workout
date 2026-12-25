@@ -955,6 +955,18 @@ html,body{background:#000!important}
   LIB["wy4d"].push(Y("Chair forearm fold","Chair forearm fold","5 slow breaths","Upper back","Stand facing a chair, forearms on the seat and forehead resting on them. Soften the knees, let the chest and shoulders sink toward the floor."));
   LIB["cy3b"].push(Y("Chair shoulder opener","Chair shoulder opener","5 slow breaths","Upper back","Forearms on the seat, walk the feet back into a long diagonal. Hips back, head between the arms, press the chest gently down."));
   LIB["cy3b"].push(Y("Chair forearm fold","Chair forearm fold","5 slow breaths","Upper back","Stand facing a chair, forearms on the seat and forehead resting on them. Soften the knees, let the chest and shoulders sink toward the floor."));
+  LIB["wy3b"].push(Y("Lizard pose","","5 breaths per side","Hips","From a low lunge, bring both hands inside the front foot. Keep the back knee down and sink the hips gently. Stay long through the spine."));
+  LIB["wy3a"].push(Y("Warrior II","","4 breaths per side","Legs","Step the feet wide, front knee bent over the ankle. Reach the arms long, shoulders down, gaze over the front hand."));
+  LIB["wy3e"].push(Y("Garland pose","","5 slow breaths","Hips","Squat low with the feet wide and toes turned out. Press the elbows into the knees and lift the chest. Put a cushion under the heels if they lift."));
+  LIB["wy2c"].push(Y("Garland pose","","5 slow breaths","Hips","Squat low with the feet wide and toes turned out. Press the elbows into the knees and lift the chest. Put a cushion under the heels if they lift."));
+  LIB["wy2d"].push(Y("Pigeon pose","","5 breaths per side","Glutes","From all fours, slide one knee forward behind the wrist and stretch the other leg back. Fold forward over a cushion if the hip is tight. Stop if the knee complains."));
+  LIB["wy4e"].push(Y("Sphinx pose","","6 slow breaths","Upper back","Lie on your belly, forearms down, elbows under the shoulders. Lift the chest gently and draw the shoulder blades back and down. Keep the neck long."));
+  LIB["wy4e"].push(Y("Cobra pose","","5 slow breaths","Back","Lie on your belly, hands under the shoulders. Press gently to lift the chest, elbows soft, shoulders away from the ears. Keep the lower body relaxed."));
+  LIB["cy2b"].push(Y("Lizard pose","","45 sec per side","Hips","From a low lunge, bring both hands inside the front foot. Keep the back knee down and sink the hips gently. Stay long through the spine."));
+  LIB["cy2a"].push(Y("Pigeon pose","","45 sec per side","Glutes","From all fours, slide one knee forward behind the wrist and stretch the other leg back. Fold forward over a cushion if the hip is tight. Stop if the knee complains."));
+  LIB["cy1b"].push(Y("Happy baby","","45 sec","Hips","Lie on your back and hold the outsides of the feet or shins, knees wide. Let the lower back soften toward the floor and rock gently."));
+  LIB["cy2e"].push(Y("Happy baby","","45 sec","Hips","Lie on your back and hold the outsides of the feet or shins, knees wide. Let the lower back soften toward the floor and rock gently."));
+  LIB["cy3b"].push(Y("Sphinx pose","","45 sec","Upper back","Lie on your belly, forearms down, elbows under the shoulders. Lift the chest gently and draw the shoulder blades back and down. Keep the neck long."));
   LIB["d1s1"].push(S("Barbell back squat","Barbell Squat","6-8","Legs","Bar on the upper back, sit between the hips, chest tall."));
   LIB["d1s1"].push(S("Front barbell squat","Front Barbell Squat","6-8","Legs","Bar on the front shoulders, elbows high, stay upright."));
   LIB["d1s1"].push(S("Wide-stance barbell squat","Wide Stance Barbell Squat","6-8","Legs","Toes slightly out, knees track over the toes."));
@@ -1805,21 +1817,53 @@ html,body{background:#000!important}
 
   /* play clips one after another. A stale token means the step changed, so the old chain stops. */
   var SPR = {"baby-cobra":[0.25,12.943],"cat-cow-flow":[13.193,25.972],"downward-dog-pedal":[26.222,37.913],"greet-afternoon":[38.163,39.315],"greet-evening":[39.565,40.546],"greet-morning":[40.796,41.799],"half-sun-salutation":[42.049,57.089],"low-lunge-reach":[57.339,69.008],"plank-to-rest-flow":[69.258,79.711],"switch-sides-2":[79.961,83.844],"switch-sides-3":[84.094,88.339],"switch-sides-4":[88.589,92.109],"tip-baby-cobra":[92.359,97.33],"tip-behind-the-head-chest-stretch":[97.58,103.831],"tip-bodyweight-squat":[104.081,109.265],"tip-cat-cow-flow":[109.515,114.912],"tip-cat-cow":[115.162,120.922],"tip-chair-upper-body-stretch":[121.172,126.569],"tip-child-s-pose":[126.819,133.113],"tip-chin-tuck-stretch":[133.363,138.781],"tip-downward-dog-pedal":[139.031,144.365],"tip-elbows-back":[144.615,149.436],"tip-figure-four-stretch":[149.686,155.467],"tip-glute-bridge":[155.717,159.877],"tip-half-sun-salutation":[160.127,165.674],"tip-hamstring-hinge":[165.924,171.044],"tip-kneeling-hip-flexor-stretch":[171.294,177.523],"tip-leg-up-hamstring-stretch":[177.773,182.829],"tip-low-lunge-reach":[183.079,188.391],"tip-middle-back-stretch":[188.641,194.145],"tip-pelvic-tilt-bridge":[194.395,198.982],"tip-plank-to-rest-flow":[199.232,205.248],"tip-runner-s-stretch":[205.498,210.661],"tip-seated-spinal-twist":[210.911,215.113],"tip-shoulder-shrugs":[215.363,219.758],"tip-side-neck-stretch":[220.008,225.171],"tip-sit-squat":[225.421,230.391],"tip-standing-quad-stretch":[230.641,235.399],"tip-superman-lift":[235.649,240.299],"tip-triceps-stretch":[240.549,245.051],"tip-upper-back-stretch":[245.301,250.271],"tip-wall-chest-opener":[250.521,254.724],"tip-world-s-greatest-stretch":[254.974,260.819]};
+  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569]};
+  var CLIPTXT = {};
+  function ttsVoice(){
+    try{
+      var vs = speechSynthesis.getVoices() || [], i, v;
+      var pref = [/samantha|karen|serena|moira|ava|allison|google uk english female|google us english/i, /female/i];
+      for(i = 0; i < pref.length; i++){ v = vs.filter(function(x){ return /^en/i.test(x.lang) && pref[i].test(x.name); })[0]; if(v) return v; }
+      return vs.filter(function(x){ return /^en/i.test(x.lang); })[0] || null;
+    }catch(e){ return null; }
+  }
+  function ttsPrime(){ try{ if(window.speechSynthesis){ speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }catch(e){} }
+  function ttsStop(){ try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
+  function ttsSpeak(text, onend){
+    try{
+      if(!window.speechSynthesis || !text) return false;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text), v = ttsVoice();
+      if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = 0.92; u.pitch = 1.05;
+      var fired = false, end = function(){ if(fired) return; fired = true; onend(); };
+      u.onend = end; u.onerror = end;
+      speechSynthesis.speak(u);
+      setTimeout(end, 3000 + text.length * 110);
+      return true;
+    }catch(e){ return false; }
+  }
   function playClips(list, token, done){
     if(!list.length || token !== G.token){ if(token === G.token && done) done(); return; }
     var finished = false;
     var next = function(){ if(finished) return; finished = true; audio.ontimeupdate = null; playClips(list.slice(1), token, done); };
-    var fail = function(){ G.noSound = true; showG(); next(); };
+    var fail = function(){
+      if(finished) return;
+      if(token !== G.token) return;
+      var tx = CLIPTXT[list[0]];
+      if(tx && ttsSpeak(tx, function(){ if(token === G.token) next(); })){ audio.ontimeupdate = null; return; }
+      G.noSound = true; showG(); next();
+    };
     audio.onended = next; audio.onerror = fail; audio.ontimeupdate = null;
-    var sp = SPR[list[0]];
+    var sp = SPR[list[0]] || SPR2[list[0]], sfile = SPR[list[0]] ? 'extra' : 'extra2';
     if(sp){
       var go = function(){
         try{ audio.currentTime = sp[0]; }catch(e){}
         audio.ontimeupdate = function(){ if(token !== G.token){ audio.ontimeupdate = null; return; } if(audio.currentTime >= sp[1]){ audio.ontimeupdate = null; audio.pause(); next(); } };
         var pr = audio.play(); if(pr && pr.catch) pr.catch(fail);
       };
-      if(audio.getAttribute('data-src') === 'extra' && audio.readyState >= 1) go();
-      else { audio.setAttribute('data-src', 'extra'); audio.onloadedmetadata = function(){ audio.onloadedmetadata = null; if(!finished && token === G.token) go(); }; audio.src = 'audio/extra.mp3'; audio.load(); }
+      if(audio.getAttribute('data-src') === sfile && audio.readyState >= 1) go();
+      else { audio.setAttribute('data-src', sfile); audio.onloadedmetadata = function(){ audio.onloadedmetadata = null; if(!finished && token === G.token) go(); }; audio.src = 'audio/' + sfile + '.mp3'; audio.load(); }
       return;
     }
     audio.removeAttribute('data-src');
@@ -1831,12 +1875,22 @@ html,body{background:#000!important}
     var d = state.day, P = DAYS[d], B = build(d), q = [], tn = slug(P.title);
     var gw = greetWord(), yg = P.mode === 'yoga';
     q.push({kind:'intro', label:P.title, name:'Getting ready', info:{intro:true, name:'Good ' + gw, sub:'Let\u2019s begin our ' + (yg ? (P.title === 'Warm-up' ? 'yoga warm-up' : 'cool-down') : 'workout'), cue:(INTROTXT[tn] || '').replace(/^[^.]*\.\s*/, '')}, lead:0, hold:6, pre:[], clips:['greet-' + gw, 'intro-' + tn]});
+    CLIPTXT = {};
+    CLIPTXT['greet-' + gw] = 'Good ' + gw + '.';
+    CLIPTXT['intro-' + tn] = INTROTXT[tn] || '';
+    CLIPTXT['end-' + tn] = 'Thank you for joining me.';
+    SWITCHES.forEach(function(s){ CLIPTXT[s.c] = s.t; });
+    CLIPTXT['halfway-1'] = 'You are halfway there. Keep breathing, and keep it easy. You are doing great.';
+    CLIPTXT['halfway-2'] = 'Halfway through. Nice work. Stay with your breath.';
     var n = B.rows.length, k = 0;
     P.secs.forEach(function(sc){
       var items = B.rows.filter(function(r){ return r.s.sec === sc.k; });
       items.forEach(function(r, j){
         k++;
         var ex = r.ex;
+        CLIPTXT[slug(ex.n)] = ex.n + '. ' + (ex.cue || '');
+        if(TIPS[ex.n]) CLIPTXT['tip-' + slug(ex.n)] = TIPS[ex.n];
+        if(j === 0) CLIPTXT['sec-' + slug(sc.name)] = sc.name + '.';
         q.push({kind:'move', label:'Move ' + k + ' of ' + n + ' · ' + sc.name, name:ex.n,
           info:{slug:ex.db ? slug(ex.db) : '', name:ex.n, cue:ex.cue, url:vurl(ex), slot:r.s.id, d:d}, tip:TIPS[ex.n] || '',
           lead:LEAD, hold:Math.max(25, Math.round(r.min * 60) - LEAD),
@@ -1844,6 +1898,11 @@ html,body{background:#000!important}
           pre:j === 0 ? ['sec-' + slug(sc.name)] : [], clips:[slug(ex.n)]});
       });
     });
+    var tot = 0, moves = q.filter(function(s){ return s.kind === 'move'; });
+    moves.forEach(function(s){ tot += s.lead + s.hold; });
+    var acc = 0, hi = -1;
+    moves.forEach(function(s, ix){ if(hi < 0 && ix > 0 && acc >= tot / 2) hi = ix; acc += s.lead + s.hold; });
+    if(hi > 0){ var hs = moves[hi]; hs.halfway = true; hs.pre = ['halfway-' + (1 + hi % 2)].concat(hs.pre); }
     q.push({kind:'end', label:'Done', name:'Thank you for joining me', info:{name:'All done', cue:'Thank you for joining me.'}, lead:0, hold:0, pre:[], clips:['end-' + tn]});
     return q;
   }
@@ -1877,11 +1936,12 @@ html,body{background:#000!important}
   function startStep(i){
     clearInterval(G.timer); clearTimeout(G.timer);
     G.token++; var tok = G.token;
-    audio.pause();
+    audio.pause(); ttsStop();
     G.i = i; var st = G.q[i];
     if(!st){ stopGuide(); return; }
     G.paused = false;
     if(G.zoom) showZoom(st.info);
+    if(st.halfway) setTip('Halfway there. Keep going.');
     if(st.lead){
       G.phase = 'lead'; G.left = st.lead; G.spoken = false;
       playClips(st.pre, tok, function(){ if(G.on && G.token === tok) G.spoken = true; });
@@ -1902,6 +1962,7 @@ html,body{background:#000!important}
     showG();
   }
   function startGuide(){
+    ttsPrime();
     G.q = buildQueue(); G.planIdx = state.day; G.paused = false; G.on = true; G.noSound = false; G.zoom = true;
     player.classList.add('on'); document.body.classList.add('playing');
     try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ G.wake = l; }, function(){}); }catch(e){}
@@ -1909,7 +1970,7 @@ html,body{background:#000!important}
   }
   function stopGuide(){
     G.on = false; G.token++; clearInterval(G.timer); clearTimeout(G.timer);
-    audio.pause();
+    audio.pause(); ttsStop();
     player.classList.remove('on'); document.body.classList.remove('playing');
     closeZoom();
     try{ if(G.wake){ G.wake.release(); G.wake = null; } }catch(e){}
@@ -1922,6 +1983,7 @@ html,body{background:#000!important}
   document.getElementById('pPause').addEventListener('click', function(){
     if(!G.on) return;
     G.paused = !G.paused;
+    try{ if(window.speechSynthesis && speechSynthesis.speaking){ if(G.paused) speechSynthesis.pause(); else speechSynthesis.resume(); } }catch(e){}
     if(G.paused) audio.pause(); else if(audio.src && !audio.ended) { var pr = audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
     showG();
   });
