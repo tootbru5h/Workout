@@ -497,6 +497,17 @@ html,body{background:#000!important}
 .scroll{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important}
 }
 .sec{margin-top:16px!important;margin-bottom:10px!important}
+
+/* fullscreen photo viewer: truly full screen, photo fitted (never stretched) */
+.zoom,.zoom.on{padding:0!important;background:#000}
+.zoom .zbox{width:100%!important;max-width:none!important;height:100%;border-radius:0!important;display:flex;flex-direction:column;background:#000}
+.zoom .zimg{flex:1 1 auto;min-height:0;aspect-ratio:auto!important;height:auto!important;background:#000}
+.zoom .zimg img{object-fit:contain!important}
+.zoom .zcap{flex:none;background:var(--bg);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.zoom .zbox.zintro{justify-content:center;align-items:flex-start;background:var(--bg)}
+.zoom .zbox.zintro .zcap{padding-bottom:30px}
+.playing .zoom{padding-bottom:104px!important}
+@media (min-width:700px){.playing .zoom{padding-bottom:150px!important}}
 </style>
 </head>
 <body>
@@ -1759,7 +1770,7 @@ html,body{background:#000!important}
   /* enlarged photo. Shown on tap, and kept in step with the voice guide while it plays. */
   var zoomEl = document.getElementById('zoom'), Z = {info:null};
   function zoomHtml(info){
-    if(info.intro) return '<div class="zbox zintro"><div class="zcap"><b>' + esc(info.name) + '</b><em>' + esc(info.sub) + '</em><span>' + esc(info.cue) + '</span></div></div>';
+    if(info.intro) return '<div class="zbox zintro"><div class="zcap"><b>' + esc(info.name) + '</b><em>' + esc(info.sub) + '</em></div></div>';
     var k = info.slug ? (IMGS[info.slug] || 0) : 0;
     var imgs = k ? '<img src="' + IMGSRC(info.slug,0) + '" alt="' + esc(info.name) + '">' + (k > 1 ? '<img class="b" src="' + IMGSRC(info.slug,1) + '" alt="">' : '') : '<div class="ph">' + ICON + '</div>';
     var link = info.url ? '<a class="play" target="_blank" rel="noopener noreferrer" href="' + info.url + '" aria-label="Watch ' + esc(info.name) + ' video" title="Watch video">' + PLAY + '</a>' : '';
@@ -1836,7 +1847,7 @@ html,body{background:#000!important}
 
   /* play clips one after another. A stale token means the step changed, so the old chain stops. */
   var SPR = {"baby-cobra":[0.25,12.943],"cat-cow-flow":[13.193,25.972],"downward-dog-pedal":[26.222,37.913],"greet-afternoon":[38.163,39.315],"greet-evening":[39.565,40.546],"greet-morning":[40.796,41.799],"half-sun-salutation":[42.049,57.089],"low-lunge-reach":[57.339,69.008],"plank-to-rest-flow":[69.258,79.711],"switch-sides-2":[79.961,83.844],"switch-sides-3":[84.094,88.339],"switch-sides-4":[88.589,92.109],"tip-baby-cobra":[92.359,97.33],"tip-behind-the-head-chest-stretch":[97.58,103.831],"tip-bodyweight-squat":[104.081,109.265],"tip-cat-cow-flow":[109.515,114.912],"tip-cat-cow":[115.162,120.922],"tip-chair-upper-body-stretch":[121.172,126.569],"tip-child-s-pose":[126.819,133.113],"tip-chin-tuck-stretch":[133.363,138.781],"tip-downward-dog-pedal":[139.031,144.365],"tip-elbows-back":[144.615,149.436],"tip-figure-four-stretch":[149.686,155.467],"tip-glute-bridge":[155.717,159.877],"tip-half-sun-salutation":[160.127,165.674],"tip-hamstring-hinge":[165.924,171.044],"tip-kneeling-hip-flexor-stretch":[171.294,177.523],"tip-leg-up-hamstring-stretch":[177.773,182.829],"tip-low-lunge-reach":[183.079,188.391],"tip-middle-back-stretch":[188.641,194.145],"tip-pelvic-tilt-bridge":[194.395,198.982],"tip-plank-to-rest-flow":[199.232,205.248],"tip-runner-s-stretch":[205.498,210.661],"tip-seated-spinal-twist":[210.911,215.113],"tip-shoulder-shrugs":[215.363,219.758],"tip-side-neck-stretch":[220.008,225.171],"tip-sit-squat":[225.421,230.391],"tip-standing-quad-stretch":[230.641,235.399],"tip-superman-lift":[235.649,240.299],"tip-triceps-stretch":[240.549,245.051],"tip-upper-back-stretch":[245.301,250.271],"tip-wall-chest-opener":[250.521,254.724],"tip-world-s-greatest-stretch":[254.974,260.819]};
-  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569], "diaphragmatic-breathing": [175.819, 188.107], "chin-nods": [188.357, 196.591], "thoracic-extension-over-a-towel": [196.841, 208.532], "chair-thoracic-extension": [208.782, 219.193], "open-book-rotation": [219.443, 231.667], "thread-the-needle": [231.917, 241.73], "levator-scapulae-stretch": [241.98, 255.569], "gentle-neck-turns": [255.819, 266.913], "upper-neck-release": [267.163, 276.891], "doorway-chest-stretch": [277.141, 288.234], "lying-chin-tuck": [288.484, 300.025], "wall-chin-tuck": [300.275, 310.921], "wall-angels": [311.171, 321.795], "shoulder-blade-squeeze": [322.045, 332.37], "prone-y-raise": [332.62, 343.564], "intro-neck-relief": [343.814, 353.03], "end-neck-relief": [353.28, 358.891]};
+  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569], "diaphragmatic-breathing": [175.819, 188.107], "chin-nods": [188.357, 196.591], "thoracic-extension-over-a-towel": [196.841, 208.532], "chair-thoracic-extension": [208.782, 219.193], "open-book-rotation": [219.443, 231.667], "thread-the-needle": [231.917, 241.73], "levator-scapulae-stretch": [241.98, 255.569], "gentle-neck-turns": [255.819, 266.913], "upper-neck-release": [267.163, 276.891], "doorway-chest-stretch": [277.141, 288.234], "lying-chin-tuck": [288.484, 300.025], "wall-chin-tuck": [300.275, 310.921], "wall-angels": [311.171, 321.795], "shoulder-blade-squeeze": [322.045, 332.37], "prone-y-raise": [332.62, 343.564], "intro-neck-relief": [343.814, 353.03], "end-neck-relief": [353.28, 358.891], "sec-settle-and-soften": [359.141, 360.378], "sec-free-the-upper-back": [360.628, 361.887], "sec-activate-and-strengthen": [362.137, 363.694]};
   var CLIPTXT = {};
   function ttsVoice(){
     try{
@@ -1865,7 +1876,7 @@ html,body{background:#000!important}
   function playClips(list, token, done){
     if(!list.length || token !== G.token){ if(token === G.token && done) done(); return; }
     var finished = false;
-    var next = function(){ if(finished) return; finished = true; audio.ontimeupdate = null; playClips(list.slice(1), token, done); };
+    var next = function(){ if(finished) return; finished = true; audio.ontimeupdate = null; clearInterval(G.poll); playClips(list.slice(1), token, done); };
     var fail = function(){
       if(finished) return;
       if(token !== G.token) return;
@@ -1878,7 +1889,7 @@ html,body{background:#000!important}
     if(sp){
       var go = function(){
         try{ audio.currentTime = sp[0]; }catch(e){}
-        audio.ontimeupdate = function(){ if(token !== G.token){ audio.ontimeupdate = null; return; } if(audio.currentTime >= sp[1]){ audio.ontimeupdate = null; audio.pause(); next(); } };
+        clearInterval(G.poll); G.poll = setInterval(function(){ if(token !== G.token || finished){ clearInterval(G.poll); return; } if(audio.currentTime >= sp[1] - 0.05){ clearInterval(G.poll); audio.pause(); next(); } }, 40);
         var pr = audio.play(); if(pr && pr.catch) pr.catch(fail);
       };
       if(audio.getAttribute('data-src') === sfile && audio.readyState >= 1) go();
