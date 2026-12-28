@@ -506,7 +506,7 @@ html,body{background:#000!important}
     <div class="hdr" id="hdr">
     <header class="top">
       <div class="ttl">
-        <div class="mtog" role="group" aria-label="Workout type"><button type="button" data-mtog="gym" aria-pressed="true" aria-label="Gym" title="Gym"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button><button type="button" data-mtog="yoga" aria-pressed="false" aria-label="Yoga" title="Yoga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="1.8"/><path d="M6 3.5l4.5 4M18 3.5l-4.5 4M12 8.5V15M12 15l-4.5 6M12 15l4.5 6"/></svg></button></div><span id="btnMode" hidden><span id="modeName"></span></span>
+        <div class="mtog" role="group" aria-label="Workout type"><button type="button" data-mtog="gym" aria-pressed="true" aria-label="Gym" title="Gym"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button><button type="button" data-mtog="yoga" aria-pressed="false" aria-label="Yoga" title="Yoga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="1.8"/><path d="M6 3.5l4.5 4M18 3.5l-4.5 4M12 8.5V15M12 15l-4.5 6M12 15l4.5 6"/></svg></button><button type="button" data-mtog="neck" aria-pressed="false" aria-label="Neck" title="Neck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M12 9.5v3.5M4.5 21c.4-4 3.4-6.8 7.5-6.8s7.1 2.8 7.5 6.8"/></svg></button></div><span id="btnMode" hidden><span id="modeName"></span></span>
         <span class="meta" id="meta"></span>
       </div>
       <div class="acts">
@@ -573,6 +573,12 @@ html,body{background:#000!important}
     {k:'y2',name:'Spine and hip flow',color:'var(--c-warm)',share:.30,r:{min:1,max:14,step:1}},
     {k:'y3',name:'Standing flow',color:'var(--c-strength)',share:.30,r:{min:1,max:16,step:1}},
     {k:'y4',name:'Chest and shoulder opening',color:'var(--c-neck)',share:.25,r:{min:1,max:16,step:1}}
+  ];
+  var NSECS = [
+    {k:'y1',name:'Settle and soften',color:'var(--c-cardio)',share:.15,r:{min:1,max:3,step:1}},
+    {k:'y2',name:'Free the upper back',color:'var(--c-warm)',share:.30,r:{min:1,max:6,step:1}},
+    {k:'y3',name:'Release the neck',color:'var(--c-strength)',share:.30,r:{min:1,max:6,step:1}},
+    {k:'y4',name:'Activate and strengthen',color:'var(--c-neck)',share:.25,r:{min:1,max:6,step:1}}
   ];
   var YCSECS = [
     {k:'y1',name:'Settle',color:'var(--c-cardio)',share:.15,r:{min:1,max:10,step:1}},
@@ -967,6 +973,15 @@ html,body{background:#000!important}
   LIB["cy1b"].push(Y("Happy baby","","45 sec","Hips","Lie on your back and hold the outsides of the feet or shins, knees wide. Let the lower back soften toward the floor and rock gently."));
   LIB["cy2e"].push(Y("Happy baby","","45 sec","Hips","Lie on your back and hold the outsides of the feet or shins, knees wide. Let the lower back soften toward the floor and rock gently."));
   LIB["cy3b"].push(Y("Sphinx pose","","45 sec","Upper back","Lie on your belly, forearms down, elbows under the shoulders. Lift the chest gently and draw the shoulder blades back and down. Keep the neck long."));
+  var NEWN = {"Diaphragmatic breathing":Y("Diaphragmatic breathing","","6 slow breaths","Breath","Lie on your back, knees bent, one hand on the belly and one on the lower ribs. Breathe in through the nose and feel the ribs widen. Let the shoulders and jaw soften."),"Chin nods":Y("Chin nods","","8 slow reps","Neck","Sit or lie tall and nod the chin down gently, like a small slow yes. Keep the movement tiny and never push."),"Thoracic extension over a towel":Y("Thoracic extension over a towel","","6 slow breaths","Upper back","Lie on your back with a rolled towel across the mid back, knees bent. Support the head with your hands and let the chest soften open over the towel."),"Chair thoracic extension":Y("Chair thoracic extension","","6 slow breaths","Upper back","Sit tall with the chair back at your mid back, hands behind the head. Lean back gently over it and breathe, keeping the ribs from flaring."),"Open book rotation":Y("Open book rotation","","5 per side","Upper back","Lie on your side, knees bent and stacked, arms in front. Open the top arm like a book, turning through the upper back, and let the head follow only if it is comfortable."),"Thread the needle":Y("Thread the needle","","5 breaths per side","Upper back","From all fours, slide one arm under the other and rest the shoulder and ear gently on the floor. Keep the hips over the knees and breathe."),"Levator scapulae stretch":Y("Levator scapulae stretch","","5 breaths per side","Neck","Sit tall and turn the nose toward the armpit. Let the weight of one hand rest on the back of the head. Keep the opposite shoulder low, and do not pull. Stop if the arm tingles."),"Gentle neck turns":Y("Gentle neck turns","","6 slow reps per side","Neck","Sit tall and turn the head slowly to look over one shoulder, then the other, only as far as is comfortable. Keep the chin level and the shoulders relaxed."),"Upper neck release":Y("Upper neck release","","45 sec","Neck","Lie on your back with a small folded towel under the base of the skull. Let the head feel heavy, the jaw soft, and the eyes relaxed."),"Doorway chest stretch":Y("Doorway chest stretch","","5 breaths per side","Chest","Place the forearm on a door frame, elbow at shoulder height, and step through gently until the chest opens. Keep the ribs down. Stop if the arm tingles."),"Lying chin tuck":Y("Lying chin tuck","","8 holds of 5 seconds","Neck","Lie on your back, knees bent, with a small towel under the head. Nod the chin to lengthen the back of the neck without lifting the head. Hold for five seconds, then rest."),"Wall chin tuck":Y("Wall chin tuck","","8 holds of 5 seconds","Neck","Stand with the back of the head, shoulder blades and hips near a wall. Draw the chin straight back, like a gentle double chin, and hold for five seconds."),"Wall angels":Y("Wall angels","","8 slow reps","Shoulders","Stand with the back near a wall, elbows bent at shoulder height. Slide the arms up and down, ribs down, going only as high as is comfortable."),"Shoulder blade squeeze":Y("Shoulder blade squeeze","","8 holds of 5 seconds","Upper back","Sit tall and draw the shoulder blades back and down, as if sliding them into back pockets. Hold for five seconds, soften, and repeat."),"Prone Y raise":Y("Prone Y raise","","6 slow reps","Upper back","Lie face down, forehead on a towel, arms in a Y with thumbs up. Lift the arms a little, sliding the shoulder blades down your back, and lower slowly.")};
+  function findEx(n){
+    if(NEWN[n]) return NEWN[n];
+    var ks = Object.keys(LIB), i, j;
+    for(i = 0; i < ks.length; i++) for(j = 0; j < LIB[ks[i]].length; j++) if(LIB[ks[i]][j].n === n) return LIB[ks[i]][j];
+    return null;
+  }
+  var NPOOL = {"ny1a": ["Diaphragmatic breathing", "Shoulder shrugs"], "ny1b": ["Shoulder circles", "Chin nods"], "ny2a": ["Thoracic extension over a towel", "Chair thoracic extension"], "ny2b": ["Open book rotation", "Thread the needle", "Seated spinal twist"], "ny2c": ["Cat-cow", "Sphinx pose", "Child\u2019s pose"], "ny3a": ["Levator scapulae stretch", "Side neck stretch"], "ny3b": ["Gentle neck turns", "Chin tuck stretch"], "ny3c": ["Upper neck release", "Doorway chest stretch", "Wall chest opener"], "ny4a": ["Lying chin tuck", "Wall chin tuck"], "ny4b": ["Wall angels", "Shoulder blade squeeze"], "ny4c": ["Prone Y raise", "Prone T arm reach", "Superman lift"]};
+  Object.keys(NPOOL).forEach(function(k){ LIB[k] = NPOOL[k].map(function(n){ var e = findEx(n); return e ? {n:e.n, db:e.db, reps:e.reps, f:e.f, cue:e.cue, eq:e.eq} : null; }).filter(Boolean); });
   LIB["d1s1"].push(S("Barbell back squat","Barbell Squat","6-8","Legs","Bar on the upper back, sit between the hips, chest tall."));
   LIB["d1s1"].push(S("Front barbell squat","Front Barbell Squat","6-8","Legs","Bar on the front shoulders, elbows high, stay upright."));
   LIB["d1s1"].push(S("Wide-stance barbell squat","Wide Stance Barbell Squat","6-8","Legs","Toes slightly out, knees track over the toes."));
@@ -1055,15 +1070,19 @@ html,body{background:#000!important}
     {mode:'gym',title:'Day 1',sub:'Squat, push, row',secs:GSECS,slots:slots('d1')},
     {mode:'gym',title:'Day 2',sub:'Hinge, pull, press',secs:GSECS,slots:slots('d2')},
     {mode:'yoga',title:'Warm-up',sub:'Yoga flow',secs:YWSECS,slots:yslots('w',[3,4,5,5])},
-    {mode:'yoga',title:'Cool-down',sub:'Stretch',secs:YCSECS,slots:yslots('c',[3,5,5,4])}
+    {mode:'yoga',title:'Cool-down',sub:'Stretch',secs:YCSECS,slots:yslots('c',[3,5,5,4])},
+    {mode:'neck',title:'Neck relief',sub:'Release and activate',secs:NSECS,slots:yslots('n',[2,3,3,3])}
   ];
   var MODES = {
     gym:{label:'Gym',sub:'Two training days',min:60,max:90,def:75,days:[0,1]},
-    yoga:{label:'Yoga',sub:'Warm-up and cool-down',min:5,max:30,def:15,days:[2,3]}
+    yoga:{label:'Yoga',sub:'Warm-up and cool-down',min:5,max:30,def:15,days:[2,3]},
+    neck:{label:'Neck',sub:'Release and activate',min:5,max:15,def:10,days:[4]}
   };
+  function isY(m){ return m === 'yoga' || m === 'neck'; }
+  function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2}, mins:{gym:75,yoga:15}, picks:[{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{}]};
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:15,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}]};
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(sv && sv.picks && sv.picks.length >= 2){
@@ -1073,14 +1092,14 @@ html,body{background:#000!important}
         state.sec[qi] = (sv.sec && sv.sec[qi] && typeof sv.sec[qi] === 'object') ? sv.sec[qi] : {};
       }
       if(typeof sv.mins === 'number') state.mins.gym = sv.mins;
-      else if(sv.mins && typeof sv.mins === 'object'){ state.mins.gym = +sv.mins.gym || 75; state.mins.yoga = Math.min(30, Math.max(5, +sv.mins.yoga || 15)); }
+      else if(sv.mins && typeof sv.mins === 'object'){ state.mins.gym = +sv.mins.gym || 75; state.mins.yoga = Math.min(30, Math.max(5, +sv.mins.yoga || 15)); state.mins.neck = Math.min(15, Math.max(5, +sv.mins.neck || 10)); }
       if(sv.alt && typeof sv.alt === 'object') state.alt = sv.alt;
       if(typeof sv.zoom === 'number') state.zoom = Math.min(160, Math.max(70, Math.round(sv.zoom / 10) * 10));
       if(sv.view === 'regular') state.view = 'regular';
-      if(sv.mode === 'yoga') state.mode = 'yoga';
+      if(sv.mode === 'yoga' || sv.mode === 'neck') state.mode = sv.mode;
       if(typeof sv.day === 'number' && DAYS[sv.day] && DAYS[sv.day].mode === state.mode) state.day = sv.day;
       else state.day = MODES[state.mode].days[0];
-      if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:+sv.last.yoga || 2};
+      if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:+sv.last.yoga || 2, neck:4};
     }
   }catch(e){}
   /* Older saves gave both days the same warm-up and neck picks. Clear day two's copies so they are drawn again and differ. */
@@ -1098,8 +1117,8 @@ html,body{background:#000!important}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} cloudSoon(); }
 
   /* The mat is a per-mode setting: off by default at the gym, on by default for yoga. */
-  function matKey(){ return DAYS[state.day].mode === 'yoga' ? 'matY' : 'mat'; }
-  function matOn(){ return DAYS[state.day].mode === 'yoga' ? state.eq.matY !== false : state.eq.mat === true; }
+  function matKey(){ return isY(DAYS[state.day].mode) ? 'matY' : 'mat'; }
+  function matOn(){ return isY(DAYS[state.day].mode) ? state.eq.matY !== false : state.eq.mat === true; }
   function ok(ex){ return ex.eq.every(function(k){ return k === 'mat' ? matOn() : state.eq[k] !== false; }); }
   function disliked(ex){ return state.fb[ex.n] === -1; }
   /* Resolve each slot in order. Keep the stored pick when it is usable and not disliked, otherwise take the best option: available, unused and not disliked first. */
@@ -1162,7 +1181,7 @@ html,body{background:#000!important}
 
   /* Section times start from the total on the slider. A time the user sets on a section replaces its share for that day, and the day total follows. */
   function buildYoga(d){
-    var P = DAYS[d], ov = state.sec[d] || {}, T = state.mins.yoga, t = {};
+    var P = DAYS[d], ov = state.sec[d] || {}, T = state.mins[P.mode], t = {};
     var base = P.secs.map(function(sc){ return Math.min(sc.r.max, Math.max(sc.r.min, Math.floor(T * sc.share))); });
     var sum = base.reduce(function(x, y){ return x + y; }, 0), best;
     var rem = P.secs.map(function(sc, i){ return T * sc.share - base[i]; });
@@ -1187,7 +1206,7 @@ html,body{background:#000!important}
     return {rows:rows, times:times, req:t, counts:counts, total:total};
   }
   function build(d){
-    if(DAYS[d].mode === 'yoga') return buildYoga(d);
+    if(isY(DAYS[d].mode)) return buildYoga(d);
     var sl = DAYS[d].slots, ov = state.sec[d] || {}, T = state.mins.gym;
     var c0 = Math.round(10 + (T - 60) / 30 * 5);
     var have = sl.filter(function(x){ return exOf(d, x); });
@@ -1355,7 +1374,7 @@ html,body{background:#000!important}
     return h;
   }
   function countText(sc, B, k){
-    if(DAYS[state.day].mode === 'yoga') return B.counts[k] + (B.counts[k] === 1 ? ' move' : ' moves');
+    if(isY(DAYS[state.day].mode)) return B.counts[k] + (B.counts[k] === 1 ? ' move' : ' moves');
     return k === 'cardio' ? '' : k === 'core' ? B.coreN + (B.coreN === 1 ? ' move' : ' moves') : k === 'strength' ? B.lifts + (B.lifts === 1 ? ' lift' : ' lifts') : B.rounds[k] + (B.rounds[k] === 1 ? ' round' : ' rounds');
   }
 
@@ -1364,7 +1383,7 @@ html,body{background:#000!important}
     if(planEl.getAttribute('data-plan') !== String(d)) initSections(d);
     document.getElementById('modeName').textContent = M.label;
     [].forEach.call(document.querySelectorAll('[data-mtog]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mtog') === state.mode)); });
-    btnPlay.hidden = P.mode !== 'yoga' || btnPlay.getAttribute('data-nospeech') === '1';
+    btnPlay.hidden = !isY(P.mode) || btnPlay.getAttribute('data-nospeech') === '1';
     if(G.on && G.q.length && G.planIdx !== undefined && G.planIdx !== d) stopGuide();
     document.getElementById('tabs').innerHTML = M.days.map(function(i){
       var x = DAYS[i];
@@ -1402,7 +1421,7 @@ html,body{background:#000!important}
         var ex = r.ex, setsCell, timeCell = '';
         if(k === 'strength'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps) + '<span>rest 2 min</span>'; timeCell = fmt(r.min) + ' min'; }
         else if(k === 'core'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
-        else if(P.mode === 'yoga'){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
+        else if(isY(P.mode)){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
         else if(k === 'cardio'){ setsCell = esc(ex.reps); timeCell = fmt(r.min) + ' min'; }
         else setsCell = esc(ex.reps);
         var lib = LIB[r.s.lib];
@@ -1476,7 +1495,7 @@ html,body{background:#000!important}
       EQ.forEach(function(e){
         if(e.g !== g){ g = e.g; h += '<div class="pophead">' + g + '</div>'; }
         var isMat = e.k === 'mat';
-        h += '<button class="opt" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : state.eq[e.k] !== false) + '"><span class="bx">' + CHECK + '</span><span>' + (isMat ? 'Mat for ' + (DAYS[state.day].mode === 'yoga' ? 'yoga' : 'gym') : e.n) + '</span>' + eqThumb(e.k) + '</button>';
+        h += '<button class="opt" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : state.eq[e.k] !== false) + '"><span class="bx">' + CHECK + '</span><span>' + (isMat ? 'Mat for ' + (isY(DAYS[state.day].mode) ? 'yoga' : 'gym') : e.n) + '</span>' + eqThumb(e.k) + '</button>';
       });
       return h;
     }
@@ -1527,7 +1546,7 @@ html,body{background:#000!important}
   function libGroupsBase(mode){
     var seen = {}, all = [], g = [];
     Object.keys(LIB).forEach(function(key){
-      if((mode === 'yoga') !== /^[wc]y/.test(key)) return;
+      if((mode === 'yoga') !== /^[wcn]y/.test(key)) return;
       if(mode === 'gym' && /^(wu|n[A-Z])/.test(key)) return;
       LIB[key].forEach(function(ex){
         if(seen[ex.n]) return; seen[ex.n] = 1;
@@ -1573,13 +1592,13 @@ html,body{background:#000!important}
     libEl.scrollTop = keep ? t : 0;
   }
   function libMove(k, d){
-    var mode = DAYS[state.day].mode, ks = libGroups(mode).map(function(x){ return x.k; }), i = ks.indexOf(k), j = i + d;
+    var mode = libMode(), ks = libGroups(mode).map(function(x){ return x.k; }), i = ks.indexOf(k), j = i + d;
     if(i < 0 || j < 0 || j >= ks.length) return;
     ks.splice(i, 1); ks.splice(j, 0, k);
     state.lord = state.lord || {}; state.lord[mode] = ks; save(); renderLib(true);
   }
   function libHtml(){
-    var mode = DAYS[state.day].mode;
+    var mode = libMode();
     if(LIBEDIT) return libEditHtml(mode);
     var groups = libGroups(mode), body = '', chips = '';
     LIBX = [];
@@ -1648,7 +1667,7 @@ html,body{background:#000!important}
   });
   function drEnd(e){
     if(!DR || e.pointerId !== DR.id) return;
-    var mode = DAYS[state.day].mode, ks = Array.prototype.map.call(libEl.querySelectorAll('.ord'), function(r){ return r.getAttribute('data-k'); });
+    var mode = libMode(), ks = Array.prototype.map.call(libEl.querySelectorAll('.ord'), function(r){ return r.getAttribute('data-k'); });
     DR.row.style.transform = ''; DR.row.classList.remove('drag'); DR = null;
     state.lord = state.lord || {}; state.lord[mode] = ks; save(); renderLib(true);
   }
@@ -1665,7 +1684,7 @@ html,body{background:#000!important}
     if(e.target.closest('[data-ledit]')){ LIBEDIT = true; renderLib(false); return; }
     if(e.target.closest('[data-ldone]')){ LIBEDIT = false; renderLib(false); return; }
     var rs = e.target.closest('[data-lreset]');
-    if(rs){ if(state.lord) delete state.lord[DAYS[state.day].mode]; save(); renderLib(true); return; }
+    if(rs){ if(state.lord) delete state.lord[libMode()]; save(); renderLib(true); return; }
     var mv = e.target.closest('[data-lmv]');
     if(mv){ var pr = mv.getAttribute('data-lmv').split(':'); libMove(pr[0], +pr[1]); return; }
     var fbb = e.target.closest('[data-llike],[data-ldis]');
@@ -1803,7 +1822,7 @@ html,body{background:#000!important}
   var LEAD = 10;
   var TIPS = {"World’s greatest stretch": "Tip: if the elbow will not reach the floor, rest it on your front thigh or a block. Go slowly.", "Child’s pose": "Tip: if your hips do not reach your heels, slide a cushion between them. Let the breath fill your back ribs.", "Cat-cow": "Tip: keep the movement small if your neck feels tight. Let your head follow your spine, not lead it.", "Cat-cow flow": "Tip: stay gentle in your wrists. If they feel sore, come onto your fists or forearms.", "Seated spinal twist": "Tip: turn from your ribs, not your neck. Keep both sit bones grounded.", "Runner’s stretch": "Tip: keep your hips square and your front knee over your ankle. Use your hands for support.", "Low lunge reach": "Tip: if your knee is sore, add a folded towel under it. Lift the chest, not the chin.", "Kneeling hip flexor stretch": "Tip: tuck your tailbone before you lean forward. You should feel it at the front of the hip, not the lower back.", "Pelvic tilt bridge": "Tip: peel up one bone at a time, and stop before your lower back arches.", "Glute bridge": "Tip: press through your heels and keep your ribs down. Do not tuck your chin.", "Superman lift": "Tip: lift only a little and keep your eyes on the floor. Your neck stays long.", "Baby cobra": "Tip: keep your elbows close and your hips heavy. Think of lengthening, not pushing up.", "Half sun salutation": "Tip: bend your knees as much as you like when you fold. Rise slowly to avoid getting dizzy.", "Downward dog pedal": "Tip: bend your knees generously and lengthen your spine. It does not need to look perfect.", "Plank to rest flow": "Tip: if your wrists complain, skip the plank and just rock between all fours and child’s pose.", "Hamstring hinge": "Tip: bend your knees slightly and hinge from the hips. Stop when you feel a gentle pull.", "Leg-up hamstring stretch": "Tip: loop a towel around your foot if you cannot reach. Keep your head and neck relaxed.", "Sit squat": "Tip: hold on to something if you need balance. Keep your heels down and your chest tall.", "Bodyweight squat": "Tip: send your hips back like sitting on a chair, and keep your knees tracking over your toes.", "Elbows back": "Tip: think of squeezing a pencil between your shoulder blades. Keep your ribs soft.", "Chin tuck stretch": "Tip: this is a gentle nod, not a push. Stop if you feel any tingling in your arms.", "Side neck stretch": "Tip: let the weight of your head do the work. Keep the opposite shoulder low and relaxed.", "Upper back stretch": "Tip: round through your upper back, not your lower back. Breathe into your shoulder blades.", "Wall chest opener": "Tip: turn away slowly. Keep your shoulder down and away from your ear.", "Behind-the-head chest stretch": "Tip: keep your ribs from flaring. If your neck feels strained, rest your hands on your upper back instead.", "Middle back stretch": "Tip: let your head hang heavy. Reach your hands forward to feel the stretch between your shoulder blades.", "Triceps stretch": "Tip: keep your head tall and press gently on the elbow. Do not pull hard.", "Figure-four stretch": "Tip: flex the top foot to protect your knee. Hinge forward only until you feel it in the hip.", "Standing quad stretch": "Tip: stand near a wall for balance. Keep your knees together and your hips level.", "Chair upper body stretch": "Tip: let your chest sink slowly between your arms. Keep your neck in line with your spine.", "Shoulder shrugs": "Tip: lift up toward your ears, hold for a breath, then drop with a sigh."};
   var SWITCHES = [{c:'switch-sides', t:'Now switch sides, and repeat on the other side.'}].concat([{"c": "switch-sides-2", "t": "Now switch sides. Take a slow breath first, then move gently."}, {"c": "switch-sides-3", "t": "Switch sides. Notice if one side feels tighter, and go easy there."}, {"c": "switch-sides-4", "t": "Other side now. Let your shoulders drop away from your ears."}]);
-  var INTROTXT = {"warm-up": "Let’s begin our yoga warm-up. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "cool-down": "Let’s begin our cool-down. Find a comfortable spot, and let your breathing slow down. Move only within a comfortable range, and stop if your arm tingles."};
+  var INTROTXT = {"neck-relief": "Let\u2019s begin our neck routine. Sit or lie somewhere comfortable, and breathe slowly. Move gently, never force a stretch, and stop if your arm tingles.", "warm-up": "Let’s begin our yoga warm-up. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "cool-down": "Let’s begin our cool-down. Find a comfortable spot, and let your breathing slow down. Move only within a comfortable range, and stop if your arm tingles."};
   function greetWord(){ var h = new Date().getHours(); return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'; }
   function setTip(t){ var el = document.getElementById('ztip'); if(!el) return; el.textContent = t || ''; el.hidden = !t; }
   var IC = function(path){ return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; };
@@ -1817,7 +1836,7 @@ html,body{background:#000!important}
 
   /* play clips one after another. A stale token means the step changed, so the old chain stops. */
   var SPR = {"baby-cobra":[0.25,12.943],"cat-cow-flow":[13.193,25.972],"downward-dog-pedal":[26.222,37.913],"greet-afternoon":[38.163,39.315],"greet-evening":[39.565,40.546],"greet-morning":[40.796,41.799],"half-sun-salutation":[42.049,57.089],"low-lunge-reach":[57.339,69.008],"plank-to-rest-flow":[69.258,79.711],"switch-sides-2":[79.961,83.844],"switch-sides-3":[84.094,88.339],"switch-sides-4":[88.589,92.109],"tip-baby-cobra":[92.359,97.33],"tip-behind-the-head-chest-stretch":[97.58,103.831],"tip-bodyweight-squat":[104.081,109.265],"tip-cat-cow-flow":[109.515,114.912],"tip-cat-cow":[115.162,120.922],"tip-chair-upper-body-stretch":[121.172,126.569],"tip-child-s-pose":[126.819,133.113],"tip-chin-tuck-stretch":[133.363,138.781],"tip-downward-dog-pedal":[139.031,144.365],"tip-elbows-back":[144.615,149.436],"tip-figure-four-stretch":[149.686,155.467],"tip-glute-bridge":[155.717,159.877],"tip-half-sun-salutation":[160.127,165.674],"tip-hamstring-hinge":[165.924,171.044],"tip-kneeling-hip-flexor-stretch":[171.294,177.523],"tip-leg-up-hamstring-stretch":[177.773,182.829],"tip-low-lunge-reach":[183.079,188.391],"tip-middle-back-stretch":[188.641,194.145],"tip-pelvic-tilt-bridge":[194.395,198.982],"tip-plank-to-rest-flow":[199.232,205.248],"tip-runner-s-stretch":[205.498,210.661],"tip-seated-spinal-twist":[210.911,215.113],"tip-shoulder-shrugs":[215.363,219.758],"tip-side-neck-stretch":[220.008,225.171],"tip-sit-squat":[225.421,230.391],"tip-standing-quad-stretch":[230.641,235.399],"tip-superman-lift":[235.649,240.299],"tip-triceps-stretch":[240.549,245.051],"tip-upper-back-stretch":[245.301,250.271],"tip-wall-chest-opener":[250.521,254.724],"tip-world-s-greatest-stretch":[254.974,260.819]};
-  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569]};
+  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569], "diaphragmatic-breathing": [175.819, 188.107], "chin-nods": [188.357, 196.591], "thoracic-extension-over-a-towel": [196.841, 208.532], "chair-thoracic-extension": [208.782, 219.193], "open-book-rotation": [219.443, 231.667], "thread-the-needle": [231.917, 241.73], "levator-scapulae-stretch": [241.98, 255.569], "gentle-neck-turns": [255.819, 266.913], "upper-neck-release": [267.163, 276.891], "doorway-chest-stretch": [277.141, 288.234], "lying-chin-tuck": [288.484, 300.025], "wall-chin-tuck": [300.275, 310.921], "wall-angels": [311.171, 321.795], "shoulder-blade-squeeze": [322.045, 332.37], "prone-y-raise": [332.62, 343.564], "intro-neck-relief": [343.814, 353.03], "end-neck-relief": [353.28, 358.891]};
   var CLIPTXT = {};
   function ttsVoice(){
     try{
@@ -1873,8 +1892,8 @@ html,body{background:#000!important}
   }
   function buildQueue(){
     var d = state.day, P = DAYS[d], B = build(d), q = [], tn = slug(P.title);
-    var gw = greetWord(), yg = P.mode === 'yoga';
-    q.push({kind:'intro', label:P.title, name:'Getting ready', info:{intro:true, name:'Good ' + gw, sub:'Let\u2019s begin our ' + (yg ? (P.title === 'Warm-up' ? 'yoga warm-up' : 'cool-down') : 'workout'), cue:(INTROTXT[tn] || '').replace(/^[^.]*\.\s*/, '')}, lead:0, hold:6, pre:[], clips:['greet-' + gw, 'intro-' + tn]});
+    var gw = greetWord(), yg = isY(P.mode);
+    q.push({kind:'intro', label:P.title, name:'Getting ready', info:{intro:true, name:'Good ' + gw, sub:'Let\u2019s begin our ' + (yg ? (P.mode === 'neck' ? 'neck routine' : P.title === 'Warm-up' ? 'yoga warm-up' : 'cool-down') : 'workout'), cue:(INTROTXT[tn] || '').replace(/^[^.]*\.\s*/, '')}, lead:0, hold:6, pre:[], clips:['greet-' + gw, 'intro-' + tn]});
     CLIPTXT = {};
     CLIPTXT['greet-' + gw] = 'Good ' + gw + '.';
     CLIPTXT['intro-' + tn] = INTROTXT[tn] || '';
