@@ -8,10 +8,7 @@
 <script src="js/vendor/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/gym-cloud.js"></script>
-<script src="js/vendor/supabase.js"></script>
-<script src="js/config.js"></script>
-<script src="js/gym-cloud.js"></script>
-<script>document.documentElement.setAttribute('data-theme','dark');</script>
+<script src="js/vendor/supabase.js"></script><script src="js/config.js"></script><script src="js/gym-cloud.js"></script><script>document.documentElement.setAttribute('data-theme','dark');</script>
 <meta name="color-scheme" content="dark">
 <title>🏋️ Workout plan 1.1</title>
 <meta name="theme-color" content="#000000">
@@ -581,13 +578,14 @@ html,body{background:#000!important}
   'use strict';
   var DATAIMG = {};
   function IMGSRC(s,i){ return DATAIMG[s+"-"+i] || ("img/" + s + "-" + i + ".jpg"); }
-  var IMGS = {"seated-chair-leg-slide": 1, "chair-forearm-fold": 1, "chair-shoulder-opener": 1, "prone-t-arm-reach": 1, "prone-hand-behind-head-lift": 1, "prone-hand-behind-back-lift": 1, "running-treadmill": 2, "cat-stretch": 2, "world-s-greatest-stretch": 2, "torso-rotation": 2, "dead-bug": 2, "plank": 2, "superman": 2, "single-leg-glute-bridge": 2, "band-pull-apart": 2, "shoulder-circles": 2, "elbows-back": 2, "round-the-world-shoulder-stretch": 2, "leg-press": 2, "goblet-squat": 2, "box-squat": 2, "incline-dumbbell-press": 2, "machine-bench-press": 2, "incline-push-up": 2, "dumbbell-bench-press": 2, "seated-cable-rows": 2, "one-arm-dumbbell-row": 2, "leverage-iso-row": 2, "inverted-row": 2, "romanian-deadlift": 2, "pull-through": 2, "barbell-hip-thrust": 2, "hyperextensions-back-extensions": 2, "pallof-press": 2, "side-bridge": 2, "farmer-s-walk": 2, "pallof-press-with-rotation": 2, "lying-leg-curls": 2, "seated-leg-curl": 2, "wide-grip-lat-pulldown": 2, "close-grip-front-lat-pulldown": 2, "v-bar-pulldown": 2, "straight-arm-pulldown": 2, "leverage-incline-chest-press": 2, "incline-cable-chest-press": 2, "standing-cable-chest-press": 2, "split-squat-with-dumbbells": 2, "dumbbell-lunges": 2, "step-up-with-knee-raise": 2, "dumbbell-rear-lunge": 2, "reverse-machine-flyes": 2, "cable-rear-delt-fly": 2, "seated-bent-over-rear-delt-raise": 2, "face-pull": 2, "external-rotation-with-cable": 2, "external-rotation-with-band": 2, "isometric-neck-exercise-front-and-back": 2, "isometric-neck-exercise-sides": 2, "chin-to-chest-stretch": 2, "side-neck-stretch": 2, "child-s-pose": 2, "chest-and-front-of-shoulder-stretch": 2, "upper-back-stretch": 2, "bodyweight-squat": 2, "pushups": 2, "bodyweight-walking-lunge": 2, "bicycling-stationary": 2, "elliptical-trainer": 2, "trail-running-walking": 2, "hug-knees-to-chest": 2, "one-knee-to-chest": 2, "pelvic-tilt-into-bridge": 2, "butt-lift-bridge": 2, "standing-pelvic-tilt": 2, "middle-back-stretch": 2, "spinal-stretch": 2, "standing-hip-circles": 2, "hip-circles-prone": 2, "knee-circles": 2, "runner-s-stretch": 2, "kneeling-hip-flexor": 2, "standing-hip-flexors": 2, "standing-lateral-stretch": 2, "overhead-stretch": 2, "hamstring-stretch": 2, "sit-squats": 2, "dynamic-chest-stretch": 2, "upward-stretch": 2, "arm-circles": 2, "elbow-circles": 2, "behind-head-chest-stretch": 2, "one-arm-against-wall": 2, "dancer-s-stretch": 2, "lying-glute": 2, "seated-glute": 2, "ankle-on-the-knee": 2, "all-fours-quad-stretch": 2, "leg-up-hamstring-stretch": 2, "seated-floor-hamstring-stretch": 2, "90-90-hamstring": 2, "calf-stretch-hands-against-wall": 2, "standing-gastrocnemius-calf-stretch": 2, "groin-and-back-stretch": 2, "lying-bent-leg-groin": 2, "shoulder-stretch": 2, "triceps-stretch": 2, "side-lying-floor-stretch": 2, "overhead-lat": 2, "seated-front-deltoid": 2, "knee-across-the-body": 2, "lying-crossover": 2, "shoulder-raise": 2, "kneeling-forearm-stretch": 2, "wrist-circles": 2, "side-wrist-pull": 2, "seated-overhead-stretch": 2, "dynamic-back-stretch": 2, "chair-lower-back-stretch": 2, "lower-back-curl": 2, "back-flyes-with-bands": 2, "band-assisted-pull-up": 2, "band-good-morning": 2, "barbell-glute-bridge": 2, "bench-press-with-bands": 2, "bent-over-dumbbell-rear-delt-raise-with-head-on-bench": 2, "bent-over-two-dumbbell-row": 2, "cable-chest-press": 2, "cable-rope-rear-delt-rows": 2, "cable-shrugs": 2, "calf-stretch-elbows-against-wall": 2, "chair-upper-body-stretch": 2, "crossover-reverse-lunge": 2, "dumbbell-bench-press-with-neutral-grip": 2, "dumbbell-incline-row": 2, "dumbbell-shrug": 2, "dumbbell-side-bend": 2, "dumbbell-squat": 2, "dumbbell-squat-to-a-bench": 2, "dumbbell-step-ups": 2, "elevated-cable-rows": 2, "external-rotation": 2, "full-range-of-motion-lat-pulldown": 2, "glute-kickback": 2, "hack-squat": 2, "hammer-grip-incline-db-bench-press": 2, "hip-extension-with-bands": 2, "kettlebell-one-legged-deadlift": 2, "kneeling-arm-drill": 2, "kneeling-high-pulley-row": 2, "leg-extensions": 2, "leverage-chest-press": 2, "leverage-high-row": 2, "lying-rear-delt-raise": 2, "monster-walk": 2, "narrow-stance-leg-press": 2, "on-your-side-quad-stretch": 2, "one-arm-lat-pulldown": 2, "one-arm-high-pulley-cable-side-bends": 2, "one-arm-kettlebell-row": 2, "one-legged-cable-kickback": 2, "plie-dumbbell-squat": 2, "push-up-wide": 2, "reverse-flyes": 2, "reverse-flyes-with-external-rotation": 2, "rope-straight-arm-pulldown": 2, "seated-biceps": 2, "seated-calf-stretch": 2, "seated-hamstring": 2, "seated-one-arm-cable-pulley-rows": 2, "side-leg-raises": 2, "side-lying-groin-stretch": 2, "smith-machine-incline-bench-press": 2, "smith-machine-squat": 2, "smith-machine-stiff-legged-deadlift": 2, "smith-single-leg-split-squat": 2, "split-squats": 2, "squats-with-bands": 2, "standing-cable-lift": 2, "standing-cable-wood-chop": 2, "standing-elevated-quad-stretch": 2, "standing-soleus-and-achilles-stretch": 2, "stiff-legged-dumbbell-deadlift": 2, "stomach-vacuum": 2, "underhand-cable-pulldowns": 2, "barbell-squat": 2, "front-barbell-squat": 2, "wide-stance-barbell-squat": 2, "narrow-stance-squats": 2, "zercher-squats": 2, "front-squats-with-two-kettlebells": 2, "narrow-stance-hack-squats": 2, "chair-squat": 2, "single-leg-high-box-squat": 2, "hip-lift-with-band": 2, "barbell-bench-press-medium-grip": 2, "barbell-incline-bench-press-medium-grip": 2, "decline-dumbbell-bench-press": 2, "dumbbell-floor-press": 2, "incline-dumbbell-bench-with-palms-facing-in": 2, "one-arm-dumbbell-bench-press": 2, "dumbbell-flyes": 2, "incline-dumbbell-flyes": 2, "smith-machine-bench-press": 2, "straight-bar-bench-mid-rows": 2, "incline-bench-pull": 2, "cross-over-with-bands": 2, "shoulder-press-with-bands": 2, "lateral-raise-with-bands": 2, "internal-rotation-with-band": 2, "reverse-crunch": 2, "bent-knee-hip-raise": 2, "flat-bench-leg-pull-in": 2, "scissor-kick": 2, "cable-reverse-crunch": 2, "seated-leg-tucks": 2, "landmine-180-s": 2, "alternate-heel-touchers": 2};
+  var IMGS = {"seated-chair-leg-slide": 1, "chair-forearm-fold": 1, "chair-shoulder-opener": 1, "prone-t-arm-reach": 1, "prone-hand-behind-head-lift": 1, "prone-hand-behind-back-lift": 1, "running-treadmill": 2, "cat-stretch": 2, "world-s-greatest-stretch": 2, "torso-rotation": 2, "dead-bug": 2, "plank": 2, "superman": 2, "single-leg-glute-bridge": 2, "band-pull-apart": 2, "shoulder-circles": 2, "elbows-back": 2, "round-the-world-shoulder-stretch": 2, "leg-press": 2, "goblet-squat": 2, "box-squat": 2, "incline-dumbbell-press": 2, "machine-bench-press": 2, "incline-push-up": 2, "dumbbell-bench-press": 2, "seated-cable-rows": 2, "one-arm-dumbbell-row": 2, "leverage-iso-row": 2, "inverted-row": 2, "romanian-deadlift": 2, "pull-through": 2, "barbell-hip-thrust": 2, "hyperextensions-back-extensions": 2, "pallof-press": 2, "side-bridge": 2, "farmer-s-walk": 2, "pallof-press-with-rotation": 2, "lying-leg-curls": 2, "seated-leg-curl": 2, "wide-grip-lat-pulldown": 2, "close-grip-front-lat-pulldown": 2, "v-bar-pulldown": 2, "straight-arm-pulldown": 2, "leverage-incline-chest-press": 2, "incline-cable-chest-press": 2, "standing-cable-chest-press": 2, "split-squat-with-dumbbells": 2, "dumbbell-lunges": 2, "step-up-with-knee-raise": 2, "dumbbell-rear-lunge": 2, "reverse-machine-flyes": 2, "cable-rear-delt-fly": 2, "seated-bent-over-rear-delt-raise": 2, "face-pull": 2, "external-rotation-with-cable": 2, "external-rotation-with-band": 2, "isometric-neck-exercise-front-and-back": 2, "isometric-neck-exercise-sides": 2, "chin-to-chest-stretch": 2, "side-neck-stretch": 2, "child-s-pose": 2, "chest-and-front-of-shoulder-stretch": 2, "upper-back-stretch": 2, "bodyweight-squat": 2, "pushups": 2, "bodyweight-walking-lunge": 2, "bicycling-stationary": 2, "elliptical-trainer": 2, "trail-running-walking": 2, "hug-knees-to-chest": 2, "one-knee-to-chest": 2, "pelvic-tilt-into-bridge": 2, "butt-lift-bridge": 2, "standing-pelvic-tilt": 2, "middle-back-stretch": 2, "spinal-stretch": 2, "standing-hip-circles": 2, "hip-circles-prone": 2, "knee-circles": 2, "runner-s-stretch": 2, "kneeling-hip-flexor": 2, "standing-hip-flexors": 2, "standing-lateral-stretch": 2, "overhead-stretch": 2, "hamstring-stretch": 2, "sit-squats": 2, "dynamic-chest-stretch": 2, "upward-stretch": 2, "arm-circles": 2, "elbow-circles": 2, "behind-head-chest-stretch": 2, "one-arm-against-wall": 2, "dancer-s-stretch": 2, "lying-glute": 2, "seated-glute": 2, "ankle-on-the-knee": 2, "all-fours-quad-stretch": 2, "leg-up-hamstring-stretch": 2, "seated-floor-hamstring-stretch": 2, "90-90-hamstring": 2, "calf-stretch-hands-against-wall": 2, "standing-gastrocnemius-calf-stretch": 2, "groin-and-back-stretch": 2, "lying-bent-leg-groin": 2, "shoulder-stretch": 2, "triceps-stretch": 2, "side-lying-floor-stretch": 2, "overhead-lat": 2, "seated-front-deltoid": 2, "knee-across-the-body": 2, "lying-crossover": 2, "shoulder-raise": 2, "kneeling-forearm-stretch": 2, "wrist-circles": 2, "side-wrist-pull": 2, "seated-overhead-stretch": 2, "dynamic-back-stretch": 2, "chair-lower-back-stretch": 2, "lower-back-curl": 2, "back-flyes-with-bands": 2, "band-assisted-pull-up": 2, "band-good-morning": 2, "barbell-glute-bridge": 2, "bench-press-with-bands": 2, "bent-over-dumbbell-rear-delt-raise-with-head-on-bench": 2, "bent-over-two-dumbbell-row": 2, "cable-chest-press": 2, "cable-rope-rear-delt-rows": 2, "cable-shrugs": 2, "calf-stretch-elbows-against-wall": 2, "chair-upper-body-stretch": 2, "crossover-reverse-lunge": 2, "dumbbell-bench-press-with-neutral-grip": 2, "dumbbell-incline-row": 2, "dumbbell-shrug": 2, "dumbbell-side-bend": 2, "dumbbell-squat": 2, "dumbbell-squat-to-a-bench": 2, "dumbbell-step-ups": 2, "elevated-cable-rows": 2, "external-rotation": 2, "full-range-of-motion-lat-pulldown": 2, "glute-kickback": 2, "hack-squat": 2, "hammer-grip-incline-db-bench-press": 2, "hip-extension-with-bands": 2, "kettlebell-one-legged-deadlift": 2, "kneeling-arm-drill": 2, "kneeling-high-pulley-row": 2, "leg-extensions": 2, "leverage-chest-press": 2, "leverage-high-row": 2, "lying-rear-delt-raise": 2, "monster-walk": 2, "narrow-stance-leg-press": 2, "on-your-side-quad-stretch": 2, "one-arm-lat-pulldown": 2, "one-arm-high-pulley-cable-side-bends": 2, "one-arm-kettlebell-row": 2, "one-legged-cable-kickback": 2, "plie-dumbbell-squat": 2, "push-up-wide": 2, "reverse-flyes": 2, "reverse-flyes-with-external-rotation": 2, "rope-straight-arm-pulldown": 2, "seated-biceps": 2, "seated-calf-stretch": 2, "seated-hamstring": 2, "seated-one-arm-cable-pulley-rows": 2, "side-leg-raises": 2, "side-lying-groin-stretch": 2, "smith-machine-incline-bench-press": 2, "smith-machine-squat": 2, "smith-machine-stiff-legged-deadlift": 2, "smith-single-leg-split-squat": 2, "split-squats": 2, "squats-with-bands": 2, "standing-cable-lift": 2, "standing-cable-wood-chop": 2, "standing-elevated-quad-stretch": 2, "standing-soleus-and-achilles-stretch": 2, "stiff-legged-dumbbell-deadlift": 2, "stomach-vacuum": 2, "underhand-cable-pulldowns": 2, "barbell-squat": 2, "front-barbell-squat": 2, "wide-stance-barbell-squat": 2, "narrow-stance-squats": 2, "zercher-squats": 2, "front-squats-with-two-kettlebells": 2, "narrow-stance-hack-squats": 2, "chair-squat": 2, "single-leg-high-box-squat": 2, "hip-lift-with-band": 2, "barbell-bench-press-medium-grip": 2, "barbell-incline-bench-press-medium-grip": 2, "decline-dumbbell-bench-press": 2, "dumbbell-floor-press": 2, "incline-dumbbell-bench-with-palms-facing-in": 2, "one-arm-dumbbell-bench-press": 2, "dumbbell-flyes": 2, "incline-dumbbell-flyes": 2, "smith-machine-bench-press": 2, "straight-bar-bench-mid-rows": 2, "incline-bench-pull": 2, "cross-over-with-bands": 2, "shoulder-press-with-bands": 2, "lateral-raise-with-bands": 2, "internal-rotation-with-band": 2, "reverse-crunch": 2, "bent-knee-hip-raise": 2, "flat-bench-leg-pull-in": 2, "scissor-kick": 2, "cable-reverse-crunch": 2, "seated-leg-tucks": 2, "landmine-180-s": 2, "alternate-heel-touchers": 2, "suspension-trainer": 1, "pull-up-bar": 1, "cable-rope": 1, "cable-station": 1, "butterfly-machine": 1, "incline-chest-press-machine": 1, "rowing-machine": 1, "ski-erg": 1, "dumbbell-rack": 1};
   /* r: slider range for a section, in minutes. */
   var GSECS = [
     {k:'cardio',name:'Cardio',color:'var(--c-cardio)',r:{min:5,max:30,step:1}},
     {k:'strength',name:'Strength',color:'var(--c-strength)',r:{min:10,max:60,step:1}},
     {k:'core',name:'Core',color:'var(--c-warm)',r:{min:5,max:15,step:1}},
-    {k:'neck',name:'Neck and tension circuit',color:'var(--c-neck)',r:{min:5,max:20,step:5}}
+    {k:'neck',name:'Neck and tension circuit',color:'var(--c-neck)',r:{min:5,max:20,step:5}},
+    {k:'cool',name:'Cooldown',color:'var(--c-warm)',r:{min:3,max:12,step:1}}
   ];
   var YWSECS = [
     {k:'y1',name:'Arrive and breathe',color:'var(--c-cardio)',share:.15,r:{min:1,max:10,step:1}},
@@ -724,14 +722,19 @@ html,body{background:#000!important}
   var EQ = [
     {g:'Cardio',k:'treadmill',n:'Treadmill'},{g:'Cardio',k:'bike',n:'Stationary bike'},{g:'Cardio',k:'xtrainer',n:'Cross-trainer'},
     {g:'Free weights and bench',k:'dumbbells',n:'Dumbbells'},{g:'Free weights and bench',k:'bench',n:'Bench or step'},
-    {g:'Free weights and bench',k:'band',n:'Resistance band'},{g:'Free weights and bench',k:'bar',n:'Row bar'},
+    {g:'Free weights and bench',k:'band',n:'Resistance band'},{g:'Free weights and bench',k:'bar',n:'Pull-up bar and rack'},
     {g:'Machines',k:'cable',n:'Cable machine'},{g:'Machines',k:'legpress',n:'Leg press'},{g:'Machines',k:'pulldown',n:'Lat pulldown'},
     {g:'Machines',k:'chestpress',n:'Chest press machine'},{g:'Machines',k:'rowmach',n:'Row machine'},{g:'Machines',k:'legcurl',n:'Leg curl machine'},
     {g:'Machines',k:'revfly',n:'Reverse fly machine'},{g:'Machines',k:'backext',n:'Back extension bench'},
     {g:'Free weights and bench',k:'kettlebell',n:'Kettlebells'},{g:'Free weights and bench',k:'barbell',n:'Barbell and plates'},
     {g:'Machines',k:'smith',n:'Smith machine'},{g:'Machines',k:'legext',n:'Leg extension machine'},{g:'Machines',k:'hack',n:'Hack squat machine'},
+    {g:'Free weights and bench',k:'trx',n:'Suspension straps'},{g:'Machines',k:'butterfly',n:'Butterfly (pec fly) machine'},
+    {g:'Cardio',k:'rower',n:'Rowing machine'},{g:'Cardio',k:'skierg',n:'SkiErg'},
     {g:'Floor',k:'mat',n:'Mat'}
   ];
+  /* Not at this gym: off until switched on in Settings. */
+  var EQOFF = {legcurl:1, revfly:1, backext:1, smith:1, hack:1, rowmach:1};
+  var MACHK = {legpress:1, pulldown:1, chestpress:1, legext:1, butterfly:1, legcurl:1, revfly:1, rowmach:1, hack:1, smith:1, backext:1};
   var EQMAP = {
     "Barbell back squat":["barbell"],"Front barbell squat":["barbell"],"Wide-stance barbell squat":["barbell"],"Narrow-stance squat":["barbell"],"Zercher squat":["barbell"],"Kettlebell front squat":["kettlebell"],"Narrow-stance hack squat":["hack"],"Chair squat":["bench"],"Single-leg high box squat":["bench"],"Hip lift with band":["band", "mat"],"Barbell bench press":["bench", "barbell"],"Barbell incline bench press":["bench", "barbell"],"Decline dumbbell bench press":["bench", "dumbbells"],"Dumbbell floor press":["dumbbells", "mat"],"Incline palms-in dumbbell press":["bench", "dumbbells"],"One-arm dumbbell bench press":["bench", "dumbbells"],"Dumbbell flyes":["bench", "dumbbells"],"Incline dumbbell flyes":["bench", "dumbbells"],"Smith bench press":["bench", "smith"],"Straight-bar bench row":["bench", "barbell"],"Incline bench pull":["bench", "barbell"],"Band cross over":["band"],"Band shoulder press":["band"],"Band lateral raise":["band"],"Band internal rotation":["band"],
     'Treadmill run':['treadmill'],'Stationary bike':['bike'],'Cross-trainer':['xtrainer'],
@@ -1068,6 +1071,50 @@ html,body{background:#000!important}
   LIB["d1s5"] = LIB["d1s5"].concat(LIB["d2s5"].map(function(x){ return Object.assign({}, x); }));
   var CEQ = {"Plank hold":["mat"],"Dead bug (slow)":["mat"],"Reverse crunch":["mat"],"Bent-knee hip raise":["mat"],"Flat bench leg pull-in":["bench"],"Scissor kick":["mat"],"Cable reverse crunch":["cable"],"Seated leg tuck":["bench"],"Alternate heel touch":["mat"],"Pallof press":["cable"],"Pallof press with rotation":["cable"],"Side bridge":["mat"],"Cable wood chop":["cable"],"Cable lift":["cable"],"Dumbbell side bend":["dumbbells"],"Cable side bend":["cable"]};
   Object.keys(CEQ).forEach(function(n){ if(!EQMAP[n]) EQMAP[n] = CEQ[n]; });
+
+  /* This gym: suspension straps, cable station, pull-up bar, a few machines and plenty of dumbbells. Photos are of the real equipment. */
+  var NEWG = [
+    [['d1s3','d2s2'], S("Suspension row","Suspension trainer","10-12","Back","Lean back in one straight line, pull the chest to the hands, shoulder blades together. Walk the feet forward to make it easier."), ['trx']],
+    [['d1s2','d2s3'], S("Suspension chest press","Suspension trainer","8-10","Chest","Body in one line, lower the hands beside the chest, press away. Step closer to the anchor to make it easier."), ['trx']],
+    [['d1s5','d2s5'], S("Suspension reverse fly","Suspension trainer","10-12","Rear shoulders","Arms wide like a T, pull back and squeeze the shoulder blades, neck long."), ['trx']],
+    [['d1s4','d2s1'], S("Suspension hamstring curl","Suspension trainer","10-12","Hamstrings","Lie on the back with the heels in the straps, lift the hips, curl the heels toward the glutes."), ['trx','mat']],
+    [['d1s1'], S("Suspension squat","Suspension trainer","10-12","Quads","Hold the handles for balance, sit back and down, drive up through the whole foot."), ['trx']],
+    [['d2s4'], S("Suspension split squat","Suspension trainer","8 per side","Legs","Back foot in the strap, front shin upright, lower straight down. Keep the back toe light."), ['trx']],
+    [['nA'], C("Suspension Y raise","Suspension trainer","8-10","Upper back","Lean back, arms form a Y, lift the chest and keep the shoulder blades down."), ['trx']],
+    [['nA'], C("Suspension face pull","Suspension trainer","10-12","Rear shoulders","Elbows high and wide, hands to the ears, squeeze the shoulder blades."), ['trx']],
+    [['nB'], C("Dead hang","Pull-up bar","3 × 20 s","Upper back","Hang with the shoulders relaxed and breathe slowly. Step down if the grip or shoulders complain."), ['bar']],
+    [['d2s2'], S("Scapular pull-up","Pull-up bar","8-10","Back","From a hang, draw the shoulder blades down without bending the elbows."), ['bar']],
+    [['d2s2'], S("Negative pull-up","Pull-up bar","5","Back","Step up to the top, lower over 4 to 5 seconds, then step down."), ['bar']],
+    [['d1k1','d2k1'], S("Hanging knee raise","Pull-up bar","8-10","Core","Hang with relaxed shoulders, curl the knees up with the lower belly, no swinging."), ['bar']],
+    [['d1s2','d2s3'], S("Cable fly, high to low","Cable station","10-12","Chest","Pulleys high, small lean forward, bring the hands together toward the belt."), ['cable']],
+    [['d1s5','d2s5'], S("Rope triceps pushdown","Cable rope","10-12","Triceps","Elbows pinned to the sides, push down and spread the rope, rise slowly."), ['cable']],
+    [['d1s5','d2s5'], S("Cable biceps curl","Cable station","10-12","Biceps","Elbows stay at the sides, curl up, lower slowly."), ['cable']],
+    [['d1s5','d2s5'], S("Cable lateral raise","Cable station","12 per side","Shoulders","Handle low, raise out to the side to shoulder height, neck relaxed."), ['cable']],
+    [['nA'], C("Cable Y raise","Cable station","10-12","Upper back","Light weight, lift the handles up and apart into a Y, shoulders away from the ears."), ['cable']],
+    [['d1s2','d2s3'], S("Butterfly machine","Butterfly machine","10-12","Chest","Seat so the handles start at chest height, hug forward, pause, return slowly."), ['butterfly']],
+    [['d1s2','d2s3'], S("Seated dumbbell shoulder press","Dumbbell rack","8-10","Shoulders","Back supported, press up with the ribs down, neck long. Skip it on a day the neck is tight."), ['dumbbells','bench']],
+    [['d1s5','d2s5'], S("Dumbbell lateral raise","Dumbbell rack","12-15","Shoulders","Soft elbows, raise to shoulder height leading with the elbows, lower slowly."), ['dumbbells']],
+    [['d1s5','d2s5','nA'], S("Incline bench Y raise","Dumbbell rack","10-12","Upper back","Chest on an incline bench, light dumbbells, lift the arms into a Y with the shoulder blades down."), ['dumbbells','bench']],
+    [['d1s5','d2s5'], S("Dumbbell hammer curl","Dumbbell rack","10-12","Biceps","Elbows at the sides, thumbs up, no swinging."), ['dumbbells']],
+    [['cardio'], C("Rowing machine","Rowing machine","Easy pace","Cardio","Legs push first, then lean back, then pull the handle in. Chest tall, neck long."), ['rower']],
+    [['cardio'], C("SkiErg","Ski erg","Easy pace","Cardio","Reach up, pull down with soft elbows, hinge from the hips. Chest tall, neck long."), ['skierg']]
+  ];
+  NEWG.forEach(function(r){
+    r[0].forEach(function(k){ var e = Object.assign({}, r[1]); e.eq = r[2]; LIB[k].push(e); });
+    EQMAP[r[1].n] = r[2];
+  });
+  /* Cooldown after the gym: neck and upper back first, mat preferred. */
+  var COOLP = {
+    c1:["Child\u2019s pose","Thread the needle","Open book rotation","Cat-cow","Chair thoracic extension","Upper back stretch"],
+    c2:["Levator scapulae stretch","Side neck stretch","Upper neck release","Gentle neck turns","Chin tuck stretch","Chin to chest stretch"],
+    c3:["Doorway chest stretch","Wall chest opener","Sphinx pose","Chest stretch","Behind-the-head chest stretch","Overhead lat stretch"],
+    c4:["Diaphragmatic breathing","Lying chin tuck","Dead hang","Wall chin tuck"]
+  };
+  ['d1','d2'].forEach(function(p){
+    Object.keys(COOLP).forEach(function(k){
+      LIB[p + k] = COOLP[k].map(function(n){ var e = findEx(n); return e ? {n:e.n, db:e.db, reps:e.reps, f:e.f, cue:e.cue, eq:(n === 'Dead hang' ? ['bar'] : []), cool:true} : null; }).filter(Boolean);
+    });
+  });
   Object.keys(LIB).forEach(function(k){ LIB[k].forEach(function(ex){ ex.eq = EQMAP[ex.n] || []; }); });
 
   function slots(p){
@@ -1076,7 +1123,8 @@ html,body{background:#000!important}
       {id:'s1',sec:'strength',lib:p+'s1'},{id:'s2',sec:'strength',lib:p+'s2'},{id:'s3',sec:'strength',lib:p+'s3'},
       {id:'s4',sec:'strength',lib:p+'s4'},{id:'s5',sec:'strength',lib:p+'s5'},
       {id:'k1',sec:'core',lib:p+'k1'},{id:'k2',sec:'core',lib:p+'k2'},
-      {id:'nA',sec:'neck',lib:'nA'},{id:'nB',sec:'neck',lib:'nB'},{id:'nC',sec:'neck',lib:'nC'}
+      {id:'nA',sec:'neck',lib:'nA'},{id:'nB',sec:'neck',lib:'nB'},{id:'nC',sec:'neck',lib:'nC'},
+      {id:'c1',sec:'cool',lib:p+'c1'},{id:'c2',sec:'cool',lib:p+'c2'},{id:'c3',sec:'cool',lib:p+'c3'},{id:'c4',sec:'cool',lib:p+'c4'}
     ];
   }
   function yslots(p, cnt){
@@ -1152,8 +1200,9 @@ html,body{background:#000!important}
 
   /* The mat is a per-mode setting: off by default at the gym, on by default for yoga. */
   function matKey(){ return isY(DAYS[state.day].mode) ? 'matY' : 'mat'; }
-  function matOn(){ return isY(DAYS[state.day].mode) ? state.eq.matY !== false : state.eq.mat === true; }
-  function ok(ex){ return ex.eq.every(function(k){ return k === 'mat' ? matOn() : state.eq[k] !== false; }); }
+  function eqOn(k){ return state.eq[k] === undefined ? !EQOFF[k] : state.eq[k] !== false; }
+  function matOn(){ return isY(DAYS[state.day].mode) ? state.eq.matY !== false : state.eq.mat !== false; }
+  function ok(ex){ return ex.eq.every(function(k){ return k === 'mat' ? matOn() : eqOn(k); }); }
   function disliked(ex){ return state.fb[ex.n] === -1; }
   /* Resolve each slot in order. Keep the stored pick when it is usable and not disliked, otherwise take the best option: available, unused and not disliked first. */
   function otherNames(d){
@@ -1168,7 +1217,7 @@ html,body{background:#000!important}
     return out;
   }
   function wpick(lib, from){
-    var w = from.map(function(i){ return state.fb[lib[i].n] === 1 ? 3 : 1; });
+    var w = from.map(function(i){ var e = lib[i], q = e.eq || [], b = 3; if(q.some(function(k){ return MACHK[k]; })) b = 1; else if(q.some(function(k){ return k === 'cable' || k === 'trx' || k === 'bar'; })) b = 4; if(e.cool && q.indexOf('mat') >= 0 && matOn()) b = Math.max(b, 4); return b * (state.fb[e.n] === 1 ? 3 : 1); });
     var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, k = 0;
     while(k < from.length - 1 && r >= w[k]){ r -= w[k]; k++; }
     return from[k];
@@ -1245,9 +1294,10 @@ html,body{background:#000!important}
     var c0 = Math.round(10 + (T - 60) / 30 * 5);
     var have = sl.filter(function(x){ return exOf(d, x); });
     var coreN = have.filter(function(x){ return x.sec === 'core'; }).length;
-    var t = {cardio:c0, warm:0, neck:10, core:coreN ? 8 : 0, strength:0};
-    t.strength = T - c0 - 10 - t.core;
-    ['cardio','neck','strength','core'].forEach(function(k){ if(typeof ov[k] === 'number') t[k] = ov[k]; });
+    var coolN = have.filter(function(x){ return x.sec === 'cool'; }).length;
+    var t = {cardio:c0, warm:0, neck:10, core:coreN ? 8 : 0, cool:coolN ? 5 : 0, strength:0};
+    t.strength = T - c0 - 10 - t.core - t.cool;
+    ['cardio','neck','strength','core','cool'].forEach(function(k){ if(typeof ov[k] === 'number') t[k] = ov[k]; });
     var hasWarm = have.some(function(x){ return x.sec === 'warm'; });
     var hasNeck = have.some(function(x){ return x.sec === 'neck'; });
     var avail = have.filter(function(x){ return x.sec === 'strength'; }).length;
@@ -1265,11 +1315,12 @@ html,body{background:#000!important}
         if(lifts < n){ var sets = 4 + (lifts < extra ? 1 : 0); rows.push({s:s,ex:ex,sets:sets,min:sets * 2.5}); }
         lifts++;
       } else if(s.sec === 'core') rows.push({s:s,ex:ex,sets:3,min:t.core / coreN});
+      else if(s.sec === 'cool') rows.push({s:s,ex:ex,min:t.cool / coolN});
       else rows.push({s:s,ex:ex});
     });
-    var times = {cardio:cardio, warm:hasWarm ? t.warm : 0, strength:10 * n + 2.5 * extra, neck:hasNeck ? t.neck : 0, core:coreN ? t.core : 0};
-    return {rows:rows, times:times, req:{cardio:cardio, warm:t.warm, strength:t.strength, neck:t.neck, core:t.core}, rounds:rounds, lifts:n, coreN:coreN,
-            total:times.cardio + times.warm + times.strength + times.neck + times.core};
+    var times = {cardio:cardio, warm:hasWarm ? t.warm : 0, strength:10 * n + 2.5 * extra, neck:hasNeck ? t.neck : 0, core:coreN ? t.core : 0, cool:coolN ? t.cool : 0};
+    return {rows:rows, times:times, req:{cardio:cardio, warm:t.warm, strength:t.strength, neck:t.neck, core:t.core, cool:t.cool}, rounds:rounds, lifts:n, coreN:coreN, coolN:coolN,
+            total:times.cardio + times.warm + times.strength + times.neck + times.core + times.cool};
   }
 
   function usedNames(d, exceptId){
@@ -1302,6 +1353,7 @@ html,body{background:#000!important}
     cardio:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
     strength:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
     core:'<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M12 3v18M7 9h10M7 15h10"/>',
+    cool:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
     neck:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
     y1:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
     y2:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
@@ -1409,7 +1461,7 @@ html,body{background:#000!important}
   }
   function countText(sc, B, k){
     if(isY(DAYS[state.day].mode)) return B.counts[k] + (B.counts[k] === 1 ? ' move' : ' moves');
-    return k === 'cardio' ? '' : k === 'core' ? B.coreN + (B.coreN === 1 ? ' move' : ' moves') : k === 'strength' ? B.lifts + (B.lifts === 1 ? ' lift' : ' lifts') : B.rounds[k] + (B.rounds[k] === 1 ? ' round' : ' rounds');
+    return k === 'cardio' ? '' : k === 'core' ? B.coreN + (B.coreN === 1 ? ' move' : ' moves') : k === 'cool' ? B.coolN + (B.coolN === 1 ? ' move' : ' moves') : k === 'strength' ? B.lifts + (B.lifts === 1 ? ' lift' : ' lifts') : B.rounds[k] + (B.rounds[k] === 1 ? ' round' : ' rounds');
   }
 
   function render(){
@@ -1455,6 +1507,7 @@ html,body{background:#000!important}
         var ex = r.ex, setsCell, timeCell = '';
         if(k === 'strength'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps) + '<span>rest 2 min</span>'; timeCell = fmt(r.min) + ' min'; }
         else if(k === 'core'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
+        else if(k === 'cool'){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
         else if(isY(P.mode)){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
         else if(k === 'cardio'){ setsCell = esc(ex.reps); timeCell = fmt(r.min) + ' min'; }
         else setsCell = esc(ex.reps);
@@ -1551,7 +1604,7 @@ html,body{background:#000!important}
       EQ.forEach(function(e){
         if(e.g !== g){ g = e.g; h += '<div class="pophead">' + g + '</div>'; }
         var isMat = e.k === 'mat';
-        h += '<button class="opt" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : state.eq[e.k] !== false) + '"><span class="bx">' + CHECK + '</span><span>' + (isMat ? 'Mat for ' + (isY(DAYS[state.day].mode) ? 'yoga' : 'gym') : e.n) + '</span>' + eqThumb(e.k) + '</button>';
+        h += '<button class="opt" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : eqOn(e.k)) + '"><span class="bx">' + CHECK + '</span><span>' + (isMat ? 'Mat for ' + (isY(DAYS[state.day].mode) ? 'yoga' : 'gym') : e.n) + '</span>' + eqThumb(e.k) + '</button>';
       });
       return h;
     }
@@ -1591,7 +1644,7 @@ html,body{background:#000!important}
   var RECF = /^(back|upper back|rear shoulders|posture|spine|lats)$/i;
   var RECN = /row|pull-apart|pulldown|pull-down|face pull|reverse fly|rear.delt|external rotation|chin tuck|chest stretch|chest opener|wall chest|thoracic|cat|superman|back extension|bridge|hip thrust|glute|deadlift|good morning|dead bug|plank|bird|upward|overhead reach|overhead stretch|cobra|sphinx|child|thread|puppy|twist|spinal|middle back|dynamic back|band bench|incline bench pull|bench row/i;
   var RECX = /shrug|upper trap|triceps|biceps|quad|calf|hamstring|groin|forearm|wrist/i;
-  var HARDN = /^(barbell back squat|wide-stance barbell squat|front barbell squat|zercher squat|band shoulder press|dumbbell shrug|cable shrug)$/i;
+  var HARDN = /^(negative pull-up|suspension split squat|seated dumbbell shoulder press|barbell back squat|wide-stance barbell squat|front barbell squat|zercher squat|band shoulder press|dumbbell shrug|cable shrug)$/i;
   function isHard(ex){ return !!ex && HARDN.test(ex.n); }
   function isRec(ex){
     if(!ex || isHard(ex)) return false;
@@ -1624,7 +1677,7 @@ html,body{background:#000!important}
     var late = [], order = EQ.map(function(e){ return e.k; });
     order.concat(['none', 'warm']).forEach(function(k){
       var list = all.filter(function(ex){ return ex._k === k; }); if(!list.length) return;
-      var avail = (k === 'none' || k === 'warm') ? true : (k === 'mat' ? matOn() : state.eq[k] !== false);
+      var avail = (k === 'none' || k === 'warm') ? true : (k === 'mat' ? matOn() : eqOn(k));
       var o = {k:k, label:k === 'none' ? 'Bodyweight' : (k === 'warm' ? 'Warm-up and neck' : EQN[k]), list:list, avail:avail};
       (k === 'none' || k === 'warm' ? late : g).push(o);
     });
@@ -1792,7 +1845,7 @@ html,body{background:#000!important}
     if(one){
       var k = one.getAttribute('data-eq');
       if(k === 'mat'){ var mk = matKey(); state.eq[mk] = !matOn(); }
-      else if(state.eq[k] === false) delete state.eq[k]; else state.eq[k] = false;
+      else state.eq[k] = !eqOn(k);
       renderPop(); render(); return;
     }
     var clr = e.target.closest('[data-fbclear]');
