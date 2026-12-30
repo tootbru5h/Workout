@@ -514,6 +514,11 @@ html,body{background:#000!important}
 .dhist{margin-top:22px;display:grid;gap:2px;font-size:13px;color:var(--ink-2)}
 .dhead{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);padding:0 4px 8px}
 .drow{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}
+.undob{margin-left:10px;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:var(--ink-2);background:var(--gfill);box-shadow:var(--gedge);cursor:pointer}
+.dayl{padding:4px 2px 12px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px}
+.dayl[hidden]{display:none}
+.zbtn{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.zbtn svg{color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -529,16 +534,13 @@ html,body{background:#000!important}
       <div class="acts">
         <button class="addb" id="btnLen" type="button" aria-expanded="false" aria-controls="lenPanel"><span id="lenBtn">75 min</span></button>
         <button class="sbtn" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button>
-        <button class="sbtn" id="btnLib" type="button" aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
+        <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
         <button class="sbtn" id="btnShuffle" type="button" aria-label="Shuffle this day" title="Shuffle this day">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
         </button>
         <button class="sbtn" id="btnEq" type="button" aria-expanded="false" aria-label="Settings" title="Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
     </header>
-    <div class="bar">
-      <nav class="tabs" id="tabs" aria-label="Plans"></nav>
-    </div>
     <div class="len rng" id="lenPanel" hidden>
       <div class="lh"><h2>Session length</h2><div class="sub" id="minsOut">75 min</div></div>
       <input type="range" id="mins" min="60" max="90" step="5" value="75" aria-label="Session length in minutes">
@@ -547,6 +549,7 @@ html,body{background:#000!important}
     </div>
     <div class="scroll" id="scroll">
       <div class="inner">
+        <div class="dayl" id="dayl"></div>
         <div class="r th"><div class="c-ex">Exercise</div><div>Sets</div><div>Time</div><div></div></div>
         <div id="plan"></div>
         <div class="donebox" id="donebox"></div>
@@ -585,7 +588,7 @@ html,body{background:#000!important}
     {k:'strength',name:'Strength',color:'var(--c-strength)',r:{min:10,max:60,step:1}},
     {k:'core',name:'Core',color:'var(--c-warm)',r:{min:5,max:15,step:1}},
     {k:'neck',name:'Neck and tension circuit',color:'var(--c-neck)',r:{min:5,max:20,step:5}},
-    {k:'cool',name:'Cooldown',color:'var(--c-warm)',r:{min:3,max:12,step:1}}
+    {k:'cool',name:'Cooldown',color:'var(--c-warm)',r:{min:3,max:9,step:1}}
   ];
   var YWSECS = [
     {k:'y1',name:'Arrive and breathe',color:'var(--c-cardio)',share:.15,r:{min:1,max:10,step:1}},
@@ -599,12 +602,15 @@ html,body{background:#000!important}
     {k:'y3',name:'Release the neck',color:'var(--c-strength)',share:.30,r:{min:1,max:6,step:1}},
     {k:'y4',name:'Activate and strengthen',color:'var(--c-neck)',share:.25,r:{min:1,max:6,step:1}}
   ];
-  var YCSECS = [
+  var YCSECS0 = [
     {k:'y1',name:'Settle',color:'var(--c-cardio)',share:.15,r:{min:1,max:10,step:1}},
     {k:'y2',name:'Hips and legs',color:'var(--c-warm)',share:.35,r:{min:1,max:16,step:1}},
     {k:'y3',name:'Chest, shoulders and back',color:'var(--c-strength)',share:.30,r:{min:1,max:16,step:1}},
     {k:'y4',name:'Neck release',color:'var(--c-neck)',share:.20,r:{min:1,max:12,step:1}}
   ];
+  var YCSECS = YCSECS0.map(function(sc, i){ return {k:'z' + (i + 1), name:sc.name, color:sc.color, share:sc.share * .45, r:sc.r}; });
+  YWSECS.forEach(function(sc){ sc.share = sc.share * .55; });
+  var YSECS = YWSECS.concat(YCSECS);
   function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   /* C: circuit move. S: strength lift, 4 sets as a base, 2.5 min per set. */
   function C(n,db,reps,f,cue){ return {n:n,db:db,reps:reps,f:f,cue:cue}; }
@@ -1111,9 +1117,14 @@ html,body{background:#000!important}
     c4:["Diaphragmatic breathing","Lying chin tuck","Dead hang","Wall chin tuck"]
   };
   ['d1','d2'].forEach(function(p){
+    LIB[p + 'k3'] = LIB[p + 'k1'].slice();
+  });
+  LIB.nD = LIB.nA.slice(); LIB.nE = LIB.nC.slice();
+  ['d1','d2'].forEach(function(p){
     Object.keys(COOLP).forEach(function(k){
       LIB[p + k] = COOLP[k].map(function(n){ var e = findEx(n); return e ? {n:e.n, db:e.db, reps:e.reps, f:e.f, cue:e.cue, eq:(n === 'Dead hang' ? ['bar'] : []), cool:true} : null; }).filter(Boolean);
     });
+    LIB[p + 'c5'] = LIB[p + 'c1'].slice(); LIB[p + 'c6'] = LIB[p + 'c2'].slice();
   });
   Object.keys(LIB).forEach(function(k){ LIB[k].forEach(function(ex){ ex.eq = EQMAP[ex.n] || []; }); });
 
@@ -1122,9 +1133,9 @@ html,body{background:#000!important}
       {id:'cardio',sec:'cardio',lib:'cardio'},
       {id:'s1',sec:'strength',lib:p+'s1'},{id:'s2',sec:'strength',lib:p+'s2'},{id:'s3',sec:'strength',lib:p+'s3'},
       {id:'s4',sec:'strength',lib:p+'s4'},{id:'s5',sec:'strength',lib:p+'s5'},
-      {id:'k1',sec:'core',lib:p+'k1'},{id:'k2',sec:'core',lib:p+'k2'},
-      {id:'nA',sec:'neck',lib:'nA'},{id:'nB',sec:'neck',lib:'nB'},{id:'nC',sec:'neck',lib:'nC'},
-      {id:'c1',sec:'cool',lib:p+'c1'},{id:'c2',sec:'cool',lib:p+'c2'},{id:'c3',sec:'cool',lib:p+'c3'},{id:'c4',sec:'cool',lib:p+'c4'}
+      {id:'k1',sec:'core',lib:p+'k1'},{id:'k2',sec:'core',lib:p+'k2'},{id:'k3',sec:'core',lib:p+'k3'},
+      {id:'nA',sec:'neck',lib:'nA'},{id:'nB',sec:'neck',lib:'nB'},{id:'nC',sec:'neck',lib:'nC'},{id:'nD',sec:'neck',lib:'nD'},{id:'nE',sec:'neck',lib:'nE'},
+      {id:'c1',sec:'cool',lib:p+'c1'},{id:'c2',sec:'cool',lib:p+'c2'},{id:'c3',sec:'cool',lib:p+'c3'},{id:'c4',sec:'cool',lib:p+'c4'},{id:'c5',sec:'cool',lib:p+'c5'},{id:'c6',sec:'cool',lib:p+'c6'}
     ];
   }
   function yslots(p, cnt){
@@ -1134,24 +1145,31 @@ html,body{background:#000!important}
     });
     return out;
   }
+  function yslotsZ(p, cnt){
+    var out = [];
+    ['y1','y2','y3','y4'].forEach(function(k, i){
+      for(var j = 0; j < cnt[i]; j++){ var l = String.fromCharCode(97 + j); out.push({id:'z' + (i + 1) + l, sec:'z' + (i + 1), lib:p + k + l}); }
+    });
+    return out;
+  }
   /* Both gym days cover legs, push and pull from the first three lifts. Longer sessions add hinge, single-leg, core and rear shoulder work. */
   var DAYS = [
     {mode:'gym',title:'Day 1',sub:'Squat, push, row',secs:GSECS,slots:slots('d1')},
     {mode:'gym',title:'Day 2',sub:'Hinge, pull, press',secs:GSECS,slots:slots('d2')},
-    {mode:'yoga',title:'Warm-up',sub:'Yoga flow',secs:YWSECS,slots:yslots('w',[3,4,5,5])},
+    {mode:'yoga',title:'Yoga',sub:'Warm-up to cool-down',secs:YSECS,slots:yslots('w',[3,4,5,5]).concat(yslotsZ('c',[3,5,5,4]))},
     {mode:'yoga',title:'Cool-down',sub:'Stretch',secs:YCSECS,slots:yslots('c',[3,5,5,4])},
     {mode:'neck',title:'Neck relief',sub:'Release and activate',secs:NSECS,slots:yslots('n',[2,3,3,3])}
   ];
   var MODES = {
     gym:{label:'Gym',sub:'Two training days',min:60,max:90,def:75,days:[0,1]},
-    yoga:{label:'Yoga',sub:'Warm-up and cool-down',min:5,max:30,def:15,days:[2,3]},
+    yoga:{label:'Yoga',sub:'Warm-up to cool-down',min:15,max:45,def:30,days:[2]},
     neck:{label:'Neck',sub:'Release and activate',min:5,max:15,def:10,days:[4]}
   };
   function isY(m){ return m === 'yoga' || m === 'neck'; }
   function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:15,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[]};
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[], yv:2};
   var TTL = 48 * 3600 * 1000, LOCALFRESH = true;
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1162,20 +1180,21 @@ html,body{background:#000!important}
         state.sec[qi] = (sv.sec && sv.sec[qi] && typeof sv.sec[qi] === 'object') ? sv.sec[qi] : {};
       }
       if(typeof sv.mins === 'number') state.mins.gym = sv.mins;
-      else if(sv.mins && typeof sv.mins === 'object'){ state.mins.gym = +sv.mins.gym || 75; state.mins.yoga = Math.min(30, Math.max(5, +sv.mins.yoga || 15)); state.mins.neck = Math.min(15, Math.max(5, +sv.mins.neck || 10)); }
+      else if(sv.mins && typeof sv.mins === 'object'){ state.mins.gym = +sv.mins.gym || 75; state.mins.yoga = sv.yv === 2 ? Math.min(45, Math.max(15, +sv.mins.yoga || 30)) : 30; state.mins.neck = Math.min(15, Math.max(5, +sv.mins.neck || 10)); }
       if(sv.alt && typeof sv.alt === 'object') state.alt = sv.alt;
       if(typeof sv.zoom === 'number') state.zoom = Math.min(160, Math.max(70, Math.round(sv.zoom / 10) * 10));
       if(sv.view === 'regular') state.view = 'regular';
       if(sv.mode === 'yoga' || sv.mode === 'neck') state.mode = sv.mode;
       if(typeof sv.day === 'number' && DAYS[sv.day] && DAYS[sv.day].mode === state.mode) state.day = sv.day;
       else state.day = MODES[state.mode].days[0];
-      if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:+sv.last.yoga || 2, neck:4};
+      if(state.mode === 'yoga') state.day = 2;
+      if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:2, neck:4};
       state.planAt = +sv.planAt || Date.now();
       state.done = Array.isArray(sv.done) ? sv.done.filter(function(x){ return x && x.t; }).slice(-100) : [];
       LOCALFRESH = false;
       if(Date.now() - state.planAt > TTL){
         state.picks = [{},{},{},{},{}]; state.sec = [{},{},{},{},{}]; state.alt = {};
-        state.mins = {gym:75, yoga:15, neck:10}; state.planAt = Date.now(); LOCALFRESH = true;
+        state.mins = {gym:75, yoga:30, neck:10}; state.planAt = Date.now(); LOCALFRESH = true;
       }
     }
   }catch(e){}
@@ -1187,6 +1206,7 @@ html,body{background:#000!important}
       if(typeof y === 'number' && x === y && DAYS[pr[0]].slots.some(function(o){ return o.id === sl.id && o.lib === sl.lib; })) delete state.picks[pr[1]][sl.id];
     });
   });
+  if(state.mode === 'gym'){ var gl = state.done.filter(function(e){ return e.m === 'gym' && (e.d === 0 || e.d === 1); }).pop(); state.day = gl ? 1 - gl.d : (state.day === 1 ? 1 : 0); state.last.gym = state.day; }
   function applyZoom(){ document.documentElement.style.zoom = state.zoom === 100 ? '' : String(state.zoom / 100); }
   applyZoom();
   function applyView(){ document.documentElement.setAttribute('data-view', state.view === 'regular' ? 'regular' : 'condensed'); }
@@ -1298,6 +1318,16 @@ html,body{background:#000!important}
     var t = {cardio:c0, warm:0, neck:10, core:coreN ? 8 : 0, cool:coolN ? 5 : 0, strength:0};
     t.strength = T - c0 - 10 - t.core - t.cool;
     ['cardio','neck','strength','core','cool'].forEach(function(k){ if(typeof ov[k] === 'number') t[k] = ov[k]; });
+    var cnt = function(k){ return have.filter(function(x){ return x.sec === k; }).length; };
+    var nNeck = cnt('neck') ? Math.min(cnt('neck'), 5, Math.max(2, Math.round(t.neck / 2.5))) : 0;
+    var nCore = coreN ? Math.min(coreN, 3, Math.max(1, Math.round(t.core / 4))) : 0;
+    var nCool = coolN ? Math.min(coolN, 6, Math.max(2, Math.ceil(t.cool / 1.5))) : 0;
+    var seen = {};
+    have = have.filter(function(x){
+      var lim = x.sec === 'neck' ? nNeck : x.sec === 'core' ? nCore : x.sec === 'cool' ? nCool : 99;
+      seen[x.sec] = (seen[x.sec] || 0) + 1; return seen[x.sec] <= lim;
+    });
+    coreN = nCore; coolN = nCool;
     var hasWarm = have.some(function(x){ return x.sec === 'warm'; });
     var hasNeck = have.some(function(x){ return x.sec === 'neck'; });
     var avail = have.filter(function(x){ return x.sec === 'strength'; }).length;
@@ -1306,7 +1336,7 @@ html,body{background:#000!important}
     var left = t.strength - 10 * n - 2.5 * extra;
     var cardio = t.cardio;
     if(typeof ov.cardio !== 'number') cardio += Math.max(0, Math.min(15 - cardio, left));
-    var rounds = {warm: Math.max(1, Math.round(t.warm / (10 / 3))), neck: Math.max(1, Math.round(t.neck / (10 / 3)))};
+    var rounds = {warm: Math.max(1, Math.round(t.warm / (10 / 3))), neck: Math.max(1, Math.round(t.neck / (Math.max(1, nNeck) * 1.1)))};
     var rows = [], lifts = 0;
     have.forEach(function(s){
       var ex = exOf(d, s);
@@ -1319,7 +1349,7 @@ html,body{background:#000!important}
       else rows.push({s:s,ex:ex});
     });
     var times = {cardio:cardio, warm:hasWarm ? t.warm : 0, strength:10 * n + 2.5 * extra, neck:hasNeck ? t.neck : 0, core:coreN ? t.core : 0, cool:coolN ? t.cool : 0};
-    return {rows:rows, times:times, req:{cardio:cardio, warm:t.warm, strength:t.strength, neck:t.neck, core:t.core, cool:t.cool}, rounds:rounds, lifts:n, coreN:coreN, coolN:coolN,
+    return {rows:rows, times:times, req:{cardio:cardio, warm:t.warm, strength:t.strength, neck:t.neck, core:t.core, cool:t.cool}, rounds:rounds, lifts:n, coreN:coreN, coolN:coolN, neckN:nNeck,
             total:times.cardio + times.warm + times.strength + times.neck + times.core + times.cool};
   }
 
@@ -1360,6 +1390,7 @@ html,body{background:#000!important}
     y3:'<circle cx="12" cy="5" r="2"/><path d="M12 8v7M8 11h8M12 15l-3 6M12 15l3 6"/>',
     y4:'<circle cx="12" cy="5" r="2"/><path d="M4 9l8 3 8-3M12 12v4M10 21l2-5 2 5"/>'
   };
+  SECP.z1 = SECP.y1; SECP.z2 = SECP.y2; SECP.z3 = SECP.y3; SECP.z4 = SECP.y4;
   function SECICON(k){ return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (SECP[k] || '') + '</svg>'; }
   var REFRESH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
 
@@ -1461,7 +1492,7 @@ html,body{background:#000!important}
   }
   function countText(sc, B, k){
     if(isY(DAYS[state.day].mode)) return B.counts[k] + (B.counts[k] === 1 ? ' move' : ' moves');
-    return k === 'cardio' ? '' : k === 'core' ? B.coreN + (B.coreN === 1 ? ' move' : ' moves') : k === 'cool' ? B.coolN + (B.coolN === 1 ? ' move' : ' moves') : k === 'strength' ? B.lifts + (B.lifts === 1 ? ' lift' : ' lifts') : B.rounds[k] + (B.rounds[k] === 1 ? ' round' : ' rounds');
+    return k === 'cardio' ? '' : k === 'core' ? B.coreN + (B.coreN === 1 ? ' move' : ' moves') : k === 'cool' ? B.coolN + (B.coolN === 1 ? ' move' : ' moves') : k === 'strength' ? B.lifts + (B.lifts === 1 ? ' lift' : ' lifts') : k === 'neck' ? B.neckN + ' moves \u00b7 ' + B.rounds.neck + (B.rounds.neck === 1 ? ' round' : ' rounds') : B.rounds[k] + (B.rounds[k] === 1 ? ' round' : ' rounds');
   }
 
   function render(){
@@ -1471,11 +1502,6 @@ html,body{background:#000!important}
     [].forEach.call(document.querySelectorAll('[data-mtog]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mtog') === state.mode)); });
     btnPlay.hidden = !isY(P.mode) || btnPlay.getAttribute('data-nospeech') === '1';
     if(G.on && G.q.length && G.planIdx !== undefined && G.planIdx !== d) stopGuide();
-    document.getElementById('tabs').innerHTML = M.days.map(function(i){
-      var x = DAYS[i];
-      return '<button class="tab" type="button" data-day="' + i + '" aria-pressed="' + (i === d) + '"><span>' + x.title + '</span><span class="n">' + x.sub + '</span></button>';
-    }).join('');
-
     var sv = Math.min(M.max, Math.max(M.min, Math.round(total / 5) * 5));
     var rg = document.getElementById('mins');
     rg.min = M.min; rg.max = M.max; rg.value = sv;
@@ -1487,7 +1513,8 @@ html,body{background:#000!important}
       tk += '<button type="button" data-min="' + t + '" aria-pressed="' + (t === sv && total === sv) + '" style="left:calc(7px + (100% - 14px) * ' + ((t - M.min) / (M.max - M.min)) + ')">' + t + '</button>';
     }
     document.getElementById('ticks').innerHTML = tk;
-    document.getElementById('meta').textContent = fmt(total) + ' min planned';
+    document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
+    var dl = document.getElementById('dayl'); dl.textContent = P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub : ''; dl.hidden = P.mode !== 'gym';
 
     P.secs.forEach(function(sc){
       var k = sc.k, sec = document.getElementById('sec-' + k);
@@ -1533,6 +1560,11 @@ html,body{background:#000!important}
 
   function dayKey(t){ var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
   function doneToday(d){ var k = dayKey(Date.now()); for(var i = state.done.length - 1; i >= 0; i--){ if(state.done[i].d === d && dayKey(state.done[i].t) === k) return i; } return -1; }
+  function gymNext(){
+    for(var i = state.done.length - 1; i >= 0; i--){ var e = state.done[i]; if(e.m === 'gym' && (e.d === 0 || e.d === 1)) return 1 - e.d; }
+    return 0;
+  }
+  function gymSync(){ if(state.mode === 'gym'){ state.day = gymNext(); state.last.gym = state.day; } }
   function renderDone(){
     var el = document.getElementById('donebox'); if(!el) return;
     var d = state.day, P = DAYS[d], on = doneToday(d) >= 0, CK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1541,15 +1573,17 @@ html,body{background:#000!important}
       var dt = new Date(e.t).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
       return '<div class="drow"><span>' + esc(dt) + '</span><span>' + esc(e.n) + (e.min ? ' \u00b7 ' + e.min + ' min' : '') + '</span></div>';
     }).join('');
+    hist = hist.replace(/<\/span><\/div>/, '</span><button class="undob" type="button" data-undo="1" aria-label="Undo last completed">Undo</button></div>');
     el.innerHTML = '<button class="donebtn" type="button" data-done="1" aria-pressed="' + on + '">' + CK + '<span>' + (on ? 'Completed today' : 'Mark ' + (P.mode === 'gym' ? 'workout' : esc(P.title.toLowerCase())) + ' as completed') + '</span></button>' +
       (state.done.length ? '<div class="dhist"><div class="dhead"><span>Completed</span><span>' + nWeek + ' this week</span></div>' + hist + '</div>' : '');
   }
   document.getElementById('donebox').addEventListener('click', function(e){
+    if(e.target.closest('[data-undo]')){ state.done.pop(); gymSync(); save(); render(); return; }
     if(!e.target.closest('[data-done]')) return;
     var d = state.day, i = doneToday(d);
     if(i >= 0) state.done.splice(i, 1);
     else state.done.push({t:Date.now(), d:d, n:MODES[DAYS[d].mode].label + ' \u00b7 ' + DAYS[d].title, m:DAYS[d].mode, min:state.mins[DAYS[d].mode]});
-    state.done = state.done.slice(-100); save(); renderDone();
+    state.done = state.done.slice(-100); gymSync(); save(); render();
   });
 
   function fitPics(){
@@ -1564,10 +1598,6 @@ html,body{background:#000!important}
   function clearSec(mode){ MODES[mode].days.forEach(function(i){ state.sec[i] = {}; }); }
   function slotById(d, id){ return DAYS[d].slots.filter(function(s){ return s.id === id; })[0]; }
 
-  document.getElementById('tabs').addEventListener('click', function(e){
-    var b = e.target.closest('[data-day]'); if(!b) return;
-    state.day = +b.getAttribute('data-day'); state.last[state.mode] = state.day; render();
-  });
   document.getElementById('mins').addEventListener('input', function(e){ state.mins[DAYS[state.day].mode] = +e.target.value; clearSec(DAYS[state.day].mode); render(); });
   /* length slider toggle */
   var lenBtn = document.getElementById('btnLen'), lenPanel = document.getElementById('lenPanel');
@@ -1594,7 +1624,7 @@ html,body{background:#000!important}
     return '<div class="phead"><div class="pin"><div class="libtop"><b>Settings</b><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div></div></div><div class="pin pbody">' + popInner() + '</div>';
   }
   function popInner(){
-    var h = '<div class="zrow"><span>View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '>\u2212</button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '>+</button></div></div>' +
+    var h = '<button class="zrow zbtn" type="button" data-openlib="1"><span>Exercises by equipment</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' + '<div class="zrow"><span>View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '>\u2212</button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '>+</button></div></div>' +
       '<div class="zrow"><span>Card view</span><div class="mtog vtog" role="group" aria-label="Card view"><button type="button" data-view="condensed" aria-pressed="' + (state.view !== 'regular') + '">Condensed</button><button type="button" data-view="regular" aria-pressed="' + (state.view === 'regular') + '">Regular</button></div></div>' +
       '<nav class="tabs" aria-label="Panel">' +
       '<button class="tab" type="button" data-ptab="eq" aria-pressed="' + (popTab === 'eq') + '">Equipment</button>' +
@@ -1828,7 +1858,7 @@ html,body{background:#000!important}
   }
   function closeEq(){ pop.classList.remove('on'); popscrim.classList.remove('on'); eqBtn.setAttribute('aria-expanded', 'false'); }
   eqBtn.addEventListener('click', function(){ if(pop.classList.contains('on')) closeEq(); else openEq(); });
-  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); });
+  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); if(e.target.closest('[data-openlib]')){ closeEq(); openLib(); } });
   popscrim.addEventListener('click', function(){ closeEq(); closeLib(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(pop.classList.contains('on')) closeEq(); if(libEl.classList.contains('on') && !zoomEl.classList.contains('on')) closeLib(); } });
   window.addEventListener('resize', function(){ if(pop.classList.contains('on')) placePop(); });
@@ -1931,7 +1961,7 @@ html,body{background:#000!important}
   var LEAD = 10;
   var TIPS = {"World’s greatest stretch": "Tip: if the elbow will not reach the floor, rest it on your front thigh or a block. Go slowly.", "Child’s pose": "Tip: if your hips do not reach your heels, slide a cushion between them. Let the breath fill your back ribs.", "Cat-cow": "Tip: keep the movement small if your neck feels tight. Let your head follow your spine, not lead it.", "Cat-cow flow": "Tip: stay gentle in your wrists. If they feel sore, come onto your fists or forearms.", "Seated spinal twist": "Tip: turn from your ribs, not your neck. Keep both sit bones grounded.", "Runner’s stretch": "Tip: keep your hips square and your front knee over your ankle. Use your hands for support.", "Low lunge reach": "Tip: if your knee is sore, add a folded towel under it. Lift the chest, not the chin.", "Kneeling hip flexor stretch": "Tip: tuck your tailbone before you lean forward. You should feel it at the front of the hip, not the lower back.", "Pelvic tilt bridge": "Tip: peel up one bone at a time, and stop before your lower back arches.", "Glute bridge": "Tip: press through your heels and keep your ribs down. Do not tuck your chin.", "Superman lift": "Tip: lift only a little and keep your eyes on the floor. Your neck stays long.", "Baby cobra": "Tip: keep your elbows close and your hips heavy. Think of lengthening, not pushing up.", "Half sun salutation": "Tip: bend your knees as much as you like when you fold. Rise slowly to avoid getting dizzy.", "Downward dog pedal": "Tip: bend your knees generously and lengthen your spine. It does not need to look perfect.", "Plank to rest flow": "Tip: if your wrists complain, skip the plank and just rock between all fours and child’s pose.", "Hamstring hinge": "Tip: bend your knees slightly and hinge from the hips. Stop when you feel a gentle pull.", "Leg-up hamstring stretch": "Tip: loop a towel around your foot if you cannot reach. Keep your head and neck relaxed.", "Sit squat": "Tip: hold on to something if you need balance. Keep your heels down and your chest tall.", "Bodyweight squat": "Tip: send your hips back like sitting on a chair, and keep your knees tracking over your toes.", "Elbows back": "Tip: think of squeezing a pencil between your shoulder blades. Keep your ribs soft.", "Chin tuck stretch": "Tip: this is a gentle nod, not a push. Stop if you feel any tingling in your arms.", "Side neck stretch": "Tip: let the weight of your head do the work. Keep the opposite shoulder low and relaxed.", "Upper back stretch": "Tip: round through your upper back, not your lower back. Breathe into your shoulder blades.", "Wall chest opener": "Tip: turn away slowly. Keep your shoulder down and away from your ear.", "Behind-the-head chest stretch": "Tip: keep your ribs from flaring. If your neck feels strained, rest your hands on your upper back instead.", "Middle back stretch": "Tip: let your head hang heavy. Reach your hands forward to feel the stretch between your shoulder blades.", "Triceps stretch": "Tip: keep your head tall and press gently on the elbow. Do not pull hard.", "Figure-four stretch": "Tip: flex the top foot to protect your knee. Hinge forward only until you feel it in the hip.", "Standing quad stretch": "Tip: stand near a wall for balance. Keep your knees together and your hips level.", "Chair upper body stretch": "Tip: let your chest sink slowly between your arms. Keep your neck in line with your spine.", "Shoulder shrugs": "Tip: lift up toward your ears, hold for a breath, then drop with a sigh."};
   var SWITCHES = [{c:'switch-sides', t:'Now switch sides, and repeat on the other side.'}].concat([{"c": "switch-sides-2", "t": "Now switch sides. Take a slow breath first, then move gently."}, {"c": "switch-sides-3", "t": "Switch sides. Notice if one side feels tighter, and go easy there."}, {"c": "switch-sides-4", "t": "Other side now. Let your shoulders drop away from your ears."}]);
-  var INTROTXT = {"neck-relief": "Let\u2019s begin our neck routine. Sit or lie somewhere comfortable, and breathe slowly. Move gently, never force a stretch, and stop if your arm tingles.", "warm-up": "Let’s begin our yoga warm-up. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "cool-down": "Let’s begin our cool-down. Find a comfortable spot, and let your breathing slow down. Move only within a comfortable range, and stop if your arm tingles."};
+  var INTROTXT = {"yoga": "Let\u2019s begin our yoga flow. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "neck-relief": "Let\u2019s begin our neck routine. Sit or lie somewhere comfortable, and breathe slowly. Move gently, never force a stretch, and stop if your arm tingles.", "warm-up": "Let’s begin our yoga warm-up. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "cool-down": "Let’s begin our cool-down. Find a comfortable spot, and let your breathing slow down. Move only within a comfortable range, and stop if your arm tingles."};
   function greetWord(){ var h = new Date().getHours(); return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'; }
   function setTip(t){ var el = document.getElementById('ztip'); if(!el) return; el.textContent = t || ''; el.hidden = !t; }
   var IC = function(path){ return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; };
@@ -1945,7 +1975,7 @@ html,body{background:#000!important}
 
   /* play clips one after another. A stale token means the step changed, so the old chain stops. */
   var SPR = {"baby-cobra":[0.25,12.943],"cat-cow-flow":[13.193,25.972],"downward-dog-pedal":[26.222,37.913],"greet-afternoon":[38.163,39.315],"greet-evening":[39.565,40.546],"greet-morning":[40.796,41.799],"half-sun-salutation":[42.049,57.089],"low-lunge-reach":[57.339,69.008],"plank-to-rest-flow":[69.258,79.711],"switch-sides-2":[79.961,83.844],"switch-sides-3":[84.094,88.339],"switch-sides-4":[88.589,92.109],"tip-baby-cobra":[92.359,97.33],"tip-behind-the-head-chest-stretch":[97.58,103.831],"tip-bodyweight-squat":[104.081,109.265],"tip-cat-cow-flow":[109.515,114.912],"tip-cat-cow":[115.162,120.922],"tip-chair-upper-body-stretch":[121.172,126.569],"tip-child-s-pose":[126.819,133.113],"tip-chin-tuck-stretch":[133.363,138.781],"tip-downward-dog-pedal":[139.031,144.365],"tip-elbows-back":[144.615,149.436],"tip-figure-four-stretch":[149.686,155.467],"tip-glute-bridge":[155.717,159.877],"tip-half-sun-salutation":[160.127,165.674],"tip-hamstring-hinge":[165.924,171.044],"tip-kneeling-hip-flexor-stretch":[171.294,177.523],"tip-leg-up-hamstring-stretch":[177.773,182.829],"tip-low-lunge-reach":[183.079,188.391],"tip-middle-back-stretch":[188.641,194.145],"tip-pelvic-tilt-bridge":[194.395,198.982],"tip-plank-to-rest-flow":[199.232,205.248],"tip-runner-s-stretch":[205.498,210.661],"tip-seated-spinal-twist":[210.911,215.113],"tip-shoulder-shrugs":[215.363,219.758],"tip-side-neck-stretch":[220.008,225.171],"tip-sit-squat":[225.421,230.391],"tip-standing-quad-stretch":[230.641,235.399],"tip-superman-lift":[235.649,240.299],"tip-triceps-stretch":[240.549,245.051],"tip-upper-back-stretch":[245.301,250.271],"tip-wall-chest-opener":[250.521,254.724],"tip-world-s-greatest-stretch":[254.974,260.819]};
-  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569], "diaphragmatic-breathing": [175.819, 188.107], "chin-nods": [188.357, 196.591], "thoracic-extension-over-a-towel": [196.841, 208.532], "chair-thoracic-extension": [208.782, 219.193], "open-book-rotation": [219.443, 231.667], "thread-the-needle": [231.917, 241.73], "levator-scapulae-stretch": [241.98, 255.569], "gentle-neck-turns": [255.819, 266.913], "upper-neck-release": [267.163, 276.891], "doorway-chest-stretch": [277.141, 288.234], "lying-chin-tuck": [288.484, 300.025], "wall-chin-tuck": [300.275, 310.921], "wall-angels": [311.171, 321.795], "shoulder-blade-squeeze": [322.045, 332.37], "prone-y-raise": [332.62, 343.564], "intro-neck-relief": [343.814, 353.03], "end-neck-relief": [353.28, 358.891], "sec-settle-and-soften": [359.141, 360.378], "sec-free-the-upper-back": [360.628, 361.887], "sec-activate-and-strengthen": [362.137, 363.694]};
+  var SPR2 = {"prone-t-arm-reach": [0.25, 13.69], "prone-hand-behind-head-lift": [13.94, 28.361], "prone-hand-behind-back-lift": [28.611, 42.755], "seated-chair-leg-slide": [43.005, 56.701], "chair-forearm-fold": [56.951, 69.111], "chair-shoulder-opener": [69.361, 80.583], "lizard-pose": [80.833, 94.017], "pigeon-pose": [94.267, 106.555], "warrior-ii": [106.805, 118.559], "garland-pose": [118.809, 130.415], "sphinx-pose": [130.665, 143.486], "cobra-pose": [143.736, 156.536], "happy-baby": [156.786, 167.837], "halfway-1": [168.087, 172.439], "halfway-2": [172.689, 175.569], "diaphragmatic-breathing": [175.819, 188.107], "chin-nods": [188.357, 196.591], "thoracic-extension-over-a-towel": [196.841, 208.532], "chair-thoracic-extension": [208.782, 219.193], "open-book-rotation": [219.443, 231.667], "thread-the-needle": [231.917, 241.73], "levator-scapulae-stretch": [241.98, 255.569], "gentle-neck-turns": [255.819, 266.913], "upper-neck-release": [267.163, 276.891], "doorway-chest-stretch": [277.141, 288.234], "lying-chin-tuck": [288.484, 300.025], "wall-chin-tuck": [300.275, 310.921], "wall-angels": [311.171, 321.795], "shoulder-blade-squeeze": [322.045, 332.37], "prone-y-raise": [332.62, 343.564], "intro-neck-relief": [343.814, 353.03], "end-neck-relief": [353.28, 358.891], "sec-settle-and-soften": [359.141, 360.378], "sec-free-the-upper-back": [360.628, 361.887], "sec-activate-and-strengthen": [362.137, 363.694], "intro-yoga": [363.944, 374.12], "end-yoga": [374.37, 377.975]};
   var CLIPTXT = {};
   function ttsVoice(){
     try{
@@ -2002,7 +2032,7 @@ html,body{background:#000!important}
   function buildQueue(){
     var d = state.day, P = DAYS[d], B = build(d), q = [], tn = slug(P.title);
     var gw = greetWord(), yg = isY(P.mode);
-    q.push({kind:'intro', label:P.title, name:'Getting ready', info:{intro:true, name:'Good ' + gw, sub:'Let\u2019s begin our ' + (yg ? (P.mode === 'neck' ? 'neck routine' : P.title === 'Warm-up' ? 'yoga warm-up' : 'cool-down') : 'workout'), cue:(INTROTXT[tn] || '').replace(/^[^.]*\.\s*/, '')}, lead:0, hold:6, pre:[], clips:['greet-' + gw, 'intro-' + tn]});
+    q.push({kind:'intro', label:P.title, name:'Getting ready', info:{intro:true, name:'Good ' + gw, sub:'Let\u2019s begin our ' + (yg ? (P.mode === 'neck' ? 'neck routine' : P.title === 'Yoga' ? 'yoga flow' : 'cool-down') : 'workout'), cue:(INTROTXT[tn] || '').replace(/^[^.]*\.\s*/, '')}, lead:0, hold:6, pre:[], clips:['greet-' + gw, 'intro-' + tn]});
     CLIPTXT = {};
     CLIPTXT['greet-' + gw] = 'Good ' + gw + '.';
     CLIPTXT['intro-' + tn] = INTROTXT[tn] || '';
@@ -2133,7 +2163,7 @@ html,body{background:#000!important}
   document.querySelector('.mtog').addEventListener('click', function(e){
     var b = e.target.closest('[data-mtog]'); if(!b) return;
     var m = b.getAttribute('data-mtog');
-    if(m !== state.mode){ state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; render(); }
+    if(m !== state.mode){ state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render(); }
   });
   popscrim.addEventListener('click', closeMenu);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('on')) closeMenu(); });
@@ -2141,7 +2171,7 @@ html,body{background:#000!important}
   menu.addEventListener('click', function(e){
     var b = e.target.closest('[data-mode]'); if(!b) return;
     var m = b.getAttribute('data-mode');
-    if(m !== state.mode){ state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; render(); }
+    if(m !== state.mode){ state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render(); }
     closeMenu();
   });
 
@@ -2266,7 +2296,7 @@ html,body{background:#000!important}
             state.picks[qi2] = (rp.picks[qi2] && typeof rp.picks[qi2] === 'object') ? rp.picks[qi2] : {};
             state.sec[qi2] = (rp.sec && rp.sec[qi2] && typeof rp.sec[qi2] === 'object') ? rp.sec[qi2] : {};
           }
-          if(rp.mins){ state.mins.gym = +rp.mins.gym || state.mins.gym; state.mins.yoga = Math.min(30, Math.max(5, +rp.mins.yoga || state.mins.yoga)); state.mins.neck = Math.min(15, Math.max(5, +rp.mins.neck || state.mins.neck)); }
+          if(rp.mins){ state.mins.gym = +rp.mins.gym || state.mins.gym; state.mins.yoga = Math.min(45, Math.max(15, +rp.mins.yoga || state.mins.yoga)); state.mins.neck = Math.min(15, Math.max(5, +rp.mins.neck || state.mins.neck)); }
           state.alt = (rp.alt && typeof rp.alt === 'object') ? rp.alt : {};
           state.planAt = rp.at; PS = planSnap(); LOCALFRESH = false; changed = true;
         }
@@ -2275,6 +2305,7 @@ html,body{background:#000!important}
           var add = rem.done.filter(function(e){ return e && e.t && !seen[e.t]; });
           if(add.length){ state.done = state.done.concat(add).sort(function(a, b){ return a.t - b.t; }).slice(-100); changed = true; }
         }
+        gymSync();
         CLOUD.ref = x.ref; CLOUD.last = '';
         if(changed){ save(); render(); if(libEl.classList.contains('on')) renderLib(true); }
         if(pop.classList.contains('on')) renderPop();
