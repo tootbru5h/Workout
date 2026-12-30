@@ -508,6 +508,15 @@ html,body{background:#000!important}
 .zoom .zbox.zintro .zcap{padding-bottom:30px}
 .playing .zoom{padding-bottom:104px!important}
 @media (min-width:700px){.playing .zoom{padding-bottom:150px!important}}
+
+/* completed workout */
+.donebox{padding:28px 0 8px}
+.donebtn{width:100%;height:52px;border:0;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.donebtn:hover{background:var(--card-h)}
+.donebtn[aria-pressed="true"]{background:var(--sel);color:var(--acc)}
+.dhist{margin-top:22px;display:grid;gap:2px;font-size:13px;color:var(--ink-2)}
+.dhead{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);padding:0 4px 8px}
+.drow{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -543,6 +552,7 @@ html,body{background:#000!important}
       <div class="inner">
         <div class="r th"><div class="c-ex">Exercise</div><div>Sets</div><div>Time</div><div></div></div>
         <div id="plan"></div>
+        <div class="donebox" id="donebox"></div>
       </div>
     </div>
   </main>
@@ -1093,7 +1103,8 @@ html,body{background:#000!important}
   function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:15,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}]};
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:15,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[]};
+  var TTL = 48 * 3600 * 1000, LOCALFRESH = true;
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(sv && sv.picks && sv.picks.length >= 2){
@@ -1111,6 +1122,13 @@ html,body{background:#000!important}
       if(typeof sv.day === 'number' && DAYS[sv.day] && DAYS[sv.day].mode === state.mode) state.day = sv.day;
       else state.day = MODES[state.mode].days[0];
       if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:+sv.last.yoga || 2, neck:4};
+      state.planAt = +sv.planAt || Date.now();
+      state.done = Array.isArray(sv.done) ? sv.done.filter(function(x){ return x && x.t; }).slice(-100) : [];
+      LOCALFRESH = false;
+      if(Date.now() - state.planAt > TTL){
+        state.picks = [{},{},{},{},{}]; state.sec = [{},{},{},{},{}]; state.alt = {};
+        state.mins = {gym:75, yoga:15, neck:10}; state.planAt = Date.now(); LOCALFRESH = true;
+      }
     }
   }catch(e){}
   /* Older saves gave both days the same warm-up and neck picks. Clear day two's copies so they are drawn again and differ. */
@@ -1125,7 +1143,12 @@ html,body{background:#000!important}
   applyZoom();
   function applyView(){ document.documentElement.setAttribute('data-view', state.view === 'regular' ? 'regular' : 'condensed'); }
   applyView();
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} cloudSoon(); }
+  function planSnap(){ return JSON.stringify([state.picks, state.sec, state.mins, state.alt]); }
+  var PS = planSnap();
+  function save(){
+    var ps = planSnap(); if(ps !== PS){ PS = ps; state.planAt = Date.now(); }
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} cloudSoon();
+  }
 
   /* The mat is a per-mode setting: off by default at the gym, on by default for yoga. */
   function matKey(){ return isY(DAYS[state.day].mode) ? 'matY' : 'mat'; }
@@ -1451,8 +1474,30 @@ html,body{background:#000!important}
       });
       sec.querySelector('[data-rows="' + k + '"]').innerHTML = html;
     });
+    renderDone();
     save();
   }
+
+  function dayKey(t){ var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
+  function doneToday(d){ var k = dayKey(Date.now()); for(var i = state.done.length - 1; i >= 0; i--){ if(state.done[i].d === d && dayKey(state.done[i].t) === k) return i; } return -1; }
+  function renderDone(){
+    var el = document.getElementById('donebox'); if(!el) return;
+    var d = state.day, P = DAYS[d], on = doneToday(d) >= 0, CK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var wk = Date.now() - 7 * 86400000, nWeek = state.done.filter(function(e){ return e.t > wk; }).length;
+    var hist = state.done.slice(-5).reverse().map(function(e){
+      var dt = new Date(e.t).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+      return '<div class="drow"><span>' + esc(dt) + '</span><span>' + esc(e.n) + (e.min ? ' \u00b7 ' + e.min + ' min' : '') + '</span></div>';
+    }).join('');
+    el.innerHTML = '<button class="donebtn" type="button" data-done="1" aria-pressed="' + on + '">' + CK + '<span>' + (on ? 'Completed today' : 'Mark ' + (P.mode === 'gym' ? 'workout' : esc(P.title.toLowerCase())) + ' as completed') + '</span></button>' +
+      (state.done.length ? '<div class="dhist"><div class="dhead"><span>Completed</span><span>' + nWeek + ' this week</span></div>' + hist + '</div>' : '');
+  }
+  document.getElementById('donebox').addEventListener('click', function(e){
+    if(!e.target.closest('[data-done]')) return;
+    var d = state.day, i = doneToday(d);
+    if(i >= 0) state.done.splice(i, 1);
+    else state.done.push({t:Date.now(), d:d, n:MODES[DAYS[d].mode].label + ' \u00b7 ' + DAYS[d].title, m:DAYS[d].mode, min:state.mins[DAYS[d].mode]});
+    state.done = state.done.slice(-100); save(); renderDone();
+  });
 
   function fitPics(){
     var rs = [].slice.call(document.querySelectorAll('.r:not(.th)'));
@@ -2127,7 +2172,7 @@ html,body{background:#000!important}
 
   /* Ratings, equipment and filter order are also kept in a private per-person doc, so they survive cleared browser storage and follow you across devices. */
   var CLOUD = {ref:null, last:'', busy:false, dirty:false, t:0};
-  function cloudBody(){ return {fb:state.fb, eq:state.eq, lord:state.lord}; }
+  function cloudBody(){ return {fb:state.fb, eq:state.eq, lord:state.lord, plan:{at:state.planAt, picks:state.picks, sec:state.sec, mins:state.mins, alt:state.alt}, done:state.done}; }
   function cloudSoon(){
     if(!CLOUD.ref) return;
     clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudPush, 700);
@@ -2162,7 +2207,22 @@ html,body{background:#000!important}
         state.fb = fb;
         if(rem.eq && !Object.keys(state.eq).length && Object.keys(rem.eq).length){ state.eq = rem.eq; changed = true; }
         if(rem.lord && !Object.keys(state.lord).length && Object.keys(rem.lord).length){ state.lord = rem.lord; changed = true; }
-        CLOUD.ref = x.ref; CLOUD.last = x.rem ? JSON.stringify({fb:rem.fb || {}, eq:rem.eq || {}, lord:rem.lord || {}}) : '';
+        var rp = rem.plan;
+        if(rp && rp.at && Date.now() - rp.at < TTL && (LOCALFRESH || rp.at > state.planAt) && Array.isArray(rp.picks)){
+          for(var qi2 = 0; qi2 < DAYS.length; qi2++){
+            state.picks[qi2] = (rp.picks[qi2] && typeof rp.picks[qi2] === 'object') ? rp.picks[qi2] : {};
+            state.sec[qi2] = (rp.sec && rp.sec[qi2] && typeof rp.sec[qi2] === 'object') ? rp.sec[qi2] : {};
+          }
+          if(rp.mins){ state.mins.gym = +rp.mins.gym || state.mins.gym; state.mins.yoga = Math.min(30, Math.max(5, +rp.mins.yoga || state.mins.yoga)); state.mins.neck = Math.min(15, Math.max(5, +rp.mins.neck || state.mins.neck)); }
+          state.alt = (rp.alt && typeof rp.alt === 'object') ? rp.alt : {};
+          state.planAt = rp.at; PS = planSnap(); LOCALFRESH = false; changed = true;
+        }
+        if(Array.isArray(rem.done) && rem.done.length){
+          var seen = {}; state.done.forEach(function(e){ seen[e.t] = 1; });
+          var add = rem.done.filter(function(e){ return e && e.t && !seen[e.t]; });
+          if(add.length){ state.done = state.done.concat(add).sort(function(a, b){ return a.t - b.t; }).slice(-100); changed = true; }
+        }
+        CLOUD.ref = x.ref; CLOUD.last = '';
         if(changed){ save(); render(); if(libEl.classList.contains('on')) renderLib(true); }
         if(pop.classList.contains('on')) renderPop();
         cloudPush();
