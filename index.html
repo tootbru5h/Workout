@@ -462,7 +462,7 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 
 /* Resistance: the header, tabs and buttons cannot be dragged, selected or rubber-banded */
 html,body{overscroll-behavior:none}
-.scroll{overflow-x:hidden;overscroll-behavior:none}
+.scroll{overflow-x:hidden}
 .hdr,.hdr *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 button,.tab,.chip,.mtog{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:none!important;cursor:pointer!important}
@@ -492,7 +492,7 @@ html,body{background:#000!important}
 @media (min-width:700px){.playing .zoom{padding-bottom:150px!important}}
 
 /* completed workout */
-.donebox{padding:28px 0 8px}
+.donebox{padding:28px 12px 8px}
 .donebtn{width:100%;height:52px;border:0;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
 .donebtn:hover{background:var(--card-h)}
 .donebtn[aria-pressed="true"]{background:var(--sel);color:var(--acc)}
@@ -544,7 +544,9 @@ section:first-of-type>.sec{margin-top:24px!important}
 /* Gym, Yoga and Neck are three live pages in a native sideways scroller, so swiping is handled by the browser itself */
 .pager{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pager::-webkit-scrollbar{display:none}
-.pager .scroll{position:relative;flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;margin:0;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:auto none;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
+.pager .scroll{position:relative;flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;margin:0;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:auto contain;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
+/* always a touch taller than the screen, so short pages bounce too */
+.pager .scroll>.inner{min-height:calc(100% + 1px)}
 .pager .pic:not(.live) img.b{animation:none;opacity:0}
 .pager .pic:not(.live) img.b{visibility:hidden}
 .lfoot .fab{transition:opacity .12s ease,transform .18s cubic-bezier(.32,.72,0,1)}
@@ -1979,7 +1981,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.3';
+  var APP_VERSION = '1.1.4';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button><h2>Settings</h2></div><div class="stbody"><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
