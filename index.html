@@ -538,6 +538,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sheet{--et:60px;--eb:0px}
 .hdr,.lfoot{z-index:3}
 .hdr>.top{pointer-events:none}
+.hdr .tprange input{touch-action:none}
 .top .mtog,.top button{pointer-events:auto}
 .scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
 .lfoot{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
@@ -631,7 +632,8 @@ button.srow{cursor:pointer}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* section time panel */
-.lenout,.lenout:hover,.lenout:active{cursor:default}
+.totpanel{margin:10px 12px 6px;padding:16px 18px 18px;border:0;border-radius:20px;background:#1c1c1e;box-sizing:border-box;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.top #lenOut[aria-expanded="true"]{background:#000;color:#f2f2f4}
 .sec .sacts .addb{min-width:68px}
 section>.secpanel{margin:0 12px 14px;padding:16px 18px 18px;border:0;border-radius:20px;background:#1c1c1e;box-sizing:border-box}
 .tphead{display:flex;align-items:center;justify-content:space-between}
@@ -641,7 +643,6 @@ section>.secpanel{margin:0 12px 14px;padding:16px 18px 18px;border:0;border-radi
 .tpstep .sbtn:disabled{opacity:.35}
 .secpanel .tpstep .sbtn{border-radius:50%!important;box-shadow:var(--gedge)}
 .sec .sacts .addb[aria-expanded="true"]{background:#000;color:#f2f2f4}
-.top .lenout{box-shadow:none!important;font-variant-numeric:tabular-nums}
 .tprange{position:relative;height:36px;margin-top:10px}
 .tprange input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:36px;margin:0;padding:0;background:none;cursor:pointer;touch-action:pan-y;--p:0}
 .tprange input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#f2f2f4 calc(12px + (100% - 24px)*var(--p)),rgba(120,120,128,.32) calc(12px + (100% - 24px)*var(--p)))}
@@ -743,7 +744,7 @@ html:has(body.playing){overflow:hidden}
         <span class="meta" id="meta"></span>
       </div>
       <div class="acts">
-        <div class="addb lenout" id="lenOut" title="Total time"><span id="lenBtn">75 min</span></div>
+        <button class="addb" id="lenOut" type="button" aria-expanded="false" aria-controls="lenPanel" aria-label="Change total time"><span id="lenBtn">75 min</span></button>
         <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
         <button class="sbtn" id="btnShuffle" type="button" aria-label="Shuffle this day" title="Shuffle this day">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
@@ -751,6 +752,7 @@ html:has(body.playing){overflow:hidden}
         <button class="sbtn" id="btnEq" type="button" aria-expanded="false" aria-label="Settings" title="Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
     </header>
+    <div class="secpanel totpanel" id="lenPanel" hidden></div>
     </div>
     <div class="scroll" id="scroll">
       <div class="inner">
@@ -1720,6 +1722,54 @@ html:has(body.playing){overflow:hidden}
 
   var planEl = document.getElementById('plan');
   var I_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>', I_PLUS = I_MINUS.replace('M5 12h14', 'M5 12h14M12 5v14');
+  function timeHtml(k, rec, max, ticks){
+    return '<div class="tphead"><div class="tpv"><b data-tv="' + k + '"></b><span>min</span></div><div class="tpstep"><button class="sbtn" type="button" data-tstep="' + k + ':-1" aria-label="One minute less">' + I_MINUS + '</button><button class="sbtn" type="button" data-tstep="' + k + ':1" aria-label="One minute more">' + I_PLUS + '</button></div></div>' +
+      '<div class="tprange"><i style="--r:' + rec / max + '"></i><input type="range" data-rg="' + k + '" min="0" max="' + max + '" step="1"></div>' +
+      '<div class="tpticks">' + ticks.map(function(v){ return '<button type="button" data-stick="' + k + ':' + v + '" style="--r:' + v / max + '">' + v + '</button>'; }).join('') + '</div>' +
+      '<button class="addb tprec" type="button" data-stick="' + k + ':' + rec + '" data-rec="' + k + '">Recommended ' + rec + ' min</button>';
+  }
+  function timeSync(box, k, val, max){
+    var inp = box.querySelector('[data-rg="' + k + '"]');
+    inp.value = val; inp.setAttribute('aria-valuetext', val + ' minutes'); inp.style.setProperty('--p', String(val / inp.max));
+    box.querySelector('[data-tv="' + k + '"]').textContent = val;
+    box.querySelectorAll('[data-stick]').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-stick').split(':')[1] === val)); });
+    box.querySelector('[data-tstep="' + k + ':-1"]').disabled = val <= 0; box.querySelector('[data-tstep="' + k + ':1"]').disabled = val >= max;
+  }
+  /* Total time. Changing it spreads the minutes over the sections in their current proportions; changing a section simply updates the total. */
+  var lenBtnEl = document.getElementById('lenOut'), lenPanel = document.getElementById('lenPanel'), MIX = null, TOTDRAG = false;
+  function setTotal(T){
+    var d = state.day, B = build(d), ks = DAYS[d].secs.map(function(sc){ return sc.k; }).filter(function(k){ return B.avail[k]; });
+    if(!MIX || MIX.d !== d){ MIX = {d:d, t:Object.assign({}, B.times)}; if(!B.total) MIX.t = recTimes(d); }
+    var use = ks.filter(function(k){ return MIX.t[k] > 0; }), room = ks.length * TMAX, out = {};
+    T = Math.max(0, Math.min(T, room)); if(T > use.length * TMAX) use = ks;
+    var w = function(k){ return MIX.t[k] || 1; }, sum = use.reduce(function(a, k){ return a + w(k); }, 0), left = T, open = use.slice();
+    /* fill sections that would pass 60 first, then share the rest */
+    for(var again = true; again;){
+      again = false;
+      open.slice().forEach(function(k){ if(left * w(k) / sum > TMAX){ out[k] = TMAX; left -= TMAX; sum -= w(k); open.splice(open.indexOf(k), 1); again = true; } });
+    }
+    var floor1 = left >= open.length ? 1 : 0, got = 0;
+    var parts = open.map(function(k){ var x = left * w(k) / sum, b = Math.min(TMAX, Math.max(floor1, Math.floor(x))); out[k] = b; got += b; return {k:k, r:x - b}; });
+    for(; got < left; got++){ parts.sort(function(a, b){ return b.r - a.r; }); var p = parts.filter(function(q){ return out[q.k] < TMAX; })[0]; out[p.k]++; p.r--; }
+    for(; got > left; got--){ parts.sort(function(a, b){ return a.r - b.r; }); var q2 = parts.filter(function(q){ return out[q.k] > floor1; })[0]; out[q2.k]--; q2.r++; }
+    ks.forEach(function(k){ state.sec[d][k] = out[k] || 0; });
+    render();
+  }
+  function renderTotal(B){
+    var d = state.day, ks = DAYS[d].secs.filter(function(sc){ return B.avail[sc.k]; }), rt = recTimes(d), rec = ks.reduce(function(a, sc){ return a + rt[sc.k]; }, 0), room = ks.length * TMAX;
+    var cur = lenPanel.querySelector('input'), max = TOTDRAG && cur ? +cur.max : Math.max(120, Math.ceil(B.total / 60) * 60), sig = d + ':' + rec + ':' + max;
+    if(lenPanel._sig !== sig){ lenPanel._sig = sig; lenPanel.innerHTML = timeHtml('total', rec, max, [0,1,2,3,4].map(function(i){ return i * max / 4; })); lenPanel.querySelector('input').setAttribute('aria-label', 'Total time in minutes'); }
+    timeSync(lenPanel, 'total', B.total, room);
+  }
+  lenBtnEl.addEventListener('click', function(){ var on = lenBtnEl.getAttribute('aria-expanded') !== 'true'; lenBtnEl.setAttribute('aria-expanded', String(on)); slidePanel(lenPanel, on); });
+  lenPanel.addEventListener('input', function(e){ TOTDRAG = true; setTotal(+e.target.value); });
+  lenPanel.addEventListener('change', function(){ TOTDRAG = false; render(); });
+  lenPanel.addEventListener('click', function(e){
+    var st = e.target.closest('[data-stick]'), ts = e.target.closest('[data-tstep]');
+    if(st && st.hasAttribute('data-rec')){ MIX = null; state.sec[state.day] = recTimes(state.day); render(); }
+    else if(st) setTotal(+st.getAttribute('data-stick').split(':')[1]);
+    else if(ts) setTotal(build(state.day).total + +ts.getAttribute('data-tstep').split(':')[1]);
+  });
   function initSections(d){
     planEl.setAttribute('data-plan', String(d));
     var rec = recTimes(d);
@@ -1727,10 +1777,7 @@ html:has(body.playing){overflow:hidden}
       return '<section id="sec-' + sc.k + '" hidden><div class="sec"><h2 data-sn="' + sc.k + '"></h2><span class="sm" data-sm="' + sc.k + '"></span>' +
         '<div class="sacts"><button class="addb" type="button" data-sectime="' + sc.k + '" aria-expanded="false"><span data-tm="' + sc.k + '"></span></button>' +
         (sc.k === 'cardio' ? '' : '<button class="sbtn" type="button" data-shuffle="' + sc.k + '">' + SWAP + '</button>') + '</div></div>' +
-        '<div class="secpanel" data-panel="' + sc.k + '" hidden><div class="tphead"><div class="tpv"><b data-tv="' + sc.k + '"></b><span>min</span></div><div class="tpstep"><button class="sbtn" type="button" data-tstep="' + sc.k + ':-1" aria-label="One minute less">' + I_MINUS + '</button><button class="sbtn" type="button" data-tstep="' + sc.k + ':1" aria-label="One minute more">' + I_PLUS + '</button></div></div>' +
-        '<div class="tprange"><i style="--r:' + rec[sc.k] / TMAX + '"></i><input type="range" data-rg="' + sc.k + '" min="0" max="' + TMAX + '" step="1"></div>' +
-        '<div class="tpticks">' + [0,15,30,45,60].map(function(v){ return '<button type="button" data-stick="' + sc.k + ':' + v + '" style="--r:' + v / TMAX + '">' + v + '</button>'; }).join('') + '</div>' +
-        '<button class="addb tprec" type="button" data-stick="' + sc.k + ':' + rec[sc.k] + '" data-rec="' + sc.k + '">Recommended ' + rec[sc.k] + ' min</button></div>' +
+        '<div class="secpanel" data-panel="' + sc.k + '" hidden>' + timeHtml(sc.k, rec[sc.k], TMAX, [0,15,30,45,60]) + '</div>' +
         '<div data-rows="' + sc.k + '"></div></section>';
     }).join('');
     DAYS[d].secs.forEach(function(sc){
@@ -1757,6 +1804,7 @@ html:has(body.playing){overflow:hidden}
     if(G.on && G.q.length && G.planIdx !== undefined && G.planIdx !== d) stopGuide();
     document.getElementById('lenBtn').textContent = fmt(total) + ' min';
     btnPlay.disabled = !B.rows.length;
+    renderTotal(B);
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
 
     P.secs.forEach(function(sc){
@@ -1768,12 +1816,7 @@ html:has(body.playing){overflow:hidden}
       sec.querySelector('[data-sn="' + k + '"]').textContent = sc.name;
       sec.querySelector('[data-tm="' + k + '"]').textContent = fmt(Math.round(B.times[k] * 10) / 10) + ' min';
       sec.querySelector('[data-sm="' + k + '"]').textContent = countText(sc, B, k);
-      var val = B.times[k], inp = sec.querySelector('[data-rg="' + k + '"]');
-      inp.value = val; inp.setAttribute('aria-valuetext', val + ' minutes'); inp.style.setProperty('--p', String(val / TMAX));
-      sec.querySelector('[data-tv="' + k + '"]').textContent = val;
-      sec.querySelectorAll('[data-stick]').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-stick').split(':')[1] === val)); });
-      sec.querySelector('[data-tstep="' + k + ':-1"]').disabled = val <= 0; sec.querySelector('[data-tstep="' + k + ':1"]').disabled = val >= TMAX;
-
+      timeSync(sec, k, B.times[k], TMAX);
       var html = '';
       items.forEach(function(r){
         var ex = r.ex, setsCell, timeCell = '';
@@ -2510,7 +2553,7 @@ html:has(body.playing){overflow:hidden}
   });
   planEl.addEventListener('input', function(e){
     var rgEl = e.target.closest('[data-rg]'); if(!rgEl) return;
-    state.sec[state.day][rgEl.getAttribute('data-rg')] = +rgEl.value; render();
+    MIX = null; state.sec[state.day][rgEl.getAttribute('data-rg')] = +rgEl.value; render();
   });
   planEl.addEventListener('click', function(e){
     var d = state.day;
@@ -2522,9 +2565,9 @@ html:has(body.playing){overflow:hidden}
       tm.setAttribute('aria-expanded', String(opening)); slidePanel(panel, opening); return;
     }
     var ts = e.target.closest('[data-tstep]');
-    if(ts){ var tq = ts.getAttribute('data-tstep').split(':'); state.sec[d][tq[0]] = Math.min(TMAX, Math.max(0, build(d).times[tq[0]] + +tq[1])); render(); return; }
+    if(ts){ MIX = null; var tq = ts.getAttribute('data-tstep').split(':'); state.sec[d][tq[0]] = Math.min(TMAX, Math.max(0, build(d).times[tq[0]] + +tq[1])); render(); return; }
     var st = e.target.closest('[data-stick]');
-    if(st){ var pr = st.getAttribute('data-stick').split(':'); state.sec[d][pr[0]] = +pr[1]; render(); return; }
+    if(st){ var pr = st.getAttribute('data-stick').split(':'); MIX = null; state.sec[d][pr[0]] = +pr[1]; render(); return; }
     var sh = e.target.closest('[data-shuffle]');
     if(sh){
       var k = sh.getAttribute('data-shuffle');
