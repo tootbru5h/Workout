@@ -527,6 +527,12 @@ section>.sec,section>.sec:first-of-type{display:grid;grid-template-columns:minma
 section>.sec h2{grid-area:t}
 section>.sec .sm{grid-area:m;min-width:0;white-space:normal;font-size:14px}
 section>.sec .sacts{grid-area:a;justify-self:end}
+section>.sec,section>.sec:first-of-type{grid-template-areas:"t a" "m a";row-gap:0;align-items:center}
+section>.sec .sm{margin-top:3px;align-self:start}
+section>.sec .sm:empty{display:none}
+section>.sec h2{align-self:end}
+section>.sec .sm:empty~.sacts{align-self:center}
+section>.sec h2:only-of-type{align-self:center}
 </style>
 </head>
 <body>
