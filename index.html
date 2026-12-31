@@ -2013,7 +2013,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.13';
+  var APP_VERSION = '1.1.14';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -2876,13 +2876,26 @@ html:has(body.playing){overflow:hidden}
       if(sws.lib === 'cardio') state.alt[d] = true;
       reroll(d, sws);
       if(sws.lib === 'cardio'){ var cx = exOf(d, sws); if(cx && cx.n === 'Treadmill run') state.alt[d] = false; }
+      var turned = turnOf(sw.querySelector('svg'));
       render();
+      spinIcon(planEl.querySelector('[data-swap="' + sws.id + '"] svg'), turned);
       return;
     }
     /* Tap anywhere else on a card to open or close its technique notes. Text inside the open notes stays selectable. */
     var card = e.target.closest('[data-open]');
     if(card && !e.target.closest('button,a,input,.c-more')) toggleCard(card);
   });
+  /* The refresh arrow makes one full turn when tapped. The card is redrawn on a swap, so the new icon carries on from the angle the old one had reached. */
+  function turnOf(ic){
+    var m = ic && /^matrix\(([^,]+),([^,]+),/.exec(getComputedStyle(ic).transform); if(!m) return 0;
+    var a = Math.atan2(+m[2], +m[1]) * 180 / Math.PI; return a < 0 ? a + 360 : a;
+  }
+  function spinIcon(ic, from){
+    if(!ic || !ic.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if(ic._spin) ic._spin.cancel();
+    ic.style.transformOrigin = '47.1% 50%'; /* the middle of the circle, not of the icon box */
+    ic._spin = ic.animate([{transform:'rotate(' + from + 'deg)'}, {transform:'rotate(' + (from > 90 ? 720 : 360) + 'deg)'}], {duration:700, easing:'cubic-bezier(.32,.72,0,1)'});
+  }
   /* same motion as opening a card */
   function slidePanel(m, on){
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
