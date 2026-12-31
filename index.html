@@ -299,10 +299,11 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .hdr .bar{max-height:80px}
 .pop .tabs{padding:3px;border-radius:12px;margin:2px 0 8px}
 .pop .tab{height:34px;border-radius:9px;font-size:13px}
-.c-fb{display:contents}
+.c-fb{display:flex;justify-content:flex-end;gap:4px;grid-column:2/-1}
 .tags{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 .pill.tm{display:none}
-.c-act:has([data-like][aria-pressed="true"]) [data-dislike],.c-act:has([data-dislike][aria-pressed="true"]) [data-like]{display:none}
+/* once rated, the two thumbs are one button. joinFb() animates the way there and back */
+:is(.c-fb,.pmrate,.pmfb):has(>[aria-pressed="true"])>[aria-pressed="false"]{display:none}
 #meta{display:none}
 @media (max-width:900px){
 .r:not(.th){grid-template-columns:132px minmax(0,1fr) auto;grid-template-areas:"pic name swap" "pic tags tags" "pic cue cue" "pic sets fb";row-gap:6px;column-gap:14px;padding:14px 14px 14px 0;margin:0 12px 14px;overflow:hidden;align-items:center}
@@ -399,8 +400,8 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .player{background:rgba(24,24,24,.6);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:0;box-shadow:var(--gedge)}
 
 /* Smoother open and close for the settings popup, exercise library and their scrim */
-.pop{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px) scale(.98);transform-origin:top right;transition:opacity .22s cubic-bezier(.32,.72,0,1),transform .42s cubic-bezier(.32,.72,0,1),visibility 0s linear .42s}
-.pop.on{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .28s cubic-bezier(.32,.72,0,1),transform .5s cubic-bezier(.32,.72,0,1),visibility 0s}
+.pop{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px) scale(.98);transform-origin:top right;transition:opacity .22s var(--ease),transform var(--dur) var(--ease),visibility 0s linear .42s}
+.pop.on{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .28s var(--ease),transform var(--dur) var(--ease),visibility 0s}
 :is(#lib,#wk){transform:translateY(28px);transform-origin:50% 100%}
 :is(#lib,#wk).on{transform:none}
 .popscrim{display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
@@ -412,8 +413,6 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 
 /* Firmer feel: tiny, damped movement and a quick, tight press */
 
-.tab,.mtog button{translate:none!important}
-.tab>*,.mtog button>*{translate:none!important}
 
 .top .mtog,.bar .tabs,#tabs{background:rgba(255,255,255,.07);box-shadow:var(--gedge);-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
 .top .mtog button[aria-pressed="true"],.tab[aria-pressed="true"]{background:var(--gact);box-shadow:none}
@@ -500,7 +499,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .pager .scroll>.inner{min-height:calc(100% + 1px)}
 :is(.pager,.pop) .pic:not(.live) img.b{animation:none;opacity:0}
 :is(.pager,.pop) .pic:not(.live) img.b{visibility:hidden}
-.lfoot .fab{transition:opacity .12s ease,transform .18s cubic-bezier(.32,.72,0,1)}
+.lfoot .fab{transition:opacity .12s ease,transform .18s var(--ease)}
 .lfoot .fab.off{opacity:0;transform:scale(.7);pointer-events:none}
 :root:root{padding-top:0!important}
 .lfoot{--gap:max(16px,calc(env(safe-area-inset-bottom,0px) - 10px));position:fixed;left:var(--gap);right:max(var(--gap),env(safe-area-inset-right,0px));bottom:var(--gap);display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
@@ -516,8 +515,8 @@ section:first-of-type>.sec{margin-top:24px!important}
 .setopen .popscrim{background:none!important}
 @media (max-width:600px){
   /* Settings rises from the bottom and drops back down; only the pages inside it slide sideways */
-  .pop:not(#lib,#wk)#pop{transform:translateY(100%);opacity:1;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s linear .45s}
-  .pop.on:not(#lib,#wk)#pop{transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .pop:not(#lib,#wk)#pop{transform:translateY(100%);opacity:1;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
+  .pop.on:not(#lib,#wk)#pop{transform:none;transition:transform var(--dur) var(--ease),visibility 0s}
 }
 @media (min-width:601px){#pop.pop{transform:scale(.98);transform-origin:50% 50%}#pop.pop.on{transform:none}}
 .sthead{position:absolute;left:0;right:0;top:0;z-index:3;height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;pointer-events:none}
@@ -575,7 +574,7 @@ button.hrow{cursor:pointer}
 .ht span,.hmin{font-size:13px;color:#9d9da3;font-variant-numeric:tabular-nums}
 .hmin{display:inline-flex;align-items:center;gap:5px;flex:none}
 .hmin .clk{width:13px;height:13px}
-.hrow .chev{flex:none;color:#66666c;transition:transform .38s cubic-bezier(.32,.72,0,1)}
+.hrow .chev{flex:none;color:#66666c;transition:transform .38s var(--ease)}
 .appver{margin:28px 0 0;text-align:center;font-size:13px;color:#9d9da3;font-variant-numeric:tabular-nums}
 .stbtns{display:grid;gap:10px}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
@@ -596,8 +595,8 @@ button.hrow{cursor:pointer}
 .lrow{background:#1c1c1e;border-radius:20px}
 .chip[data-lk][aria-pressed="true"]:hover,.chip[data-lk][aria-pressed="true"]:active{background:var(--ink);color:var(--bg)}
 @media (max-width:600px){
-  :is(#lib,#wk).pop{transform:translateX(100%);opacity:1;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s linear .45s}
-  :is(#lib,#wk).pop.on{transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
+  :is(#lib,#wk).pop{transform:translateX(100%);opacity:1;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
+  :is(#lib,#wk).pop.on{transform:none;transition:transform var(--dur) var(--ease),visibility 0s}
   .libopen .pop.on:not(#lib,#wk)#pop{transform:translateX(-22%)}
 }
 @media (min-width:601px){:is(#lib,#wk).pop{transform:scale(.98);transform-origin:50% 50%}:is(#lib,#wk).pop.on{transform:none}}
@@ -638,7 +637,10 @@ button.hrow{cursor:pointer}
 .libtop{grid-template-columns:minmax(var(--nav),1fr) auto minmax(var(--nav),1fr)}/* row view: every card the same height, long descriptions end in an ellipsis until the card is opened */
 :root:not([data-view="regular"]) .r:not(.th){min-height:var(--rh,0)}
 :root:not([data-view="regular"]) .r:not(.th):not(.open) .c-cue{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cl,2);line-clamp:var(--cl,2);overflow:hidden}
-@media (max-width:900px){:root:not([data-view="regular"]) .r:not(.th){grid-template-rows:auto auto 1fr auto}:root:not([data-view="regular"]) .r:not(.th) .c-cue{align-self:start}:root:not([data-view="regular"]) .r:not(.th) .pname{grid-area:1/2/2/-1;padding-right:36px}}
+@media (max-width:900px){:root:not([data-view="regular"]) .r:not(.th){grid-template-rows:auto auto minmax(var(--mid,auto),1fr) auto}:root:not([data-view="regular"]) .r:not(.th) .c-cue{align-self:start}:root:not([data-view="regular"]) .r:not(.th) .pname{grid-area:1/2/2/-1;padding-right:36px}}
+
+/* --mid is the height the flexible row has while a card is closed, so opening it never squeezes the photo and text */
+@media (min-width:901px){:root:not([data-view="regular"]) .r:not(.th){grid-template-rows:minmax(var(--mid,auto),auto)}}
 
 /* section time panel */
 :root{--selbg:rgba(0,0,0,.42)}
@@ -717,7 +719,6 @@ html:has(body.playing){overflow:hidden}
 .pmr>span:empty{display:none}
 .pmmid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:14px}
 .pm .pmpp{width:68px;height:68px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:transform .15s}
-.pmpp:active{transform:scale(.93)}
 .pmpp svg{width:28px;height:28px}
 .pm .pmarr{width:52px;height:52px;display:grid;place-items:center}
 .pmarr svg{width:26px;height:26px}
@@ -801,6 +802,14 @@ html:has(body.playing){overflow:hidden}
 }
 @media (min-width:700px){.zinfo b{font-size:28px}.zinfo span{font-size:17px}}
 @media (max-height:480px){.zinfo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}.zm .pmstrip{margin-top:8px}}
+/* shared timing for panels and sheets */
+:root{--ease:cubic-bezier(0.32,0.72,0,1);--dur:450ms}
+/* hover lean: only the icon or label inside a button drifts toward the mouse. The script at the end sets --mx and --my */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  [data-mag]>svg,[data-mag]>span,[data-mag].pmexit>.pmb>svg{translate:var(--mx,0px) var(--my,0px);transition:translate .7s cubic-bezier(.16,1,.3,1)}
+  [data-mag].pmexit>.pmb{translate:none}
+  .maglabel{display:inline-block}
+}
 </style>
 </head>
 <body>
@@ -1977,12 +1986,14 @@ html:has(body.playing){overflow:hidden}
   /* One height for all row cards on a page: tall enough for the fullest title and tags, and each description gets the lines that are left. */
   function fitRows(root){
     var rs = [].slice.call(root.querySelectorAll('.r:not(.th)')); if(!rs.length) return;
-    if(state.view === 'regular'){ rs.forEach(function(r){ r.style.minHeight = ''; r.style.removeProperty('--rh'); r.style.removeProperty('--cl'); }); return; }
+    if(state.view === 'regular'){ rs.forEach(function(r){ r.style.minHeight = ''; r.style.removeProperty('--mid'); r.style.removeProperty('--rh'); r.style.removeProperty('--cl'); }); return; }
     var w = document.documentElement.clientWidth, wide = w > 900, base = w <= 640 ? 196 : wide ? 0 : 172, open = rs.filter(function(r){ return r.classList.contains('open'); });
     open.forEach(function(r){ r.classList.remove('open'); });
-    rs.forEach(function(r){ r.style.setProperty('--rh', '0px'); r.style.setProperty('--cl', wide ? 2 : 1); });
+    rs.forEach(function(r){ r.style.removeProperty('--mid'); r.style.setProperty('--rh', '0px'); r.style.setProperty('--cl', wide ? 2 : 1); });
     var hs = rs.map(function(r){ return r.offsetHeight; }), H = Math.max.apply(null, hs.concat(base)), lh = parseFloat(getComputedStyle(rs[0].querySelector('.c-cue')).lineHeight) || 17;
     rs.forEach(function(r, i){ r.style.setProperty('--rh', H + 'px'); if(!wide) r.style.setProperty('--cl', 1 + Math.floor((H - hs[i] + .5) / lh)); });
+    var mids = rs.map(function(r){ return getComputedStyle(r).gridTemplateRows.split(' ')[wide ? 0 : 2]; });
+    rs.forEach(function(r, i){ if(parseFloat(mids[i]) > 0) r.style.setProperty('--mid', mids[i]); });
     open.forEach(function(r){ r.classList.add('open'); });
   }
   function fitAll(){ PAGES.forEach(function(m){ fitRows(PG[m].plan); }); [libEl, wkEl].forEach(function(el){ if(el && el.classList.contains('on')) fitRows(el); }); }
@@ -2013,7 +2024,8 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.14';
+  var APP_VERSION = '1.1.19';
+  var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -2290,7 +2302,7 @@ html:has(body.playing){overflow:hidden}
   function cardClick(e){
     var pc = e.target.closest('.pic'); if(pc){ if(!e.target.closest('.play')) openZoom(pc); return true; }
     var b = e.target.closest('[data-fbn]');
-    if(b){ var n = b.getAttribute('data-fbn'), w = +b.getAttribute('data-fbw'); if(state.fb[n] === w) delete state.fb[n]; else state.fb[n] = w; save(); syncFb(); render(); return true; }
+    if(b){ var n = b.getAttribute('data-fbn'), w = +b.getAttribute('data-fbw'); var undo = state.fb[n] === w; if(undo) delete state.fb[n]; else state.fb[n] = w; save(); syncFb(); joinFb(b.parentNode, w > 0 ? 0 : 1, !undo, render); return true; }
     var card = e.target.closest('[data-open]'); if(card && !e.target.closest('button,a,input,.c-more')){ toggleCard(card); return true; }
     return false;
   }
@@ -2453,11 +2465,16 @@ html:has(body.playing){overflow:hidden}
     if(fb){
       var w = +fb.getAttribute('data-pmfb'), off = state.fb[x.name] === w, sl = x.slot ? slotById(x.d, x.slot) : null, i = Z.nav.i;
       if(off) delete state.fb[x.name]; else state.fb[x.name] = w;
-      if(w < 0 && !off && sl) reroll(x.d, sl);
-      save(); render(); syncFb();
-      /* a disliked move is swapped in the workout, so show the one that took its place */
-      if(w < 0 && !off && sl){ var now = [].map.call(planEl.querySelectorAll('.pic'), infoFromPic); if(now[i] && now[i].name !== x.name){ Z.nav.items = now; zq('.pmstrip').innerHTML = now.map(function(q, k){ return thumbBtn(q, 'data-zat="' + k + '"'); }).join(''); paintZoom(1, true); return; } }
-      zq('.pmrate').innerHTML = rateBtns(x.name);
+      var nav = Z.nav, rbox = fb.parentNode;
+      save(); syncFb(); markFb(rbox, state.fb[x.name]);
+      joinFb(rbox, w > 0 ? 0 : 1, !off, function(){
+        var swap = w < 0 && !off && sl && state.fb[x.name] === -1;
+        if(swap) reroll(x.d, sl);
+        render(); if(!swap || Z.nav !== nav) return;
+        /* a disliked move is swapped in the workout, so show the one that took its place */
+        var now = [].map.call(planEl.querySelectorAll('.pic'), infoFromPic);
+        if(now[i] && now[i].name !== x.name){ nav.items = now; zq('.pmstrip').innerHTML = now.map(function(q, k){ return thumbBtn(q, 'data-zat="' + k + '"'); }).join(''); paintZoom(nav.i === i ? 1 : 0, true); }
+      });
       return;
     }
     if(e.target.closest('a,button,.pmstrip')) return;
@@ -2736,8 +2753,11 @@ html:has(body.playing){overflow:hidden}
       var w = +fb.getAttribute('data-pmfb'), off = state.fb[st.name] === w, sl = st.info.slot ? slotById(st.info.d, st.info.slot) : null;
       if(off) delete state.fb[st.name]; else state.fb[st.name] = w;
       if(w < 0 && !off && sl) reroll(st.info.d, sl);
-      render(); showFb(st);
-      if(w < 0 && !off) step(1);
+      render();
+      [el('pmFb'), el('pmRate')].forEach(function(box, n){
+        markFb(box, state.fb[st.name]);
+        joinFb(box, w > 0 ? 0 : 1, !off, n ? null : function(){ if(w < 0 && !off && G.on && G.q[G.i] === st && state.fb[st.name] === -1) step(1); });
+      });
       return;
     }
     if(e.target.closest('a')){ setPaused(true); return; }
@@ -2821,7 +2841,7 @@ html:has(body.playing){overflow:hidden}
     pagerEl.style.scrollSnapType = 'none'; pagerEl.classList.add('sliding'); pagerEl.scrollLeft = i * W; moveSel(i);
     setMode(m); showCur(); save(); if(DIRTY) othersSoon();
     if(calm){ SLIDE = []; endSlide(); return; }
-    var o = {duration:420, easing:'cubic-bezier(.32,.72,0,1)', fill:'both'}, step = from / W * STEP;
+    var o = {duration:DUR, easing:EASE, fill:'both'}, step = from / W * STEP;
     SLIDE = PAGES.map(function(p){ return PG[p].sc.animate([{transform:'translate3d(' + dx + 'px,0,0)'}, {transform:'translate3d(0,0,0)'}], o); });
     SLIDE.push(selEl.animate([{transform:'translate3d(' + step + 'px,0,0)'}, {transform:'translate3d(' + i * STEP + 'px,0,0)'}], o));
     SLIDE[0].onfinish = endSlide;
@@ -2866,9 +2886,15 @@ html:has(body.playing){overflow:hidden}
       var sl = slotById(d, (lk || dl).getAttribute(lk ? 'data-like' : 'data-dislike')), ex = exOf(d, sl);
       if(!ex) return;
       var want = lk ? 1 : -1;
-      if(state.fb[ex.n] === want) delete state.fb[ex.n]; else state.fb[ex.n] = want;
-      if(dl && state.fb[ex.n] === -1) reroll(d, sl);
-      render(); if(pop.classList.contains('on')) renderPop(); return;
+      var undo = state.fb[ex.n] === want, fbox = (lk || dl).parentNode;
+      if(undo) delete state.fb[ex.n]; else state.fb[ex.n] = want;
+      save(); markFb(fbox, state.fb[ex.n]);
+      /* the thumbs move first, then the card is redrawn (or swapped, after a dislike) */
+      joinFb(fbox, lk ? 0 : 1, !undo, function(){
+        if(dl && state.fb[ex.n] === -1) reroll(d, sl);
+        render(); if(pop.classList.contains('on')) renderPop();
+      });
+      return;
     }
     var sw = e.target.closest('[data-swap]');
     if(sw){
@@ -2885,6 +2911,21 @@ html:has(body.playing){overflow:hidden}
     var card = e.target.closest('[data-open]');
     if(card && !e.target.closest('button,a,input,.c-more')) toggleCard(card);
   });
+  function markFb(box, v){ [1, -1].forEach(function(w, i){ if(box.children[i]) box.children[i].setAttribute('aria-pressed', String(v === w)); }); }
+  /* Like and dislike slide together into the chosen one, and apart again when it is undone. k: 0 like, 1 dislike. on: together. done runs after the movement. */
+  function joinFb(box, k, on, done){
+    var keep = box.children[k], o = box.children[1 - k], side = k ? 'marginRight' : 'marginLeft';
+    clearTimeout(box._t);
+    if(!o || !o.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){ if(done) done(); return; }
+    if(keep._fb){ keep._fb.cancel(); keep._fb = null; keep.style.display = ''; }
+    var open = {opacity:1}, shut = {opacity:0}, start = on ? open : shut, cs = getComputedStyle(o);
+    if(o._fb){ start = {opacity:cs.opacity}; start[side] = cs[side]; o._fb.cancel(); }
+    o.style.display = 'grid'; keep.style.position = 'relative'; keep.style.zIndex = '1'; o.style.zIndex = '';
+    open[side] = '0px'; shut[side] = -(o.offsetWidth + (parseFloat(getComputedStyle(box).columnGap) || 0)) + 'px';
+    var a = o._fb = o.animate([start, on ? shut : open], {duration:340, easing:'cubic-bezier(.32,.72,0,1)', fill:'both'});
+    a.onfinish = function(){ if(o._fb !== a) return; o._fb = null; o.style.display = ''; a.cancel(); keep.style.zIndex = ''; };
+    if(done) box._t = setTimeout(done, 350);
+  }
   /* The refresh arrow makes one full turn when tapped. The card is redrawn on a swap, so the new icon carries on from the angle the old one had reached. */
   function turnOf(ic){
     var m = ic && /^matrix\(([^,]+),([^,]+),/.exec(getComputedStyle(ic).transform); if(!m) return 0;
@@ -2906,7 +2947,7 @@ html:has(body.playing){overflow:hidden}
         shut = {height:'0px', opacity:0, marginBottom:'0px', paddingTop:'0px', paddingBottom:'0px'}, start = on ? shut : full;
     if(from && from < m.offsetHeight){ start = {height:from + 'px', opacity:.6, marginBottom:cs.marginBottom, paddingTop:cs.paddingTop, paddingBottom:cs.paddingBottom}; }
     m.style.overflow = 'hidden';
-    var a = m.animate([start, on ? full : shut], {duration:on ? 460 : 380, easing:'cubic-bezier(.32,.72,0,1)', fill:'forwards'});
+    var a = m.animate([start, on ? full : shut], {duration:DUR, easing:EASE, fill:'forwards'});
     m._anim = a;
     a.onfinish = function(){ if(m._anim !== a) return; m._anim = null; if(!on) m.hidden = true; a.cancel(); m.style.overflow = ''; };
   }
@@ -2918,20 +2959,24 @@ html:has(body.playing){overflow:hidden}
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!m || !m.animate || calm){ card.classList.toggle('open', on); return; }
     if(m._anim){ m._anim.cancel(); m._anim = null; }
+    if(card._pad){ card._pad.cancel(); card._pad = null; }
     var gap = parseFloat(getComputedStyle(card).rowGap) || 0;
-    var shut = {height:'0px', opacity:0, marginTop:(-gap) + 'px', paddingTop:'0px', borderTopWidth:'0px'};
+    var shut = {height:'0px', opacity:0, marginTop:'0px', paddingTop:'0px', borderTopWidth:'0px'};
     var cue = card.querySelector('.c-cue'), c0, c1;
     if(cue){ if(cue._anim){ cue._anim.cancel(); cue._anim = null; } card.classList.remove('open'); c0 = cue.offsetHeight; card.classList.add('open'); c1 = cue.offsetHeight;
-      if(c1 > c0){ cue.style.overflow = 'hidden'; var ca = cue.animate([{height:(on ? c0 : c1) + 'px'}, {height:(on ? c1 : c0) + 'px'}], {duration:on ? 460 : 380, easing:'cubic-bezier(.32,.72,0,1)', fill:'forwards'}); cue._anim = ca; ca.onfinish = function(){ if(cue._anim !== ca) return; cue._anim = null; if(!on) card.classList.remove('open'); ca.cancel(); cue.style.overflow = ''; }; } }
+      if(c1 > c0){ cue.style.overflow = 'hidden'; var ca = cue.animate([{height:(on ? c0 : c1) + 'px'}, {height:(on ? c1 : c0) + 'px'}], {duration:DUR, easing:EASE, fill:'forwards'}); cue._anim = ca; ca.onfinish = function(){ if(cue._anim !== ca) return; cue._anim = null; if(!on) card.classList.remove('open'); ca.cancel(); cue.style.overflow = ''; }; } }
     if(on) card.classList.add('open');
     var cs = getComputedStyle(m);
     var full = {height:m.offsetHeight + 'px', opacity:1, marginTop:cs.marginTop, paddingTop:cs.paddingTop, borderTopWidth:cs.borderTopWidth};
     m.style.overflow = 'hidden';
-    var a = m.animate(on ? [shut, full] : [full, shut], {duration:on ? 460 : 380, easing:'cubic-bezier(.32,.72,0,1)', fill:'forwards'});
+    /* the notes add one row gap: take it off the bottom padding at the closed end, so the card starts and ends at its own height */
+    if(gap){ var pb = parseFloat(getComputedStyle(card).paddingBottom) || 0, p0 = {paddingBottom:Math.max(0, pb - gap) + 'px'}, p1 = {paddingBottom:pb + 'px'};
+      card._pad = card.animate(on ? [p0, p1] : [p1, p0], {duration:DUR, easing:EASE, fill:'forwards'}); }
+    var a = m.animate(on ? [shut, full] : [full, shut], {duration:DUR, easing:EASE, fill:'forwards'});
     m._anim = a;
     a.onfinish = function(){
       if(m._anim !== a) return;
-      m._anim = null; a.cancel(); m.style.overflow = '';
+      m._anim = null; a.cancel(); m.style.overflow = ''; if(card._pad){ card._pad.cancel(); card._pad = null; }
       if(!on) card.classList.remove('open');
     };
   }
@@ -3005,34 +3050,79 @@ html:has(body.playing){overflow:hidden}
 })();
 </script>
 <script>
-/* press feedback: buttons lean toward the finger while held. Slider tick labels, the scrolling filter chips and drag grips are left out. */
+/* Button motion, the same as in Notes. Hover lean: the icon or label drifts toward the mouse. Press: the whole button pulls a little toward the finger and springs back. */
 (function(){
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SEL = 'button, .btn';
-  var SKIP = '.ticks button, .tpticks button, .chips .chip, .grip, input[type=range]';
-  var cur = null;
+  var tanh = Math.tanh, root = document.documentElement;
+
+  /* 1. hover lean, for icon and pill buttons. List rows, photo thumbnails, tick labels and drag grips have no single icon or label to move. */
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)'), mag = null;
+  var NOMAG = '.srow,.hrow,.opt,.zbtn,.pmstrip button,.ticks button,.tpticks button,.grip';
+  function drop(){ if(mag){ mag.style.setProperty('--mx', '0px'); mag.style.setProperty('--my', '0px'); mag = null; } }
+  function prep(b){
+    b.setAttribute('data-mag', '');
+    /* bare text needs an element of its own to move */
+    [].slice.call(b.childNodes).forEach(function(n){ if(n.nodeType === 3 && n.textContent.trim()){ var w = document.createElement('span'); w.className = 'maglabel'; b.insertBefore(w, n); w.appendChild(n); } });
+    b.getBoundingClientRect();
+  }
+  document.addEventListener('pointermove', function(e){
+    if(e.pointerType === 'touch' || !fine || !fine.matches || !e.target.closest) return;
+    var b = e.target.closest('button,a.play,a.pmb'); if(b && (b.disabled || b.matches(NOMAG))) b = null;
+    if(b !== mag) drop();
+    if(!b) return;
+    if(!b.hasAttribute('data-mag') || (b.firstChild && b.firstChild.nodeType === 3 && b.childNodes.length === 1)) prep(b);
+    mag = b; var r = b.getBoundingClientRect(); if(!r.width || !r.height) return;
+    b.style.setProperty('--mx', (tanh((e.clientX - (r.left + r.width / 2)) / (r.width / 2) * .6) * 2).toFixed(3) + 'px');
+    b.style.setProperty('--my', (tanh((e.clientY - (r.top + r.height / 2)) / (r.height / 2) * .6) * 2).toFixed(3) + 'px');
+  }, {passive:true, capture:true});
+  root.addEventListener('pointerleave', drop); window.addEventListener('blur', drop);
+
+  /* 2. press. The button is measured once, before it moves, so the pull never chases itself. */
+  var cur = null, box = null;
   function shape(e){
-    var r = cur.getBoundingClientRect(); if(!r.width || !r.height) return;
-    var fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    var fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    cur.style.transformOrigin = ((1 - fx) * 100) + '% ' + ((1 - fy) * 100) + '%';
-    cur.style.transform = 'translate(' + ((fx - .5) * 4).toFixed(1) + 'px,' + ((fy - .5) * 3).toFixed(1) + 'px) scale(1.06)';
+    var fx = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width)), fy = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+    cur.style.transformOrigin = ((1 - fx) * 100).toFixed(2) + '% ' + ((1 - fy) * 100).toFixed(2) + '%';
+    cur.style.transform = cur._base + 'translate(' + (tanh((fx - .5) * 2 * .9) * .9).toFixed(3) + 'px,' + (tanh((fy - .5) * 2 * .9) * .7).toFixed(3) + 'px) scale(1.015)';
+  }
+  function release(){
+    freeCard();
+    if(!cur) return; var b = cur; cur = null; root.classList.remove('btn-hold');
+    b.style.transform = '';
+    b._press = setTimeout(function(){ b.style.transition = ''; b.style.transformOrigin = ''; b._press = 0; }, 560);
   }
   document.addEventListener('pointerdown', function(e){
-    if(e.button) return; var b = e.target.closest(SEL); if(!b || b.closest(SKIP)) return;
-    document.documentElement.classList.add('btn-hold');
-    cur = b; b.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1), background-color .15s';
+    if(e.button || !e.target.closest) return; release();
+    var b = e.target.closest('button,.btn,a.play,a.pmb');
+    if(!b){ holdCard(e); return; }
+    if(b.disabled || b.closest('.grip,[contenteditable="true"]')) return;
+    /* some buttons are placed with a transform of their own: keep it, the pull comes on top */
+    if(!b._press){ var t = getComputedStyle(b).transform; b._base = t && t !== 'none' ? t + ' ' : ''; }
+    clearTimeout(b._press); b._press = 0; box = b.getBoundingClientRect(); if(!box.width || !box.height) return;
+    cur = b; root.classList.add('btn-hold');
+    b.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), background-color .15s' + (b.classList.contains('fab') ? ', opacity .12s ease' : '');
     shape(e);
   }, true);
   document.addEventListener('pointermove', function(e){ if(cur) shape(e); }, true);
-  function release(){
-    if(!cur) return; var b = cur; cur = null; document.documentElement.classList.remove('btn-hold');
-    b.style.transform = '';
-    setTimeout(function(){ b.style.transition = ''; b.style.transformOrigin = ''; }, 260);
-  }
   document.addEventListener('pointerup', release, true);
   document.addEventListener('pointercancel', release, true);
   window.addEventListener('blur', release);
+
+  /* cards are not buttons: they keep shrinking slightly in place. They wait a moment, so scrolling past does not press them. */
+  var card = null, wait = 0, t0 = 0;
+  function pressCard(c){ clearTimeout(c._press); t0 = Date.now(); c.style.transition = 'scale .24s var(--ease), background-color .15s'; c.style.scale = '.98'; }
+  function holdCard(e){
+    var c = e.target.closest('.r[data-open]'); if(!c || e.target.closest('a,input,.pic,.c-more')) return;
+    card = c; wait = setTimeout(function(){ wait = 0; pressCard(c); }, 80);
+  }
+  function freeCard(tap){
+    if(!card) return; var c = card; card = null;
+    if(wait){ clearTimeout(wait); wait = 0; if(!tap) return; pressCard(c); }
+    c._press = setTimeout(function(){
+      c.style.transition = 'scale .42s var(--ease), background-color .15s'; c.style.scale = '1';
+      c._press = setTimeout(function(){ c.style.transition = ''; c.style.scale = ''; }, 440);
+    }, Math.max(0, 130 - (Date.now() - t0)));
+  }
+  window.addEventListener('pointerup', function(){ freeCard(true); }, true);
 })();
 
   /* Header and footer float over the list. Measure them so the first and last rows can scroll clear. */
@@ -3047,7 +3137,6 @@ html:has(body.playing){overflow:hidden}
     window.addEventListener('resize', measure); window.addEventListener('load', measure);
   })();
 </script>
-<script src="js/lg.js"></script>
 </body>
 </html>
 
