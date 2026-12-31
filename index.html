@@ -602,7 +602,7 @@ button.srow{cursor:pointer}
 .srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24)}
 /* no bar: the glass buttons float and stay, the title is part of the page and scrolls away with it */
 .sctitle{position:absolute;left:64px;right:64px;top:env(safe-area-inset-top,0px);height:var(--bar);margin:0;display:grid;place-items:center;text-align:center;font-size:17px;font-weight:600;color:#f2f2f4;pointer-events:none}
-.sthead .sbtn,.libtop .sbtn,.libtop .addb,.libhead .chip:not([aria-pressed="true"]){background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
+.sthead .sbtn,.libtop .sbtn,.libtop .addb{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
 .libhead,.libtop{pointer-events:none}
 .libtop .sbtn,.libtop .addb,.libhead .chips{pointer-events:auto}
 .libtop .addb{grid-column:3}
@@ -816,6 +816,17 @@ html:has(body.playing){overflow:hidden}
   :root:not([data-view="regular"]) :is(#lib,#wk) .r .pill.tm{display:inline-flex}
 }
 @media (max-width:600px){.wkopen #lib.pop.on{transform:translateX(-22%)}}
+/* pages that are fully covered by another page are not drawn, and photos hold still while the list scrolls */
+.covered .app,.covered.libopen #pop.pop,.covered.wkopen #lib.pop{visibility:hidden!important}
+.pop.rolling .pic img.b{animation-play-state:paused!important}
+/* filters on the Exercises page: no live blur (it stuttered while scrolling), and the highlight fades from one to the next */
+#lib .libhead .chip{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),rgba(24,24,26,.88);box-shadow:var(--gedge);color:var(--ink);transition:color .26s ease}
+#lib .libhead .chip::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--ink);opacity:0;transition:opacity .26s ease;pointer-events:none}
+#lib .libhead .chip.star::before{background:#1d6b34}
+#lib .libhead .chip[aria-pressed="true"]{color:var(--bg)}
+#lib .libhead .chip.star[aria-pressed="true"]{color:#fff}
+#lib .libhead .chip[aria-pressed="true"]::before{opacity:1}
+@media (hover:hover){#lib .libhead .chip:not([aria-pressed="true"]):hover{background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)),rgba(24,24,26,.88)}}
 </style>
 </head>
 <body>
@@ -2028,7 +2039,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.9';
+  var APP_VERSION = '1.1.10';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -2141,10 +2152,11 @@ html:has(body.playing){overflow:hidden}
     return h + '<div class="lbot"></div></div>';
   }
   function renderLib(keep){
-    var t = libEl.scrollTop; libEl.innerHTML = libHtml();
+    var t = libEl.scrollTop, oc = document.getElementById('chips'), ox = keep && oc ? oc.scrollLeft : 0; rowStop(); SPY = 'all'; libEl.innerHTML = libHtml();
+    if(ox && document.getElementById('chips')) document.getElementById('chips').scrollLeft = ox;
     libEl.style.setProperty('--lhh', (libEl.querySelector('.libhead').offsetHeight + 4) + 'px');
     fitRows(libEl); watch(libEl);
-    libEl.scrollTop = keep ? t : 0;
+    libEl.scrollTop = keep ? t : 0; if(keep) libSpy();
   }
   function libMove(k, d){
     var mode = libMode(), ks = libGroups(mode).map(function(x){ return x.k; }), i = ks.indexOf(k), j = i + d;
@@ -2169,9 +2181,9 @@ html:has(body.playing){overflow:hidden}
   function forgetOpen(){ Object.keys(OPEN).forEach(function(k){ if(/^[lw]:/.test(k)) delete OPEN[k]; }); }
   function openWork(t){
     var e = state.done.filter(function(q){ return String(q.t) === String(t); })[0]; if(!e || !e.mv) return;
-    forgetOpen(); wkEl.innerHTML = workHtml(e); wkEl.scrollTop = 0; wkEl.classList.add('on'); document.body.classList.add('wkopen'); fitRows(wkEl); watch(wkEl);
+    cover(); forgetOpen(); wkEl.innerHTML = workHtml(e); wkEl.scrollTop = 0; wkEl.classList.add('on'); document.body.classList.add('wkopen'); fitRows(wkEl); watch(wkEl);
   }
-  function closeWork(){ document.body.classList.remove('wkopen'); wkEl.classList.remove('on'); }
+  function closeWork(){ cover(); document.body.classList.remove('wkopen'); wkEl.classList.remove('on'); }
   function histHtml(){
     var h = pageTop('History') + '<div class="libin hist">', months = [];
     state.done.slice().reverse().forEach(function(e){
@@ -2212,20 +2224,46 @@ html:has(body.playing){overflow:hidden}
       '<div class="libin"><nav class="chips" id="chips" aria-label="Filter"><button class="chip star" type="button" data-lrec="1" aria-pressed="' + LIBREC + '" aria-label="Recommended only" title="Recommended only">' + STAR + '</button><button class="chip" type="button" data-lk="all" aria-pressed="true">All</button>' + chips + '</nav></div></div>' +
       '<div class="libin">' + body + '<div class="lbot"></div></div>';
   }
+  var COVERT = 0;
+  /* call before a page starts to move. Hiding waits until the movement is over; hold = a finger is still dragging */
+  function cover(hold){
+    clearTimeout(COVERT); document.body.classList.remove('covered');
+    if(hold !== true) COVERT = setTimeout(function(){ if([pop, libEl, wkEl].some(function(x){ return x.classList.contains('on'); })) document.body.classList.add('covered'); }, 560);
+  }
+  [libEl, wkEl].forEach(function(el){ var t = 0; el.addEventListener('scroll', function(e){ if(e.target !== el) return; if(!t) el.classList.add('rolling'); clearTimeout(t); t = setTimeout(function(){ t = 0; el.classList.remove('rolling'); }, 180); }, {passive:true}); });
+  /* The filter row follows the list in one continuous glide. A new target only bends the movement, it never restarts it. */
+  var SPY = '', SPYLOCK = false, SPYIDLE = 0, ROW = {x:0, v:0, to:0, raf:0, t:0};
+  function rowStop(){ cancelAnimationFrame(ROW.raf); ROW.raf = 0; ROW.v = 0; }
+  function rowTo(chips, x){
+    ROW.to = Math.max(0, Math.min(chips.scrollWidth - chips.clientWidth, x));
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ rowStop(); chips.scrollLeft = ROW.to; return; }
+    if(ROW.raf) return;
+    ROW.x = chips.scrollLeft; ROW.v = 0; ROW.t = 0;
+    ROW.raf = requestAnimationFrame(function step(now){
+      if(!chips.isConnected){ rowStop(); return; }
+      var dt = ROW.t ? Math.min(.04, (now - ROW.t) / 1000) : .016, w = 11, d = ROW.x - ROW.to, k = Math.exp(-w * dt), q = (ROW.v + w * d) * dt;
+      ROW.t = now; ROW.x = ROW.to + (d + q) * k; ROW.v = (ROW.v - w * q) * k;
+      if(Math.abs(ROW.x - ROW.to) < .4 && Math.abs(ROW.v) < 4){ chips.scrollLeft = ROW.to; rowStop(); return; }
+      chips.scrollLeft = ROW.x; ROW.raf = requestAnimationFrame(step);
+    });
+  }
+  function markChip(k){
+    if(k === SPY) return; SPY = k;
+    var chips = document.getElementById('chips'), act = null; if(!chips) return;
+    chips.querySelectorAll('.chip[data-lk]').forEach(function(c){ var on = c.getAttribute('data-lk') === k; if((c.getAttribute('aria-pressed') === 'true') !== on) c.setAttribute('aria-pressed', String(on)); if(on) act = c; });
+    if(act) rowTo(chips, act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2);
+  }
   function libSpy(){
-    var head = libEl.querySelector('.libhead'); if(!head) return;
+    var head = libEl.querySelector('.libhead'); if(!head || LIBPAGE || LIBEDIT) return;
     var line = head.getBoundingClientRect().bottom + 8, cur = 'all';
-    libEl.querySelectorAll('.lsec').forEach(function(sec){ if(sec.getBoundingClientRect().top <= line) cur = sec.id.slice(3); });
-    if(libEl.scrollTop < 4) cur = 'all';
-    var chips = document.getElementById('chips'), act = null;
-    libEl.querySelectorAll('.chip[data-lk]').forEach(function(c){ var on = c.getAttribute('data-lk') === cur; c.setAttribute('aria-pressed', String(on)); if(on) act = c; });
-    if(act && chips) chips.scrollTo({left: act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2, behavior: 'smooth'});
+    if(libEl.scrollTop >= 4) [].some.call(libEl.querySelectorAll('.lsec'), function(sec){ if(sec.getBoundingClientRect().top > line) return true; cur = sec.id.slice(3); return false; });
+    markChip(cur);
   }
   function openLib(page){
-    closeMenu(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; forgetOpen(); document.body.classList.add('libopen');
+    closeMenu(); cover(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; forgetOpen(); document.body.classList.add('libopen');
     libEl.classList.add('on'); libBtn.setAttribute('aria-expanded', 'true'); renderLib(false);
   }
-  function closeLib(){ closeWork(); document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); if(pop.classList.contains('on')) renderPop(); }
+  function closeLib(){ cover(); closeWork(); document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); if(pop.classList.contains('on')) renderPop(); }
   libBtn.addEventListener('click', function(){ if(libEl.classList.contains('on')) closeLib(); else openLib(); });
   /* drag to reorder in the filter list */
   var DR = null;
@@ -2266,7 +2304,13 @@ html:has(body.playing){overflow:hidden}
   }
   libEl.addEventListener('pointerup', drEnd); libEl.addEventListener('pointercancel', drEnd);
   var libTick = 0;
-  libEl.addEventListener('scroll', function(){ if(libTick) return; libTick = setTimeout(function(){ libTick = 0; libSpy(); }, 80); });
+  libEl.addEventListener('scroll', function(e){
+    if(e.target !== libEl) return;
+    /* after a tap on a filter that filter stays lit until the list has arrived */
+    if(SPYLOCK){ clearTimeout(SPYIDLE); SPYIDLE = setTimeout(function(){ SPYLOCK = false; }, 160); return; }
+    if(!libTick) libTick = requestAnimationFrame(function(){ libTick = 0; if(!SPYLOCK) libSpy(); });
+  }, {passive:true});
+  libEl.addEventListener('pointerdown', function(e){ if(e.target.closest('.chips')) rowStop(); if(SPYLOCK){ clearTimeout(SPYIDLE); SPYLOCK = false; } }, true);
   function syncFb(){ [libEl, wkEl].forEach(function(el){ [].forEach.call(el.querySelectorAll('[data-fbn]'), function(b){ b.setAttribute('aria-pressed', String(state.fb[b.getAttribute('data-fbn')] === +b.getAttribute('data-fbw'))); }); }); }
   /* photo, rating and technique notes work the same here as on the main pages. True when the tap was handled. */
   function cardClick(e){
@@ -2294,6 +2338,7 @@ html:has(body.playing){overflow:hidden}
     var ck = e.target.closest('[data-lk]');
     if(ck){
       var k = ck.getAttribute('data-lk');
+      SPYLOCK = true; clearTimeout(SPYIDLE); SPYIDLE = setTimeout(function(){ SPYLOCK = false; }, 400); markChip(k);
       if(k === 'all') libEl.scrollTo({top:0, behavior:'smooth'});
       else { var sec = document.getElementById('ls-' + k); if(sec) libEl.scrollTo({top: libEl.scrollTop + sec.getBoundingClientRect().top - libEl.querySelector('.libhead').offsetHeight, behavior:'smooth'}); }
       return;
@@ -2309,7 +2354,7 @@ html:has(body.playing){overflow:hidden}
       if(slim){ under.style.transition = tr; under.style.transform = 'translateX(' + (-22 * (1 - p)).toFixed(3) + '%)'; }
     }
     function clean(){ void el.offsetWidth; [el, under].forEach(function(x){ x.style.transform = ''; }); void el.offsetWidth; [el, under].forEach(function(x){ x.style.transition = ''; }); }
-    function finish(){ if(!fin) return; clearTimeout(endT); var go = fin === 'back'; fin = null; el.style.transition = under.style.transition = 'none'; if(go) back(); clean(); }
+    function finish(){ if(!fin) return; clearTimeout(endT); var go = fin === 'back'; fin = null; el.style.transition = under.style.transition = 'none'; if(go) back(); clean(); cover(); }
     el.addEventListener('touchstart', function(e){
       finish(); g = null; if(e.touches.length !== 1 || !el.classList.contains('on')) return;
       var t = e.touches[0], lim = e.target.closest && e.target.closest('.chips') ? 24 : 44;
@@ -2317,7 +2362,7 @@ html:has(body.playing){overflow:hidden}
     }, {passive:true});
     el.addEventListener('touchmove', function(e){
       if(!g) return; var t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
-      if(!g.on){ if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return; if(dx <= Math.abs(dy)){ g = null; return; } g.on = true; g.x = t.clientX; dx = 0; if(el === libEl) renderPop(true); }
+      if(!g.on){ if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return; if(dx <= Math.abs(dy)){ g = null; return; } g.on = true; g.x = t.clientX; dx = 0; cover(true); if(el === libEl) renderPop(true); }
       if(e.cancelable) e.preventDefault();
       var dt = e.timeStamp - g.lt; if(dt > 0){ g.v = .4 * g.v + .6 * (t.clientX - g.lx) / dt; g.lx = t.clientX; g.lt = e.timeStamp; }
       g.dx = Math.max(0, dx); if(!(el === libEl && LIBEDIT)) put(Math.min(1, g.dx / window.innerWidth), 0);
@@ -2326,7 +2371,7 @@ html:has(body.playing){overflow:hidden}
       if(!g) return; var q = g; g = null; if(!q.on) return;
       if(e.timeStamp - q.lt > 90) q.v = 0;
       var p = Math.min(1, q.dx / window.innerWidth), go = e.type !== 'touchcancel' && q.v > -.2 && (p > .4 || q.v > .35);
-      if(el === libEl && LIBEDIT){ if(go){ LIBEDIT = false; renderLib(false); } return; }
+      if(el === libEl && LIBEDIT){ if(go){ LIBEDIT = false; renderLib(false); } cover(); return; }
       var ms = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.round(Math.max(200, 420 * (go ? 1 - p : Math.max(p, .5))));
       fin = go ? 'back' : 'stay'; put(go ? 1 : 0, ms); endT = setTimeout(finish, ms + 20);
     }
@@ -2336,11 +2381,11 @@ html:has(body.playing){overflow:hidden}
   edgeBack(wkEl, libEl, function(){ closeWork(); });
 
   function openEq(){
-    closeMenu(); closeLib();
+    closeMenu(); closeLib(); cover();
     pop.innerHTML = popHtml(); pop.classList.add('on'); popscrim.classList.add('on');
     eqBtn.setAttribute('aria-expanded', 'true'); document.body.classList.add('setopen');
   }
-  function closeEq(){ document.body.classList.remove('setopen'); pop.classList.remove('on'); popscrim.classList.remove('on'); eqBtn.setAttribute('aria-expanded', 'false'); }
+  function closeEq(){ cover(); document.body.classList.remove('setopen'); pop.classList.remove('on'); popscrim.classList.remove('on'); eqBtn.setAttribute('aria-expanded', 'false'); }
   eqBtn.addEventListener('click', function(){ if(pop.classList.contains('on')) closeEq(); else openEq(); });
   pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); var ol = e.target.closest('[data-openlib]'); if(ol) openLib(ol.getAttribute('data-openlib')); });
   popscrim.addEventListener('click', function(){ closeEq(); closeLib(); });
