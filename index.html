@@ -538,6 +538,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sheet{--et:60px;--eb:0px}
 .hdr,.lfoot{z-index:3}
 .hdr>.top{pointer-events:none}
+.scroll{touch-action:pan-y}
 .hdr .tprange input{touch-action:none}
 .top .mtog,.top button{pointer-events:auto}
 .scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
@@ -631,6 +632,17 @@ button.srow{cursor:pointer}
 .top .mtog button[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:var(--selbg);pointer-events:none}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
+/* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
+:root{--nav:44px;--navi:25px;--seg:40px;--segi:22px}
+@media (min-width:601px){:root{--nav:40px;--navi:23px;--seg:34px;--segi:19px}}
+.top .acts .sbtn,.sthead .sbtn,.libtop .sbtn,.pm .pmctl .pmtop .pmb{width:var(--nav);height:var(--nav)}
+.top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.6}
+.top .acts .addb,.libtop .addb{height:var(--nav)}
+.top .mtog{height:var(--nav);padding:0 calc((var(--nav) - var(--seg))/2);align-items:center}
+.top .mtog button{width:var(--seg);height:var(--seg)}
+.top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.8}
+.sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
+.libtop{grid-template-columns:minmax(var(--nav),1fr) auto minmax(var(--nav),1fr)}
 /* section time panel */
 :root{--selbg:rgba(0,0,0,.42)}
 .addb .clk{width:15px;height:15px;flex:none}
@@ -2541,8 +2553,54 @@ html:has(body.playing){overflow:hidden}
   document.querySelector('.mtog').addEventListener('click', function(e){
     var b = e.target.closest('[data-mtog]'); if(!b) return;
     var m = b.getAttribute('data-mtog');
-    if(m !== state.mode){ state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render(); }
+    if(m === state.mode) return;
+    var dir = PAGES.indexOf(m) > PAGES.indexOf(state.mode) ? 1 : -1;
+    POS[state.mode] = scrollEl.scrollTop;
+    state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render();
+    scrollEl.scrollTop = POS[m] || 0;
+    pageIn(dir);
   });
+  /* Swipe between Gym, Yoga and Neck. The page follows the finger, then the next one slides in. Each page keeps its own scroll position. */
+  var PAGES = ['gym','yoga','neck'], POS = {}, scrollEl = document.getElementById('scroll'), pageEl = scrollEl.querySelector('.inner'), SW = null, EASE = 'cubic-bezier(.32,.72,0,1)';
+  function calmMotion(){ return !pageEl.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function pageIn(dir){
+    pageEl.style.transform = ''; pageEl.style.opacity = '';
+    if(calmMotion()) return;
+    pageEl.animate([{transform:'translate3d(' + dir * 60 + '%,0,0)', opacity:0}, {transform:'none', opacity:1}], {duration:380, easing:EASE});
+  }
+  function pageBack(x){
+    pageEl.style.transform = ''; pageEl.style.opacity = '';
+    if(!calmMotion()) pageEl.animate([{transform:'translate3d(' + x + 'px,0,0)'}, {transform:'none'}], {duration:320, easing:EASE});
+  }
+  scrollEl.addEventListener('touchstart', function(e){
+    SW = null; if(e.touches.length !== 1 || e.target.closest('input,.secpanel')) return;
+    var t = e.touches[0]; if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return; /* leave the edges to the browser's own back swipe */
+    SW = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, on:false};
+  }, {passive:true});
+  scrollEl.addEventListener('touchmove', function(e){
+    if(!SW) return;
+    if(e.touches.length !== 1){ if(SW.on) pageBack(SW.dx); SW = null; return; }
+    var t = e.touches[0], dx = t.clientX - SW.x, dy = t.clientY - SW.y;
+    if(!SW.on){
+      if(Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ SW = null; return; }
+      if(Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      SW.on = true; SW.x = t.clientX; dx = 0;
+    }
+    if(e.cancelable) e.preventDefault();
+    var i = PAGES.indexOf(state.mode), end = (dx < 0 && i === PAGES.length - 1) || (dx > 0 && i === 0);
+    SW.end = end; SW.dx = end ? dx * .22 : dx;
+    pageEl.style.transform = 'translate3d(' + SW.dx + 'px,0,0)'; pageEl.style.opacity = end ? '' : String(1 - Math.min(.5, Math.abs(dx) / window.innerWidth * .6));
+  }, {passive:false});
+  function swipeEnd(e){
+    var w = SW; SW = null; if(!w || !w.on) return;
+    var W = window.innerWidth, fast = Math.abs(w.dx) > 40 && Math.abs(w.dx) / Math.max(1, Date.now() - w.at) > .35, d = w.dx < 0 ? 1 : -1;
+    if(e.type === 'touchcancel' || w.end || !(fast || Math.abs(w.dx) > W * .28)){ pageBack(w.dx); return; }
+    var btn = document.querySelector('.mtog [data-mtog="' + PAGES[PAGES.indexOf(state.mode) + d] + '"]');
+    if(calmMotion()){ btn.click(); return; }
+    var op = pageEl.style.opacity || 1, a = pageEl.animate([{transform:'translate3d(' + w.dx + 'px,0,0)', opacity:op}, {transform:'translate3d(' + -d * W * .8 + 'px,0,0)', opacity:0}], {duration:140, easing:'ease-out', fill:'forwards'});
+    a.onfinish = function(){ btn.click(); a.cancel(); };
+  }
+  scrollEl.addEventListener('touchend', swipeEnd); scrollEl.addEventListener('touchcancel', swipeEnd);
   popscrim.addEventListener('click', closeMenu);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('on')) closeMenu(); });
   window.addEventListener('resize', function(){ if(menu.classList.contains('on')) placeMenu(); });
