@@ -533,6 +533,9 @@ section>.sec .sm:empty{display:none}
 section>.sec h2{align-self:end}
 section>.sec .sm:empty~.sacts{align-self:center}
 section>.sec h2:only-of-type{align-self:center}
+section>.sec:has(.sm:empty),section>.sec:first-of-type:has(.sm:empty){grid-template-areas:"t a";min-height:40px}
+section>.sec:has(.sm:empty) h2{align-self:center}
+section>.sec:has(.sm:empty) .sacts{align-self:center}
 </style>
 </head>
 <body>
