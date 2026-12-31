@@ -542,7 +542,9 @@ section:first-of-type>.sec{margin-top:24px!important}
 .hdr .tprange input{touch-action:none}
 .top .mtog,.top button{pointer-events:auto}
 .scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
-.lfoot{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
+:root:root{padding-top:0!important}
+.lfoot{--gap:max(16px,calc(env(safe-area-inset-bottom,0px) - 10px));position:fixed;left:var(--gap);right:max(var(--gap),env(safe-area-inset-right,0px));bottom:var(--gap);display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
+@media (min-width:601px){.lfoot{--gap:24px}}
 .fab{width:56px;height:56px;border-radius:50%!important;background:var(--gfill);box-shadow:var(--gedge);color:var(--ink);pointer-events:auto}
 .fab svg{width:22px;height:22px}
 .playing .fab{visibility:hidden}
@@ -633,8 +635,9 @@ button.srow{cursor:pointer}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
-:root{--nk:1;--nav:calc(44px*var(--nk));--navi:calc(25px*var(--nk));--seg:calc(40px*var(--nk));--segi:calc(24px*var(--nk));--bar:max(60px,calc(var(--nav) + 16px))}
-@media (min-width:601px){:root{--nav:calc(40px*var(--nk));--navi:calc(23px*var(--nk));--seg:calc(34px*var(--nk));--segi:calc(23px*var(--nk))}}
+:root{--nk:1;--nav:calc(44px*var(--nk));--navi:calc(25px*var(--nk));--segw:calc(50px + (var(--nk) - 1)*20px);--segi:calc(19px*var(--nk));--bar:max(60px,calc(var(--nav) + 16px))}
+@media (min-width:601px){:root{--nav:calc(40px*var(--nk));--navi:calc(23px*var(--nk));--segw:calc(50px*var(--nk));--segi:calc(18px*var(--nk))}}
+@media (max-width:380px){:root{--segw:calc(45px + (var(--nk) - 1)*20px)}}
 .top #lenOut{font-size:calc(13px*var(--nk));padding:0 calc(16px*var(--nk))}
 .top #lenOut .clk{width:calc(15px*var(--nk));height:calc(15px*var(--nk))}
 .sthead,.libtop{height:calc(var(--bar) + env(safe-area-inset-top,0px))}
@@ -645,9 +648,9 @@ button.srow{cursor:pointer}
 .top .acts .sbtn,.sthead .sbtn,.libtop .sbtn,.pm .pmctl .pmtop .pmb{width:var(--nav);height:var(--nav)}
 .top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.5}
 .top .acts .addb,.libtop .addb{height:var(--nav)}
-.top .mtog{height:var(--nav);padding:0 calc((var(--nav) - var(--seg))/2);align-items:center}
-.top .mtog button{width:var(--seg);height:var(--seg)}
-.top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.6}
+.top .mtog{height:var(--nav);padding:3px;gap:3px}
+.top .mtog button{width:var(--segw);height:100%}
+.top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.9}
 .sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
 .libtop{grid-template-columns:minmax(var(--nav),1fr) auto minmax(var(--nav),1fr)}
 /* section time panel */
@@ -723,7 +726,8 @@ html:has(body.playing){overflow:hidden}
 .pm.ctl .pmctl button,.pm.ctl .pmctl a,.pm.ctl .pmstrip,.pm.ctl .pmbar{pointer-events:auto}
 .pmtop{position:absolute;left:var(--px);right:var(--px);top:var(--pt);display:flex;align-items:center;justify-content:space-between}
 .pm .pmexit{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
-.pmr{display:flex;gap:10px}
+.pmr,.pmrate{display:flex;gap:10px}
+.pmr>span:empty{display:none}
 .pmmid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:14px}
 .pm .pmpp{width:68px;height:68px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:transform .15s}
 .pmpp:active{transform:scale(.93)}
@@ -796,7 +800,7 @@ html:has(body.playing){overflow:hidden}
   <div class="pmctl" id="pmCtl">
     <div class="pmtop">
       <button class="pmexit" type="button" id="pStop"><span class="pmb" id="pmBack"></span>Exit</button>
-      <div class="pmr"><span id="pmVid"></span><button class="pmb" type="button" id="pmMute"></button></div>
+      <div class="pmr"><span id="pmVid"></span><span class="pmrate" id="pmRate"></span></div>
     </div>
     <div class="pmmid">
       <button type="button" class="pmarr" id="pPrev" aria-label="Previous move"></button>
@@ -2294,7 +2298,7 @@ html:has(body.playing){overflow:hidden}
       if(!window.speechSynthesis || !text) return false;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text), v = ttsVoice();
-      if(G.mute) u.volume = 0; if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
       u.rate = 0.92; u.pitch = 1.05;
       var fired = false, end = function(){ if(fired) return; fired = true; onend(); };
       u.onend = end; u.onerror = end;
@@ -2376,8 +2380,6 @@ html:has(body.playing){overflow:hidden}
   var I_BACK = IC('<path d="M15 5l-7 7 7 7"/>'), I_FWD = IC('<path d="M9 5l7 7-7 7"/>'),
       I_PP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/></svg>',
       I_GO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72L9 3.94a1 1 0 0 0-1.5.86z"/></svg>',
-      I_VOL = IC('<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
-      I_MUTE = IC('<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
       I_VID = IC('<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/>');
   el('pmBack').innerHTML = I_BACK; el('pPrev').innerHTML = I_BACK; el('pNext').innerHTML = I_FWD;
   function stepLen(s){ return (s.lead || 0) + (s.hold || 0); }
@@ -2401,7 +2403,8 @@ html:has(body.playing){overflow:hidden}
     markThumb(G.i);
   }
   function showFb(st){
-    el('pmFb').innerHTML = st.kind !== 'move' ? '' : [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[st.name] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(st.name) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join('');
+    var h = st.kind !== 'move' ? '' : [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" class="pmb" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[st.name] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(st.name) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join('');
+    el('pmFb').innerHTML = h; el('pmRate').innerHTML = h;
   }
   function buildStrip(){
     var t = 0; G.q.forEach(function(s){ s.at = t; t += stepLen(s); }); G.total = t;
@@ -2429,7 +2432,6 @@ html:has(body.playing){overflow:hidden}
       var t = st.at + (lead ? st.lead - G.left : (st.lead || 0) + st.hold - G.left);
       el('pmBar').value = t; paintBar(t);
     }
-    el('pmMute').innerHTML = G.mute ? I_MUTE : I_VOL; el('pmMute').setAttribute('aria-label', G.mute ? 'Turn voice on' : 'Turn voice off');
   }
   function paintBar(t){ el('pmBar').style.setProperty('--p', (G.total ? t / G.total * 100 : 0) + '%'); el('pmBar').setAttribute('aria-valuetext', fmtT(t)); el('pmNow').textContent = fmtT(t); }
   function setPaused(v){
@@ -2439,7 +2441,7 @@ html:has(body.playing){overflow:hidden}
     var vd = el('pmStage').querySelector('video'); if(vd){ if(v) vd.pause(); else vd.play().catch(function(){}); }
     showG(); ctl(true);
   }
-  function silent(){ return G.mute || G.noSound; }
+  function silent(){ return G.noSound; }
   function beginHold(st, tok){
     G.phase = 'hold'; G.left = st.hold; G.spoken = false; G.halfDone = false;
     var spokenDone = function(){
@@ -2507,7 +2509,6 @@ html:has(body.playing){overflow:hidden}
   el('pNext').addEventListener('click', function(){ step(1); });
   el('pPrev').addEventListener('click', function(){ step(-1); });
   el('pPause').addEventListener('click', function(){ if(G.on) setPaused(!G.paused); });
-  el('pmMute').addEventListener('click', function(){ G.mute = !G.mute; audio.muted = G.mute; if(!G.mute) setTip(''); showG(); ctl(true); });
   el('pmStrip').addEventListener('scroll', function(){ if(player.classList.contains('ctl')) ctl(true); }, {passive:true});
   el('pmBar').addEventListener('input', function(){ G.drag = true; clearTimeout(G.hide); paintBar(+this.value); markThumb(stepAt(+this.value)); });
   el('pmBar').addEventListener('change', function(){ var i = stepAt(+this.value); G.drag = false; if(i !== G.i) startStep(i); else { markThumb(i); showG(); } ctl(true); });
@@ -2806,7 +2807,7 @@ html:has(body.playing){overflow:hidden}
     var hdr = document.getElementById('hdr'), ft = document.getElementById('lfoot'), pane = hdr.parentNode;
     function measure(){
       pane.style.setProperty('--et', (hdr.offsetTop + hdr.offsetHeight) + 'px');
-      pane.style.setProperty('--eb', (ft.offsetHeight ? Math.max(0, pane.clientHeight - ft.offsetTop) : 0) + 'px');
+      pane.style.setProperty('--eb', (ft.offsetHeight ? Math.max(0, (pane.getBoundingClientRect().bottom - ft.getBoundingClientRect().top) * pane.offsetHeight / pane.getBoundingClientRect().height) : 0) + 'px');
     }
     measure();
     if(window.ResizeObserver){ var ro = new ResizeObserver(measure); [pane, hdr, ft].forEach(function(e){ ro.observe(e); }); }
