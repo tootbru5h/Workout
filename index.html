@@ -538,6 +538,8 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sheet{--et:60px;--eb:0px}
 .hdr,.lfoot{z-index:3}
 .hdr>.top{pointer-events:none}
+.pagelayer{position:absolute;left:0;top:0;bottom:0;z-index:0;overflow:hidden;padding-top:var(--et);box-sizing:border-box;pointer-events:none;will-change:transform}
+.pagelayer .inner{min-height:0}
 .scroll{touch-action:pan-y}
 .hdr .tprange input{touch-action:none}
 .top .mtog,.top button{pointer-events:auto}
@@ -1807,7 +1809,7 @@ html:has(body.playing){overflow:hidden}
         '<div data-rows="' + sc.k + '"></div></section>';
     }).join('');
     DAYS[d].secs.forEach(function(sc){
-      var nm = sc.name.toLowerCase(), sec = document.getElementById('sec-' + sc.k);
+      var nm = sc.name.toLowerCase(), sec = planEl.querySelector('#sec-' + sc.k);
       sec.querySelector('[data-sectime]').setAttribute('aria-label', 'Change ' + nm + ' time');
       sec.querySelector('[data-rg]').setAttribute('aria-label', sc.name + ' time in minutes');
       var sb = sec.querySelector('[data-shuffle]');
@@ -1832,9 +1834,15 @@ html:has(body.playing){overflow:hidden}
     btnPlay.disabled = !B.rows.length;
     renderTotal(B);
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
-
+    renderPage(d, P, B);
+    renderDone(document.getElementById('donebox'));
+    save();
+    warmSoon();
+  }
+  /* draws the sections of one page into planEl */
+  function renderPage(d, P, B){
     P.secs.forEach(function(sc){
-      var k = sc.k, sec = document.getElementById('sec-' + k);
+      var k = sc.k, sec = planEl.querySelector('#sec-' + k);
       var items = B.rows.filter(function(r){ return r.s.sec === k; });
       sec.hidden = !B.avail[k];
       if(!B.avail[k]) return;
@@ -1869,8 +1877,6 @@ html:has(body.playing){overflow:hidden}
       var box = sec.querySelector('[data-rows="' + k + '"]');
       if(box._html !== html){ box._html = html; box.innerHTML = html; } /* only redraw what changed, so photos do not flicker while sliding */
     });
-    renderDone();
-    save();
   }
 
   function dayKey(t){ var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
@@ -1880,8 +1886,8 @@ html:has(body.playing){overflow:hidden}
     return 0;
   }
   function gymSync(){ if(state.mode === 'gym'){ state.day = gymNext(); state.last.gym = state.day; } }
-  function renderDone(){
-    var el = document.getElementById('donebox'); if(!el) return;
+  function renderDone(el){
+    if(!el) return;
     var d = state.day, P = DAYS[d], on = doneToday(d) >= 0, CK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var wk = Date.now() - 7 * 86400000, nWeek = state.done.filter(function(e){ return e.t > wk; }).length;
     var hist = state.done.slice(-5).reverse().map(function(e){
@@ -2559,26 +2565,68 @@ html:has(body.playing){overflow:hidden}
     var b = e.target.closest('[data-mtog]'); if(!b) return;
     var m = b.getAttribute('data-mtog');
     if(m === state.mode) return;
-    var dir = PAGES.indexOf(m) > PAGES.indexOf(state.mode) ? 1 : -1;
-    POS[state.mode] = scrollEl.scrollTop;
+    var dir = PAGES.indexOf(m) > PAGES.indexOf(state.mode) ? 1 : -1, x = SWX; SWX = 0;
+    if(x === 0) dropLayer();
+    var next = LAYER && LAYER.m === m ? LAYER : makePage(m), old = document.createElement('div'), oldTop = scrollEl.scrollTop, box = document.getElementById('donebox');
+    /* the finished page moves in as it is, and the page you leave moves to the layer, so nothing is redrawn while they slide */
+    old.className = 'inner'; var oldPlan = document.createElement('div'); while(planEl.firstChild) oldPlan.appendChild(planEl.firstChild);
+    old.appendChild(oldPlan); old.appendChild(box.cloneNode(true)); old.lastChild.removeAttribute('id');
+    while(next.plan.firstChild) planEl.appendChild(next.plan.firstChild);
+    planEl.setAttribute('data-plan', next.plan.getAttribute('data-plan'));
+    POS[state.mode] = oldTop;
     state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render();
     scrollEl.scrollTop = POS[m] || 0;
-    pageIn(dir);
+    slidePages(old, oldTop, dir, x);
   });
-  /* Swipe between Gym, Yoga and Neck. The page follows the finger, then the next one slides in. Each page keeps its own scroll position. */
-  var PAGES = ['gym','yoga','neck'], POS = {}, scrollEl = document.getElementById('scroll'), pageEl = scrollEl.querySelector('.inner'), SW = null, EASE = 'cubic-bezier(.32,.72,0,1)';
+  /* Swipe between Gym, Yoga and Neck. The real next page sits beside this one and both follow the finger. Each page keeps its own scroll position. */
+  var PAGES = ['gym','yoga','neck'], POS = {}, scrollEl = document.getElementById('scroll'), pageEl = scrollEl.querySelector('.inner'), SW = null, SWX = 0, LAYER = null, MOVING = null, EASE = 'cubic-bezier(.32,.72,0,1)';
   function calmMotion(){ return !pageEl.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function pageIn(dir){
-    pageEl.style.transform = ''; pageEl.style.opacity = '';
-    if(calmMotion()) return;
-    pageEl.animate([{transform:'translate3d(' + dir * 60 + '%,0,0)', opacity:0}, {transform:'none', opacity:1}], {duration:380, easing:EASE});
+  /* draw another mode's page off screen, without touching what is shown */
+  function makePage(m){
+    var keep = [state.mode, state.day, planEl], plan = document.createElement('div'), inner = document.createElement('div'), done = document.createElement('div');
+    inner.className = 'inner'; done.className = 'donebox';
+    try{
+      state.mode = m; state.day = m === 'gym' ? gymNext() : state.last[m]; planEl = plan;
+      initSections(state.day); renderPage(state.day, DAYS[state.day], build(state.day)); renderDone(done);
+    } finally { state.mode = keep[0]; state.day = keep[1]; planEl = keep[2]; }
+    [].forEach.call(plan.querySelectorAll('img[loading]'), function(im){ im.removeAttribute('loading'); });
+    inner.appendChild(plan); inner.appendChild(done);
+    return {m:m, plan:plan, inner:inner};
+  }
+  function showLayer(inner, top){
+    var el = document.createElement('div'); el.className = 'pagelayer'; el.setAttribute('aria-hidden', 'true');
+    el.style.width = scrollEl.clientWidth + 'px'; inner.style.marginTop = -top + 'px'; el.appendChild(inner);
+    scrollEl.parentNode.insertBefore(el, scrollEl.nextSibling); return el;
+  }
+  function dropLayer(){
+    if(MOVING){ MOVING.forEach(function(a){ a.onfinish = null; a.cancel(); }); MOVING = null; }
+    [].forEach.call(document.querySelectorAll('.pagelayer'), function(e){ e.remove(); });
+    LAYER = null; pageEl.style.transform = '';
+  }
+  function at(x){ return 'translate3d(' + x + 'px,0,0)'; }
+  function run(el, from, to, ms){ return el.animate([{transform:at(from)}, {transform:at(to)}], {duration:ms, easing:EASE, fill:'both'}); }
+  /* the new page is already in place: slide it in from the side while the old one leaves */
+  function slidePages(old, oldTop, dir, x){
+    dropLayer(); if(calmMotion()) return;
+    var W = scrollEl.clientWidth, el = showLayer(old, oldTop), ms = Math.round(240 + 160 * (1 - Math.abs(x) / W));
+    MOVING = [run(pageEl, x + dir * W, 0, ms), run(el, x, -dir * W, ms)];
+    MOVING[0].onfinish = dropLayer;
   }
   function pageBack(x){
-    pageEl.style.transform = ''; pageEl.style.opacity = '';
-    if(!calmMotion()) pageEl.animate([{transform:'translate3d(' + x + 'px,0,0)'}, {transform:'none'}], {duration:320, easing:EASE});
+    var l = LAYER; if(calmMotion()){ dropLayer(); return; }
+    var W = scrollEl.clientWidth; pageEl.style.transform = '';
+    MOVING = [run(pageEl, x, 0, 300)]; if(l && l.el) MOVING.push(run(l.el, x + l.dir * W, l.dir * W, 300));
+    MOVING[0].onfinish = dropLayer;
   }
+  /* fetch the neighbours' first photos ahead of time, so they are there on the first swipe */
+  var WARM = 0;
+  function warmSoon(){ clearTimeout(WARM); WARM = setTimeout(function(){
+    if(SW || MOVING || G.on) return;
+    var i = PAGES.indexOf(state.mode);
+    [i + 1, i - 1].forEach(function(j){ if(!PAGES[j]) return; [].slice.call(makePage(PAGES[j]).plan.querySelectorAll('.pic img'), 0, 10).forEach(function(im){ (new Image()).src = im.src; }); });
+  }, 700); }
   scrollEl.addEventListener('touchstart', function(e){
-    SW = null; if(e.touches.length !== 1 || e.target.closest('input,.secpanel')) return;
+    SW = null; if(MOVING) dropLayer(); if(e.touches.length !== 1 || e.target.closest('input,.secpanel')) return;
     var t = e.touches[0]; if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return; /* leave the edges to the browser's own back swipe */
     SW = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, on:false};
   }, {passive:true});
@@ -2589,21 +2637,25 @@ html:has(body.playing){overflow:hidden}
     if(!SW.on){
       if(Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ SW = null; return; }
       if(Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      SW.on = true; SW.x = t.clientX; dx = 0;
+      SW.on = true; SW.x = t.clientX; dx = 0; SW.pages = {};
     }
     if(e.cancelable) e.preventDefault();
     var i = PAGES.indexOf(state.mode), end = (dx < 0 && i === PAGES.length - 1) || (dx > 0 && i === 0);
     SW.end = end; SW.dx = end ? dx * .22 : dx;
-    pageEl.style.transform = 'translate3d(' + SW.dx + 'px,0,0)'; pageEl.style.opacity = end ? '' : String(1 - Math.min(.5, Math.abs(dx) / window.innerWidth * .6));
+    var dir = dx < 0 ? 1 : -1;
+    if(!end && dx && (!LAYER || LAYER.dir !== dir)){
+      if(LAYER) LAYER.el.remove();
+      LAYER = SW.pages[dir] || (SW.pages[dir] = makePage(PAGES[i + dir])); LAYER.dir = dir; LAYER.el = showLayer(LAYER.inner, POS[LAYER.m] || 0);
+    }
+    pageEl.style.transform = at(SW.dx);
+    if(LAYER) LAYER.el.style.transform = at(SW.dx + LAYER.dir * scrollEl.clientWidth);
   }, {passive:false});
   function swipeEnd(e){
     var w = SW; SW = null; if(!w || !w.on) return;
     var W = window.innerWidth, fast = Math.abs(w.dx) > 40 && Math.abs(w.dx) / Math.max(1, Date.now() - w.at) > .35, d = w.dx < 0 ? 1 : -1;
     if(e.type === 'touchcancel' || w.end || !(fast || Math.abs(w.dx) > W * .28)){ pageBack(w.dx); return; }
     var btn = document.querySelector('.mtog [data-mtog="' + PAGES[PAGES.indexOf(state.mode) + d] + '"]');
-    if(calmMotion()){ btn.click(); return; }
-    var op = pageEl.style.opacity || 1, a = pageEl.animate([{transform:'translate3d(' + w.dx + 'px,0,0)', opacity:op}, {transform:'translate3d(' + -d * W * .8 + 'px,0,0)', opacity:0}], {duration:140, easing:'ease-out', fill:'forwards'});
-    a.onfinish = function(){ btn.click(); a.cancel(); };
+    SWX = w.dx; btn.click(); SWX = 0;
   }
   scrollEl.addEventListener('touchend', swipeEnd); scrollEl.addEventListener('touchcancel', swipeEnd);
   popscrim.addEventListener('click', closeMenu);
