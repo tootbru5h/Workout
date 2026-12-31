@@ -524,7 +524,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .playing .fab{display:none}
 
 /* ---- Notes styling: same dark glass, floating header and footer, edge blur, collapsing title ---- */
-:root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 3px 3px -3px rgba(255,255,255,.34),inset 0 -3px 3px -3px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#000}
+:root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 3px 5px -3px rgba(255,255,255,.34),inset 0 -3px 5px -3px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#000}
 .top .mtog,.chip:not([aria-pressed="true"]){background:var(--gfill);box-shadow:var(--gedge)}
 .top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.sthead .sbtn,.fab{-webkit-backdrop-filter:blur(28px) saturate(180%) brightness(.72);backdrop-filter:blur(28px) saturate(180%) brightness(.72)}
 /* these float straight over photos: a light tint, and the backdrop itself is dimmed so icons stay readable */
@@ -600,7 +600,7 @@ button.srow{cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--gact);color:#f2f2f4}
 .seg button{font-size:14px}
 /* inside a card: equal halves and the full glass rim, same as the wide switch on black */
-.srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 3px 3px -3px rgba(255,255,255,.34),inset 0 -3px 3px -3px rgba(255,255,255,.24)}
+.srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 3px 5px -3px rgba(255,255,255,.34),inset 0 -3px 5px -3px rgba(255,255,255,.24)}
 .segwrap{display:block;margin:0 0 20px}
 .stbtns{display:grid;gap:10px}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
@@ -629,7 +629,7 @@ button.srow{cursor:pointer}
 @media (prefers-reduced-motion:reduce){#lib.pop,#lib.pop.on,.app,.pop:not(#lib)#pop,.pop.on:not(#lib)#pop,.tgl,.tgl::after{transition:none}}
 
 /* buttons on gray cards: a thinner fill and softer rim, so they read as dark as they do on black */
-.scard,.r:not(.th),.lrow,.secpanel,.pmask>div{--gfill:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.045) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 3px 3px -3px rgba(255,255,255,.18),inset 0 -3px 3px -3px rgba(255,255,255,.12)}
+.scard,.r:not(.th),.lrow,.secpanel,.pmask>div{--gfill:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.045) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 3px 5px -3px rgba(255,255,255,.18),inset 0 -3px 5px -3px rgba(255,255,255,.12)}
 .r .sbtn:not([aria-expanded="true"]):not(:hover),.lrow .sbtn:not(:hover),.secpanel .sbtn:not(:hover){background:var(--gfill)}
 
 /* selected tab is black; bold is reserved for titles */
