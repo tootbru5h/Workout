@@ -528,7 +528,9 @@ section:first-of-type>.sec{margin-top:24px!important}
 .top .mtog,.chip:not([aria-pressed="true"]){background:var(--gfill);box-shadow:var(--gedge)}
 .top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.sthead .sbtn,.fab{-webkit-backdrop-filter:blur(28px) saturate(180%) brightness(.72);backdrop-filter:blur(28px) saturate(180%) brightness(.72)}
 /* these float straight over photos: a light tint, and the backdrop itself is dimmed so icons stay readable */
-.top .mtog,.top .sbtn,.top .addb,.lfoot .fab{background:var(--gfill),rgba(20,20,22,.34)}
+.top .mtog,.top .sbtn,.top .addb,.lfoot .fab{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
+.top .mtog svg,.top .sbtn svg,.fab svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
+.pic .play,.zimg .play{background:rgba(20,20,22,.14);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(.6);backdrop-filter:blur(8px) saturate(180%) brightness(.6);box-shadow:var(--gedge)}
 .top .mtog button:not([aria-pressed="true"]){color:rgba(255,255,255,.8)}
 .top .mtog{padding:5px;gap:4px;height:40px;box-sizing:border-box}
 .top .mtog button{width:42px;height:30px}
@@ -567,10 +569,10 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sg{margin:0 0 20px}
 .sg h3{margin:0 0 8px 16px;font-size:13px;font-weight:600;color:#9d9da3}
 .scard{background:#1c1c1e;border-radius:20px;overflow:hidden}
-.srow{position:relative;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:0 16px;border:0;background:none;color:#f2f2f4;font:inherit;font-size:15px;text-align:left}
+.srow{position:relative;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 16px;border:0;background:none;color:#f2f2f4;font:inherit;font-size:15px;text-align:left}
 button.srow{cursor:pointer}
 .srow+.srow::before{content:"";position:absolute;left:16px;right:16px;top:0;height:.5px;background:rgba(255,255,255,.1)}
-@media (hover:hover){.srow:hover{background:rgba(255,255,255,.07)}}
+@media (hover:hover){button.srow:hover{background:rgba(255,255,255,.07)}}
 .srow .sl{flex:1;min-width:0;overflow-wrap:anywhere}
 .srow .sv{color:#9d9da3}
 .srow .chev{flex:none;color:#66666c}
@@ -581,15 +583,17 @@ button.srow{cursor:pointer}
 .tgl::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
 .srow[aria-pressed="true"] .tgl{background:#30d158}
 .srow[aria-pressed="true"] .tgl::after{transform:translateX(14px)}
-.srow:has(.seg,.sbtn){min-height:56px}
-.seg{display:flex;align-items:center;gap:4px;height:40px;padding:5px;box-sizing:border-box;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
-.seg button{flex:1;height:30px;padding:0 14px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.8);font:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
+.srow:has(.seg,.sbtn){padding-right:6px}
+.seg{display:flex;align-items:center;gap:3px;height:40px;padding:3px;box-sizing:border-box;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
+.seg button{flex:1;height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.8);font:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--gact);color:#f2f2f4}
-.segwrap .seg button{font-size:14px}
+.seg button{font-size:14px}
+/* inside a card: equal halves and the full glass rim, same as the wide switch on black */
+.srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24)}
 .segwrap{display:block;margin:0 0 20px}
 .stbtns{display:grid;gap:10px}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
-@media (min-width:601px){.srow{min-height:40px}.srow .eqimg{width:42px;height:28px}}
+@media (min-width:601px){.srow .eqimg{width:42px;height:28px}}
 /* exercise library: a sub-page of Settings, same bar, same column */
 #lib.pop{background:#000;box-shadow:none;scrollbar-width:none}
 .stbody{scrollbar-width:none}
@@ -612,6 +616,19 @@ button.srow{cursor:pointer}
 }
 @media (min-width:601px){#lib.pop{transform:scale(.98);transform-origin:50% 50%}#lib.pop.on{transform:none}}
 @media (prefers-reduced-motion:reduce){#lib.pop,#lib.pop.on,.app,.pop:not(#lib)#pop,.pop.on:not(#lib)#pop,.tgl,.tgl::after{transition:none}}
+
+/* buttons on gray cards: a thinner fill and softer rim, so they read as dark as they do on black */
+.scard,.r:not(.th),.lrow,.secpanel{--gfill:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.045) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 5px 5px -5px rgba(255,255,255,.18),inset 0 -5px 5px -5px rgba(255,255,255,.12)}
+.r .sbtn:not([aria-expanded="true"]):not(:hover),.lrow .sbtn:not(:hover),.secpanel .sbtn:not(:hover){background:var(--gfill)}
+
+/* selected tab is black; bold is reserved for titles */
+.tabs .tab[aria-pressed="true"]{background:#000;color:#f2f2f4}
+/* the black selection is its own layer, so it can slide between tabs behind the labels */
+.mtog,.seg{isolation:isolate}
+.top .mtog button,.seg button{position:relative;transform:none!important}
+.top .mtog button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:none;color:#f2f2f4}
+.top .mtog button[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:#000;pointer-events:none}
+.seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* play mode: full-bleed picture, controls on tap */
 html:has(body.playing){overflow:hidden}
@@ -748,6 +765,29 @@ html:has(body.playing){overflow:hidden}
   <div class="pmask" id="pmAsk" role="alertdialog" aria-label="Exit" hidden><div><b>Exit</b><p>Are you sure you want to leave your current workout?</p><button type="button" class="ok" id="pmOk">Ok</button><button type="button" class="no" id="pmNo">Cancel</button></div></div>
 </div>
 <div class="zoom" id="zoom" role="dialog" aria-label="Exercise photo"></div>
+<script>
+/* Slide the selected background from the old tab to the new one. Works when the switch is redrawn too. */
+(function(){
+  var SEL='.mtog,.seg',ON='button[aria-pressed="true"]',calm=matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.mtog button,.seg button');
+    if(!b||calm.matches)return;
+    var box=b.closest(SEL),old=box.querySelector(ON);
+    if(!old||old===b)return;
+    var i=Array.prototype.indexOf.call(document.querySelectorAll(SEL),box),x=old.offsetLeft-box.offsetLeft,w=old.offsetWidth;
+    if(old.offsetParent===box)x=old.offsetLeft;
+    requestAnimationFrame(function(){
+      var nb=box.isConnected?box:document.querySelectorAll(SEL)[i],now=nb&&nb.querySelector(ON);
+      if(!now||now===old||!now.animate)return;
+      var dx=x-(now.offsetParent===nb?now.offsetLeft:now.offsetLeft-nb.offsetLeft);
+      if(!dx)return;
+      var from={transform:'translateX('+dx+'px)'},to={transform:'translateX(0)'};
+      if(w!==now.offsetWidth){from.width=w+'px';to.width=now.offsetWidth+'px'}
+      try{now.animate([from,to],{duration:380,easing:'cubic-bezier(.32,.72,0,1)',pseudoElement:'::before'})}catch(_){}
+    });
+  },true);
+})();
+</script>
 <div class="popscrim" id="popscrim"></div>
 <div class="pop" id="pop" role="dialog" aria-label="Settings"></div>
 <div class="pop" id="lib" role="dialog" aria-label="Exercises by equipment"></div>
@@ -1817,7 +1857,7 @@ html:has(body.playing){overflow:hidden}
   function popInner(){
     var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises by equipment</span>' + CHEV + '</button>' +
       '<div class="srow"><span class="sl">View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
-      '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Condensed'],['regular','Regular']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
+      '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Row'],['regular','Card']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
     h += '<nav class="segwrap" aria-label="Panel">' + segHtml('data-ptab', 'Panel', [['eq','Equipment'],['fb','Feedback']], popTab) + '</nav>';
     if(popTab === 'eq'){
       var gs = [];
