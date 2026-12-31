@@ -8,9 +8,10 @@
 <script src="js/vendor/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/gym-cloud.js"></script>
-<script src="js/vendor/supabase.js"></script><script src="js/config.js"></script><script src="js/gym-cloud.js"></script><script>document.documentElement.setAttribute('data-theme','dark');</script>
+<script>document.documentElement.setAttribute('data-theme','dark');</script>
 <meta name="color-scheme" content="dark">
 <title>🏋️ Workout plan 1.1</title>
+<meta name="claude:search" content="Workout planner for gym, yoga and neck routines. Pick a length, shuffle and like moves, then press play for a full-screen guided session with voice, exercise photos, a thumbnail strip and a timeline. Dark, clean, glass-style buttons.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -155,7 +156,6 @@ a{color:inherit}
 .player .pc{display:flex;gap:6px;align-items:center}
 .player .bar2{height:3px;border-radius:2px;background:var(--chip);margin-top:10px;overflow:hidden}
 .player .bar2 i{display:block;height:100%;width:0;background:var(--acc)}
-.playing .inner{padding-bottom:120px}
 .foot{padding:16px;display:grid;gap:4px;font-size:12px;color:var(--ink-3)}
 .foot p{margin:0}
 .foot a{color:var(--ink-2)}
@@ -538,6 +538,85 @@ section>.sec:has(.sm:empty) h2{align-self:center}
 section>.sec:has(.sm:empty) .sacts{align-self:center}
 section>.sec,section>.sec:first-of-type{margin-top:60px!important;margin-bottom:12px!important}
 section:first-of-type>.sec{margin-top:24px!important}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;z-index:30;background:rgba(40,40,40,.65);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--gedge),0 8px 24px rgba(0,0,0,.4);border-radius:50%!important}
+.fab{background:linear-gradient(155deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 42%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.2) 100%),rgba(60,60,64,.42)!important;-webkit-backdrop-filter:blur(26px) saturate(220%) brightness(1.25)!important;backdrop-filter:blur(26px) saturate(220%) brightness(1.25)!important;border:0!important;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 1px rgba(255,255,255,.18),inset 1.5px 0 1px rgba(255,255,255,.22),inset -1.5px 0 1px rgba(255,255,255,.12),inset 0 0 14px rgba(255,255,255,.14),0 0 0 .5px rgba(255,255,255,.28),0 10px 28px rgba(0,0,0,.55)!important;transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .15s}
+.fab:hover{filter:brightness(1.18)}
+.fab:active{transform:scale(.92)}
+.fab svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.playing .fab{display:none}
+
+/* play mode: full-bleed picture, controls on tap */
+html:has(body.playing){overflow:hidden}
+.pm{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;background:#000;color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--px:max(20px,env(safe-area-inset-left,0px));--pt:max(18px,env(safe-area-inset-top,0px));--pb:max(18px,env(safe-area-inset-bottom,0px))}
+.pm.on{display:block}
+.pm [hidden]{display:none!important}
+.pm button,.pm a{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:none}
+.pm button:focus-visible,.pm a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pmstage,.pmshot,.pmshot>*{position:absolute;inset:0;width:100%;height:100%}
+.pmshot{animation:pmin .45s ease-out}
+@keyframes pmin{from{opacity:0}}
+.pmshot img{object-fit:contain;display:block}
+.pmshot img.bg{object-fit:cover;filter:blur(36px) brightness(.45);transform:scale(1.2)}
+.pmshot img.b{opacity:0;animation:xf 4.5s ease-in-out infinite}
+.pmshot video{object-fit:contain}
+.pmshot iframe{border:0;pointer-events:none}
+@media (min-aspect-ratio:5/4) and (max-aspect-ratio:2/1){.pmshot img:not(.bg),.pmshot video{object-fit:cover}}
+.pmshot .ph{display:grid;place-items:center;color:rgba(255,255,255,.28);background:radial-gradient(circle at 50% 45%,#2a2a2d,#0d0d0e 70%)}
+.pmshot .ph svg{width:88px;height:88px}
+.pmshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),transparent 24%,transparent 78%,rgba(0,0,0,.4))}
+.pmshade::after{content:"";position:absolute;inset:0;background:rgba(8,8,9,.68);opacity:0;transition:opacity .25s}
+.pm.ctl .pmshade::after,.pm.still .pmshade::after{opacity:1}
+.pmhead{position:absolute;left:var(--px);right:var(--px);top:var(--pt);pointer-events:none;transition:opacity .2s;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.pmhead b{display:block;font-size:22px;font-weight:600;letter-spacing:-.4px;line-height:1.2}
+.pmhead span{display:flex;gap:10px;margin-top:4px;font-size:15px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+.pmhead i{font-style:normal}
+.pmhead i:empty{display:none}
+.pmhello{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;padding:24px;pointer-events:none;transition:opacity .2s}
+.pmhello b{font-size:34px;font-weight:600;letter-spacing:-.8px;line-height:1.15}
+.pmhello span{font-size:17px;color:rgba(255,255,255,.75)}
+.pmtip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--pb) + 64px);width:max-content;max-width:min(560px,calc(100% - 40px));padding:12px 18px;border-radius:20px;background:rgba(40,40,42,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--gedge);font-size:15px;line-height:1.4;text-align:center;pointer-events:none;transition:opacity .2s}
+.pmfb{position:absolute;left:var(--px);bottom:var(--pb);display:flex;gap:10px;transition:opacity .2s}
+.pm .pmb,.pm .pmfb button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--gedge)}
+.pmb svg,.pmfb svg{width:20px;height:20px}
+.pm .pmfb button[aria-pressed="true"],.pm .pmb[aria-pressed="true"]{background:var(--acc);color:#fff}
+.pm.ctl .pmhead,.pm.ctl .pmhello,.pm.ctl .pmtip,.pm.ctl .pmfb{opacity:0;pointer-events:none;visibility:hidden}
+.pmctl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;pointer-events:none}
+.pm.ctl .pmctl{opacity:1;visibility:visible}
+.pm.ctl .pmctl button,.pm.ctl .pmctl a,.pm.ctl .pmstrip,.pm.ctl .pmbar{pointer-events:auto}
+.pmtop{position:absolute;left:var(--px);right:var(--px);top:var(--pt);display:flex;align-items:center;justify-content:space-between}
+.pm .pmexit{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
+.pmr{display:flex;gap:10px}
+.pmmid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:14px}
+.pm .pmpp{width:68px;height:68px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:transform .15s}
+.pmpp:active{transform:scale(.93)}
+.pmpp svg{width:28px;height:28px}
+.pm .pmarr{width:52px;height:52px;display:grid;place-items:center}
+.pmarr svg{width:26px;height:26px}
+.pmarr:disabled{opacity:.3}
+.pmbot{position:absolute;left:0;right:0;bottom:var(--pb)}
+.pmstrip{display:flex;align-items:flex-end;gap:8px;height:104px;padding:0 var(--px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 48px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 48px),transparent)}
+.pmstrip::-webkit-scrollbar{display:none}
+.pm .pmstrip button{position:relative;flex:none;width:118px;height:68px;border-radius:9px;overflow:hidden;background:#232325;transition:width .22s,height .22s}
+.pm .pmstrip button[aria-current="true"]{width:158px;height:92px;box-shadow:0 0 0 2px var(--acc);margin:0 2px 3px}
+.pmstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.pmstrip .ph{position:absolute;inset:0 0 14px;display:grid;place-items:center;color:rgba(255,255,255,.35)}
+.pmstrip button::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.pmstrip em{position:absolute;z-index:1;left:8px;right:8px;bottom:6px;font-style:normal;font-size:12px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm .pmbar{-webkit-appearance:none;appearance:none;display:block;width:calc(100% - 2*var(--px));height:28px;margin:6px var(--px) 0;background:none;cursor:pointer;touch-action:none;--p:0%}
+.pmbar::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.28) var(--p))}
+.pmbar::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.28) var(--p))}
+.pmbar::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#fff;border:6px solid var(--acc);box-sizing:border-box}
+.pmbar::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--acc);box-sizing:border-box}
+.pmt{display:flex;justify-content:space-between;padding:0 var(--px);font-size:15px;font-variant-numeric:tabular-nums}
+.pmask{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);animation:pmin .18s}
+.pmask>div{width:min(360px,100%);padding:26px 24px 14px;border-radius:24px;background:#222224;text-align:center}
+.pmask b{font-size:21px;font-weight:600}
+.pmask p{margin:8px 0 22px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.65)}
+.pm .pmask .ok{width:100%;height:52px;border-radius:999px;background:linear-gradient(90deg,#4da3ff,#a5d0ff);color:#08213f;font-size:16px;font-weight:600}
+.pm .pmask .no{width:100%;height:50px;font-size:15px;font-weight:500}
+@media (min-width:700px){.pmhead b{font-size:28px}.pmhead span{font-size:17px}.pmhello b{font-size:48px}.pmhello span{font-size:21px}.pmtip{font-size:18px}.pm .pmpp{width:84px;height:84px}.pmpp svg{width:34px;height:34px}.pmmid{gap:24px}.pmstrip{height:132px}.pm .pmstrip button{width:158px;height:90px}.pm .pmstrip button[aria-current="true"]{width:212px;height:120px}}
+@media (max-height:480px){.pmstrip{height:78px}.pm .pmstrip button{width:88px;height:50px}.pm .pmstrip button[aria-current="true"]{width:120px;height:70px}.pmmid{top:42%}}
+@media (prefers-reduced-motion:reduce){.pmshot img.b{animation:none}}
 </style>
 </head>
 <body>
@@ -552,7 +631,6 @@ section:first-of-type>.sec{margin-top:24px!important}
       </div>
       <div class="acts">
         <button class="addb" id="btnLen" type="button" aria-expanded="false" aria-controls="lenPanel"><span id="lenBtn">75 min</span></button>
-        <button class="sbtn" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button>
         <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
         <button class="sbtn" id="btnShuffle" type="button" aria-label="Shuffle this day" title="Shuffle this day">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
@@ -569,7 +647,7 @@ section:first-of-type>.sec{margin-top:24px!important}
     <div class="scroll" id="scroll">
       <div class="inner">
         <div class="dayl" id="dayl"></div>
-        <div class="r th"><div class="c-ex">Exercise</div><div>Sets</div><div>Time</div><div></div></div>
+        
         <div id="plan"></div>
         <div class="donebox" id="donebox"></div>
       </div>
@@ -577,18 +655,31 @@ section:first-of-type>.sec{margin-top:24px!important}
   </main>
 </div>
 
-<div class="player" id="player" role="region" aria-label="Voice guide">
-  <div class="pr">
-    <div class="pt"><div class="pl" id="plabel"></div><div class="pn" id="pname"></div></div>
-    <div class="pc">
-      <span class="meta" id="ptime"></span>
-      <button class="sbtn" type="button" id="pPrev" aria-label="Previous move" title="Previous"></button>
-      <button class="sbtn" type="button" id="pPause" aria-label="Pause" title="Pause"></button>
-      <button class="sbtn" type="button" id="pNext" aria-label="Next move" title="Next"></button>
-      <button class="sbtn" type="button" id="pStop" aria-label="Stop guide" title="Stop"></button>
+<button class="sbtn fab" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button>
+<div class="pm" id="player" role="dialog" aria-modal="true" aria-label="Play mode">
+  <div class="pmstage" id="pmStage"></div>
+  <div class="pmshade"></div>
+  <div class="pmhead"><b id="pname"></b><span><i id="plabel"></i><i id="ptime"></i></span></div>
+  <div class="pmhello" id="pmHello" hidden></div>
+  <div class="pmtip" id="pmTip" role="status" hidden></div>
+  <div class="pmfb" id="pmFb"></div>
+  <div class="pmctl" id="pmCtl">
+    <div class="pmtop">
+      <button class="pmexit" type="button" id="pStop"><span class="pmb" id="pmBack"></span>Exit</button>
+      <div class="pmr"><span id="pmVid"></span><button class="pmb" type="button" id="pmMute"></button></div>
+    </div>
+    <div class="pmmid">
+      <button type="button" class="pmarr" id="pPrev" aria-label="Previous move"></button>
+      <button type="button" class="pmpp" id="pPause" aria-label="Pause"></button>
+      <button type="button" class="pmarr" id="pNext" aria-label="Next move"></button>
+    </div>
+    <div class="pmbot">
+      <div class="pmstrip" id="pmStrip"></div>
+      <input class="pmbar" id="pmBar" type="range" min="0" value="0" step="1" aria-label="Workout timeline">
+      <div class="pmt"><span id="pmNow">0:00</span><span id="pmTot">0:00</span></div>
     </div>
   </div>
-  <div class="bar2"><i id="pbar"></i></div>
+  <div class="pmask" id="pmAsk" role="alertdialog" aria-label="Exit" hidden><div><b>Exit</b><p>Are you sure you want to leave your current workout?</p><button type="button" class="ok" id="pmOk">Ok</button><button type="button" class="no" id="pmNo">Cancel</button></div></div>
 </div>
 <div class="zoom" id="zoom" role="dialog" aria-label="Exercise photo"></div>
 <div class="popscrim" id="popscrim"></div>
@@ -1992,7 +2083,7 @@ section:first-of-type>.sec{margin-top:24px!important}
   var SWITCHES = [{c:'switch-sides', t:'Now switch sides, and repeat on the other side.'}].concat([{"c": "switch-sides-2", "t": "Now switch sides. Take a slow breath first, then move gently."}, {"c": "switch-sides-3", "t": "Switch sides. Notice if one side feels tighter, and go easy there."}, {"c": "switch-sides-4", "t": "Other side now. Let your shoulders drop away from your ears."}]);
   var INTROTXT = {"yoga": "Let\u2019s begin our yoga flow. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "neck-relief": "Let\u2019s begin our neck routine. Sit or lie somewhere comfortable, and breathe slowly. Move gently, never force a stretch, and stop if your arm tingles.", "warm-up": "Let’s begin our yoga warm-up. Find a spot with room to move, and breathe slowly through your nose. Move only within a comfortable range, and stop if your arm tingles.", "cool-down": "Let’s begin our cool-down. Find a comfortable spot, and let your breathing slow down. Move only within a comfortable range, and stop if your arm tingles."};
   function greetWord(){ var h = new Date().getHours(); return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'; }
-  function setTip(t){ var el = document.getElementById('ztip'); if(!el) return; el.textContent = t || ''; el.hidden = !t; }
+  function setTip(t){ var el = document.getElementById('pmTip'); el.textContent = t || ''; el.hidden = !t; }
   var IC = function(path){ return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; };
   var I_PLAY = IC('<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>'), I_PAUSE = IC('<path d="M8 5v14M16 5v14"/>'),
       I_NEXT = IC('<path d="M6 5l9 7-9 7z" fill="currentColor"/><path d="M18 5v14"/>'), I_PREV = IC('<path d="M18 5l-9 7 9 7z" fill="currentColor"/><path d="M6 5v14"/>');
@@ -2000,7 +2091,6 @@ section:first-of-type>.sec{margin-top:24px!important}
   var G = {q:[], i:0, left:0, paused:false, timer:0, spoken:true, wake:null, on:false, token:0, noSound:false, phase:'hold', zoom:true};
   var audio = new Audio(); audio.preload = 'auto';
   btnPlay.innerHTML = I_PLAY;
-  document.getElementById('pPrev').innerHTML = I_PREV; document.getElementById('pNext').innerHTML = I_NEXT; document.getElementById('pStop').innerHTML = XICON;
 
   /* play clips one after another. A stale token means the step changed, so the old chain stops. */
   var SPR = {"baby-cobra":[0.25,12.943],"cat-cow-flow":[13.193,25.972],"downward-dog-pedal":[26.222,37.913],"greet-afternoon":[38.163,39.315],"greet-evening":[39.565,40.546],"greet-morning":[40.796,41.799],"half-sun-salutation":[42.049,57.089],"low-lunge-reach":[57.339,69.008],"plank-to-rest-flow":[69.258,79.711],"switch-sides-2":[79.961,83.844],"switch-sides-3":[84.094,88.339],"switch-sides-4":[88.589,92.109],"tip-baby-cobra":[92.359,97.33],"tip-behind-the-head-chest-stretch":[97.58,103.831],"tip-bodyweight-squat":[104.081,109.265],"tip-cat-cow-flow":[109.515,114.912],"tip-cat-cow":[115.162,120.922],"tip-chair-upper-body-stretch":[121.172,126.569],"tip-child-s-pose":[126.819,133.113],"tip-chin-tuck-stretch":[133.363,138.781],"tip-downward-dog-pedal":[139.031,144.365],"tip-elbows-back":[144.615,149.436],"tip-figure-four-stretch":[149.686,155.467],"tip-glute-bridge":[155.717,159.877],"tip-half-sun-salutation":[160.127,165.674],"tip-hamstring-hinge":[165.924,171.044],"tip-kneeling-hip-flexor-stretch":[171.294,177.523],"tip-leg-up-hamstring-stretch":[177.773,182.829],"tip-low-lunge-reach":[183.079,188.391],"tip-middle-back-stretch":[188.641,194.145],"tip-pelvic-tilt-bridge":[194.395,198.982],"tip-plank-to-rest-flow":[199.232,205.248],"tip-runner-s-stretch":[205.498,210.661],"tip-seated-spinal-twist":[210.911,215.113],"tip-shoulder-shrugs":[215.363,219.758],"tip-side-neck-stretch":[220.008,225.171],"tip-sit-squat":[225.421,230.391],"tip-standing-quad-stretch":[230.641,235.399],"tip-superman-lift":[235.649,240.299],"tip-triceps-stretch":[240.549,245.051],"tip-upper-back-stretch":[245.301,250.271],"tip-wall-chest-opener":[250.521,254.724],"tip-world-s-greatest-stretch":[254.974,260.819]};
@@ -2021,7 +2111,7 @@ section:first-of-type>.sec{margin-top:24px!important}
       if(!window.speechSynthesis || !text) return false;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text), v = ttsVoice();
-      if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+      if(G.mute) u.volume = 0; if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
       u.rate = 0.92; u.pitch = 1.05;
       var fired = false, end = function(){ if(fired) return; fired = true; onend(); };
       u.onend = end; u.onerror = end;
@@ -2079,7 +2169,7 @@ section:first-of-type>.sec{margin-top:24px!important}
         if(TIPS[ex.n]) CLIPTXT['tip-' + slug(ex.n)] = TIPS[ex.n];
         if(j === 0) CLIPTXT['sec-' + slug(sc.name)] = sc.name + '.';
         q.push({kind:'move', label:'Move ' + k + ' of ' + n + ' · ' + sc.name, name:ex.n,
-          info:{slug:ex.db ? slug(ex.db) : '', name:ex.n, cue:ex.cue, url:vurl(ex), slot:r.s.id, d:d}, tip:TIPS[ex.n] || '',
+          reps:(sc.k === 'strength' || sc.k === 'core') && r.sets ? r.sets + ' \u00d7 ' + ex.reps : ex.reps, vid:VID[ex.n] || '', info:{slug:ex.db ? slug(ex.db) : '', name:ex.n, cue:ex.cue, url:vurl(ex), slot:r.s.id, d:d}, tip:TIPS[ex.n] || '',
           lead:LEAD, hold:Math.max(25, Math.round(r.min * 60) - LEAD),
           half:/per side|each way|per direction/i.test(ex.reps),
           pre:j === 0 ? ['sec-' + slug(sc.name)] : [], clips:[slug(ex.n)]});
@@ -2094,17 +2184,78 @@ section:first-of-type>.sec{margin-top:24px!important}
     return q;
   }
   function fmtT(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  /* play mode screen. CLIPS maps an exercise name to a looping video file, e.g. {"Plank": "video/plank.mp4"}. A move without a clip shows its photos. */
+  var CLIPS = {};
+  /* claude.ai blocks other sites inside an artifact, so YouTube only plays in place on the web version. */
+  var CANEMBED = /\.github\.io$/.test(location.hostname);
+  var el = function(id){ return document.getElementById(id); };
+  var I_BACK = IC('<path d="M15 5l-7 7 7 7"/>'), I_FWD = IC('<path d="M9 5l7 7-7 7"/>'),
+      I_PP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/></svg>',
+      I_GO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72L9 3.94a1 1 0 0 0-1.5.86z"/></svg>',
+      I_VOL = IC('<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
+      I_MUTE = IC('<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
+      I_VID = IC('<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/>');
+  el('pmBack').innerHTML = I_BACK; el('pPrev').innerHTML = I_BACK; el('pNext').innerHTML = I_FWD;
+  function stepLen(s){ return (s.lead || 0) + (s.hold || 0); }
+  function stepAt(t){ for(var i = G.q.length - 1; i > 0; i--) if(t >= G.q[i].at && G.q[i].kind !== 'end') return i; return 0; }
+  function shot(st){
+    var f = st.info, k = f.slug ? (IMGS[f.slug] || 0) : 0, bg = k ? '<img class="bg" src="' + IMGSRC(f.slug,0) + '" alt="">' : '';
+    if(CLIPS[f.name]) return bg + '<video src="' + CLIPS[f.name] + '" autoplay muted loop playsinline></video>';
+    if(CANEMBED && G.vid && st.vid) return '<iframe title="' + esc(f.name) + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + st.vid + '?autoplay=1&mute=1&loop=1&playlist=' + st.vid + '&controls=0&playsinline=1&rel=0"></iframe>';
+    return k ? bg + '<img src="' + IMGSRC(f.slug,0) + '" alt="' + esc(f.name) + '">' + (k > 1 ? '<img class="b" src="' + IMGSRC(f.slug,1) + '" alt="">' : '') : '<div class="ph">' + ICON + '</div>';
+  }
+  function showStage(st){
+    var mv = st.kind === 'move', src = mv ? st : (st.kind === 'intro' ? G.q[1] : G.q[G.q.length - 2]), hello = el('pmHello');
+    el('pmStage').innerHTML = '<div class="pmshot">' + (src && src.info ? shot(src) : '') + '</div>';
+    player.classList.toggle('still', !mv);
+    hello.hidden = mv;
+    hello.innerHTML = mv ? '' : '<b>' + esc(st.info.name) + '</b><span>' + esc(st.info.sub || st.info.cue || '') + '</span>';
+    showFb(st);
+    el('pmVid').innerHTML = !mv || CLIPS[st.name] ? '' : CANEMBED && st.vid ? '<button class="pmb" type="button" data-pmvid="1" aria-pressed="' + !!G.vid + '" aria-label="Show video" title="Show video">' + I_VID + '</button>' : '<a class="pmb" target="_blank" rel="noopener noreferrer" href="' + st.info.url + '" aria-label="Watch video on YouTube" title="Watch video on YouTube">' + I_VID + '</a>';
+    el('pPrev').disabled = G.i === 0; el('pNext').disabled = st.kind === 'end';
+    var nx = G.q[G.i + 1]; if(nx && nx.info.slug && IMGS[nx.info.slug]) (new Image()).src = IMGSRC(nx.info.slug,0);
+    markThumb(G.i);
+  }
+  function showFb(st){
+    el('pmFb').innerHTML = st.kind !== 'move' ? '' : [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[st.name] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(st.name) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join('');
+  }
+  function buildStrip(){
+    var t = 0; G.q.forEach(function(s){ s.at = t; t += stepLen(s); }); G.total = t;
+    el('pmBar').max = t; el('pmTot').textContent = fmtT(t);
+    el('pmStrip').innerHTML = G.q.map(function(s, i){ return s.kind !== 'move' ? '' : '<button type="button" data-pmgo="' + i + '" aria-label="Go to ' + esc(s.name) + '">' + (IMGS[s.info.slug] ? '<img loading="lazy" src="' + IMGSRC(s.info.slug,0) + '" alt="">' : '<span class="ph">' + ICON + '</span>') + '<em>' + esc(s.name) + '</em></button>'; }).join('');
+    el('pmStrip').scrollLeft = 0;
+  }
+  function markThumb(i, still){
+    var bar = el('pmStrip'), cur = null;
+    Array.prototype.forEach.call(bar.children, function(b){ var on = +b.getAttribute('data-pmgo') === i; b.setAttribute('aria-current', String(on)); if(on) cur = b; });
+    if(cur && !still) setTimeout(function(){ bar.scrollTo({left:cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2, behavior:'smooth'}); }, 240);
+  }
+  function ctl(on){
+    clearTimeout(G.hide); player.classList.toggle('ctl', on);
+    if(on && !G.paused) G.hide = setTimeout(function(){ if(!G.paused && !G.drag) ctl(false); }, 4000);
+  }
   function showG(){
     var st = G.q[G.i]; if(!st) return;
-    var lead = G.phase === 'lead';
-    document.getElementById('plabel').textContent = (lead ? 'Get ready · ' : '') + st.label + (G.noSound ? ' · no sound' : '');
-    document.getElementById('pname').textContent = st.name;
-    document.getElementById('ptime').textContent = st.kind === 'end' ? '' : fmtT(G.left);
-    var tot = lead ? st.lead : st.hold;
-    document.getElementById('pbar').style.width = (st.kind === 'end' ? 100 : tot ? Math.min(100, (1 - G.left / tot) * 100) : 100) + '%';
-    var pp = document.getElementById('pPause');
-    pp.innerHTML = G.paused ? I_PLAY : I_PAUSE; pp.setAttribute('aria-label', G.paused ? 'Resume' : 'Pause'); pp.setAttribute('title', G.paused ? 'Resume' : 'Pause');
+    var lead = G.phase === 'lead', mv = st.kind === 'move', pp = el('pPause');
+    el('pname').textContent = mv ? st.name : '';
+    el('plabel').textContent = !mv ? '' : lead ? 'Get ready' : st.reps || '';
+    el('ptime').textContent = mv ? fmtT(G.left) : '';
+    pp.innerHTML = G.paused ? I_GO : I_PP; pp.setAttribute('aria-label', G.paused ? 'Resume' : 'Pause');
+    if(!G.drag){
+      var t = st.at + (lead ? st.lead - G.left : (st.lead || 0) + st.hold - G.left);
+      el('pmBar').value = t; paintBar(t);
+    }
+    el('pmMute').innerHTML = G.mute ? I_MUTE : I_VOL; el('pmMute').setAttribute('aria-label', G.mute ? 'Turn voice on' : 'Turn voice off');
   }
+  function paintBar(t){ el('pmBar').style.setProperty('--p', (G.total ? t / G.total * 100 : 0) + '%'); el('pmBar').setAttribute('aria-valuetext', fmtT(t)); el('pmNow').textContent = fmtT(t); }
+  function setPaused(v){
+    G.paused = v;
+    try{ if(window.speechSynthesis && speechSynthesis.speaking){ if(v) speechSynthesis.pause(); else speechSynthesis.resume(); } }catch(e){}
+    if(v) audio.pause(); else if(!G.spoken && audio.src && !audio.ended){ var pr = audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    var vd = el('pmStage').querySelector('video'); if(vd){ if(v) vd.pause(); else vd.play().catch(function(){}); }
+    showG(); ctl(true);
+  }
+  function silent(){ return G.mute || G.noSound; }
   function beginHold(st, tok){
     G.phase = 'hold'; G.left = st.hold; G.spoken = false; G.halfDone = false;
     var spokenDone = function(){
@@ -2112,10 +2263,10 @@ section:first-of-type>.sec{margin-top:24px!important}
       G.spoken = true;
       if(st.kind === 'end'){ clearInterval(G.timer); G.timer = setTimeout(stopGuide, 2500); }
     };
-    setTip('');
+    setTip(silent() && st.kind === 'move' ? st.info.cue : '');
     playClips(st.clips, tok, function(){
       if(!(G.on && G.token === tok)) return;
-      if(st.tip){ setTip(st.tip); playClips(['tip-' + slug(st.name)], tok, spokenDone); }
+      if(st.tip){ if(silent()) setTip(st.tip); playClips(['tip-' + slug(st.name)], tok, spokenDone); }
       else spokenDone();
     });
     showG();
@@ -2127,8 +2278,8 @@ section:first-of-type>.sec{margin-top:24px!important}
     G.i = i; var st = G.q[i];
     if(!st){ stopGuide(); return; }
     G.paused = false;
-    if(G.zoom) showZoom(st.info);
-    if(st.halfway) setTip('Halfway there. Keep going.');
+    showStage(st); setTip(st.halfway ? 'Halfway there' : '');
+    if(player.classList.contains('ctl')) ctl(true);
     if(st.lead){
       G.phase = 'lead'; G.left = st.lead; G.spoken = false;
       playClips(st.pre, tok, function(){ if(G.on && G.token === tok) G.spoken = true; });
@@ -2144,13 +2295,13 @@ section:first-of-type>.sec{margin-top:24px!important}
       if(G.left <= 0 && G.spoken){ beginHold(st, G.token); return; }
       showG(); return;
     }
-    if(st.half && !G.halfDone && G.left <= st.hold / 2 && G.spoken){ G.halfDone = true; var sw = SWITCHES[G.i % SWITCHES.length]; setTip(sw.t); playClips([sw.c], G.token); }
+    if(st.half && !G.halfDone && G.left <= st.hold / 2 && G.spoken){ G.halfDone = true; var sw = SWITCHES[G.i % SWITCHES.length]; setTip('Switch sides'); setTimeout(function(){ if(el('pmTip').textContent === 'Switch sides') setTip(''); }, 6000); playClips([sw.c], G.token); }
     if(G.left <= 0 && G.spoken){ clearInterval(G.timer); startStep(G.i + 1); return; }
     showG();
   }
   function startGuide(){
     ttsPrime();
-    G.q = buildQueue(); G.planIdx = state.day; G.paused = false; G.on = true; G.noSound = false; G.zoom = true;
+    G.q = buildQueue(); G.planIdx = state.day; G.paused = false; G.on = true; G.noSound = false; G.drag = false; closeZoom(); buildStrip(); ctl(false); el('pmAsk').hidden = true;
     player.classList.add('on'); document.body.classList.add('playing');
     try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ G.wake = l; }, function(){}); }catch(e){}
     startStep(0);
@@ -2158,21 +2309,56 @@ section:first-of-type>.sec{margin-top:24px!important}
   function stopGuide(){
     G.on = false; G.token++; clearInterval(G.timer); clearTimeout(G.timer);
     audio.pause(); ttsStop();
-    player.classList.remove('on'); document.body.classList.remove('playing');
+    clearTimeout(G.hide); el('pmStage').innerHTML = ''; player.classList.remove('on','ctl'); document.body.classList.remove('playing');
     closeZoom();
     try{ if(G.wake){ G.wake.release(); G.wake = null; } }catch(e){}
   }
   btnPlay.addEventListener('click', function(){ if(G.on) stopGuide(); else startGuide(); });
-  document.getElementById('pStop').addEventListener('click', stopGuide);
-  document.getElementById('pNext').addEventListener('click', function(){ if(G.on) startStep(Math.min(G.q.length - 1, G.i + 1)); });
-  document.getElementById('pPrev').addEventListener('click', function(){ if(G.on) startStep(Math.max(0, G.i - 1)); });
-  document.querySelector('#player .pt').addEventListener('click', function(){ if(G.on && G.q[G.i]){ G.zoom = true; showZoom(G.q[G.i].info); } });
-  document.getElementById('pPause').addEventListener('click', function(){
+  function step(d){ if(G.on) startStep(Math.min(G.q.length - 1, Math.max(0, G.i + d))); }
+  function askExit(){ G.wasPaused = G.paused; if(!G.paused) setPaused(true); el('pmAsk').hidden = false; el('pmOk').focus(); }
+  function cancelExit(){ el('pmAsk').hidden = true; if(!G.wasPaused) setPaused(false); }
+  el('pStop').addEventListener('click', askExit);
+  el('pmOk').addEventListener('click', stopGuide);
+  el('pmNo').addEventListener('click', cancelExit);
+  el('pNext').addEventListener('click', function(){ step(1); });
+  el('pPrev').addEventListener('click', function(){ step(-1); });
+  el('pPause').addEventListener('click', function(){ if(G.on) setPaused(!G.paused); });
+  el('pmMute').addEventListener('click', function(){ G.mute = !G.mute; audio.muted = G.mute; if(!G.mute) setTip(''); showG(); ctl(true); });
+  el('pmStrip').addEventListener('scroll', function(){ if(player.classList.contains('ctl')) ctl(true); }, {passive:true});
+  el('pmBar').addEventListener('input', function(){ G.drag = true; clearTimeout(G.hide); paintBar(+this.value); markThumb(stepAt(+this.value)); });
+  el('pmBar').addEventListener('change', function(){ var i = stepAt(+this.value); G.drag = false; if(i !== G.i) startStep(i); else { markThumb(i); showG(); } ctl(true); });
+  var psw = {x:0, y:0, at:0};
+  player.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; psw.x = t.clientX; psw.y = t.clientY; }, {passive:true});
+  player.addEventListener('touchend', function(e){
+    if(!el('pmAsk').hidden || e.target.closest('.pmbot')) return;
+    var t = e.changedTouches[0], dx = t.clientX - psw.x, dy = t.clientY - psw.y;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5){ psw.at = Date.now(); step(dx < 0 ? 1 : -1); }
+  }, {passive:true});
+  player.addEventListener('click', function(e){
+    if(!G.on || Date.now() - psw.at < 450 || !el('pmAsk').hidden || !document.contains(e.target)) return; /* a button that just swapped its icon */
+    var st = G.q[G.i], go = e.target.closest('[data-pmgo]'), fb = e.target.closest('[data-pmfb]');
+    if(go){ startStep(+go.getAttribute('data-pmgo')); return; }
+    if(e.target.closest('[data-pmvid]')){ G.vid = !G.vid; showStage(st); ctl(true); return; }
+    if(fb){
+      var w = +fb.getAttribute('data-pmfb'), off = state.fb[st.name] === w, sl = st.info.slot ? slotById(st.info.d, st.info.slot) : null;
+      if(off) delete state.fb[st.name]; else state.fb[st.name] = w;
+      if(w < 0 && !off && sl) reroll(st.info.d, sl);
+      render(); showFb(st);
+      if(w < 0 && !off) step(1);
+      return;
+    }
+    if(e.target.closest('a')){ setPaused(true); return; }
+    if(e.target.closest('button,input,.pmask,.pmstrip')) return;
+    ctl(!player.classList.contains('ctl'));
+  });
+  document.addEventListener('keydown', function(e){
     if(!G.on) return;
-    G.paused = !G.paused;
-    try{ if(window.speechSynthesis && speechSynthesis.speaking){ if(G.paused) speechSynthesis.pause(); else speechSynthesis.resume(); } }catch(e){}
-    if(G.paused) audio.pause(); else if(audio.src && !audio.ended) { var pr = audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
-    showG();
+    var asking = !el('pmAsk').hidden;
+    if(e.key === 'Escape'){ if(asking) cancelExit(); else askExit(); return; }
+    if(asking || e.target === el('pmBar')) return;
+    if(e.key === 'ArrowRight') step(1); else if(e.key === 'ArrowLeft') step(-1);
+    else if(e.key === ' ' && !e.target.closest('.pm button')){ e.preventDefault(); setPaused(!G.paused); }
+    else ctl(true);
   });
 
   /* gym / yoga menu */
