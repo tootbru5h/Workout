@@ -536,30 +536,25 @@ section:first-of-type>.sec{margin-top:24px!important}
 /* ---- Notes styling: same dark glass, floating header and footer, edge blur, collapsing title ---- */
 :root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#000}
 .top .mtog,.chip:not([aria-pressed="true"]){background:var(--gfill);box-shadow:var(--gedge)}
-.top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.fab{-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%)}
+.top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.fab{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+/* these float straight over photos, so the glass carries its own dark tint */
+.top .mtog,.top .sbtn,.top .addb,.lfoot .fab{background:var(--gfill),rgba(20,20,22,.72)}
+.top .mtog button:not([aria-pressed="true"]){color:rgba(255,255,255,.72)}
+.top .mtog{padding:5px;gap:4px;height:40px;box-sizing:border-box}
+.top .mtog button{width:42px;height:30px}
 .top .addb[aria-expanded="true"]{background:var(--gact);color:var(--ink)}
 .sheet{--et:60px;--eb:0px}
-.hdr,.ltitle,.lfoot{z-index:3}
+.hdr,.lfoot{z-index:3}
 .hdr>.top{pointer-events:none}
 .top .mtog,.top button{pointer-events:auto}
 .scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
-.sheet::before,.sheet::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
-.sheet::before{--t:var(--eh,var(--et));top:0;height:calc(var(--t) + 26px);transition:height .26s cubic-bezier(.2,.8,.2,1);background:linear-gradient(to bottom,var(--edge) 0,var(--edge) calc(var(--t) - 16px),color-mix(in srgb,var(--edge) 60%,transparent) calc(var(--t) + 2px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--t) - 14px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--t) - 14px),transparent 100%)}
-.sheet::after{bottom:0;height:calc(var(--eb) + 30px);background:linear-gradient(to top,color-mix(in srgb,var(--edge) 88%,transparent) 0,color-mix(in srgb,var(--edge) 88%,transparent) calc(var(--eb) - 14px),color-mix(in srgb,var(--edge) 50%,transparent) calc(var(--eb) + 4px),transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0,#000 calc(var(--eb) - 14px),transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 calc(var(--eb) - 14px),transparent 100%)}
-.sheet.nofoot::after{display:none}
-.ltitle{position:absolute;left:0;right:0;top:var(--hb,60px);display:flex;align-items:baseline;gap:10px;padding:6px 20px 8px max(20px,env(safe-area-inset-left,0px));pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
-.ltitle h1{margin:0;font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.4px;white-space:nowrap}
-.ltitle span{font-size:13px;color:var(--ink-2)}
-.ltitle.off{opacity:0;transform:translateY(-12px)}
 .lfoot{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
 .fab{width:56px;height:56px;border-radius:50%!important;background:var(--gfill);box-shadow:var(--gedge);color:var(--ink);pointer-events:auto}
 .fab svg{width:22px;height:22px}
 .playing .fab{visibility:hidden}
 #pop .phead,.libhead{background:none;border:0}
 #pop .phead::before,.libhead::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);background:linear-gradient(to bottom,var(--edge) 0,var(--edge) calc(100% - 42px),color-mix(in srgb,var(--edge) 60%,transparent) calc(100% - 24px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%)}
-@media (max-width:600px){.ltitle h1{font-size:26px}}
 @media (min-width:641px){.app{padding-top:0;padding-bottom:0}.sheet{border-radius:0}.hdr>.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}}
-@media (prefers-reduced-motion:reduce){.ltitle,.sheet::before{transition:none}}
 
 /* play mode: full-bleed picture, controls on tap */
 html:has(body.playing){overflow:hidden}
@@ -659,7 +654,6 @@ html:has(body.playing){overflow:hidden}
       <div class="ticks" id="ticks"></div>
     </div>
     </div>
-    <div class="ltitle" id="ltitle"><h1 id="ltName"></h1><span id="ltSub"></span></div>
     <div class="scroll" id="scroll">
       <div class="inner">
         
@@ -1649,7 +1643,6 @@ html:has(body.playing){overflow:hidden}
     }
     document.getElementById('ticks').innerHTML = tk;
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
-    document.getElementById('ltName').textContent = P.title; document.getElementById('ltSub').textContent = P.sub;
 
     P.secs.forEach(function(sc){
       var k = sc.k, sec = document.getElementById('sec-' + k);
@@ -2579,29 +2572,16 @@ html:has(body.playing){overflow:hidden}
   window.addEventListener('blur', release);
 })();
 
-  /* Header, title and footer float over the list. Measure them and hand the result to CSS as --et and --eb. */
+  /* Header and footer float over the list. Measure them so the first and last rows can scroll clear. */
   (function(){
-    var q = function(i){ return document.getElementById(i); };
-    var hdr = q('hdr'), lt = q('ltitle'), ft = q('lfoot'), sc = q('scroll'), pane = hdr.parentNode, off = false;
-    function eh(){ if(off) pane.style.setProperty('--eh', (hdr.offsetTop + hdr.offsetHeight + 6) + 'px'); else pane.style.removeProperty('--eh'); }
+    var hdr = document.getElementById('hdr'), ft = document.getElementById('lfoot'), pane = hdr.parentNode;
     function measure(){
-      pane.style.setProperty('--hb', (hdr.offsetTop + hdr.offsetHeight) + 'px');
-      pane.style.setProperty('--et', Math.max(hdr.offsetTop + hdr.offsetHeight, lt.offsetTop + lt.offsetHeight) + 'px');
+      pane.style.setProperty('--et', (hdr.offsetTop + hdr.offsetHeight) + 'px');
       pane.style.setProperty('--eb', (ft.offsetHeight ? Math.max(0, pane.clientHeight - ft.offsetTop) : 0) + 'px');
-      pane.classList.toggle('nofoot', !ft.offsetHeight);
-      eh();
-    }
-    /* phone: the title leaves after 8px and only returns at the very top, so it never flickers */
-    function upd(){
-      var y = sc.scrollTop, want = off;
-      if(window.innerWidth > 600) want = false; else if(y > 8) want = true; else if(y <= 1) want = false;
-      if(want !== off){ off = want; lt.classList.toggle('off', off); eh(); }
     }
     measure();
-    if(window.ResizeObserver){ var ro = new ResizeObserver(measure); [pane, hdr, lt, ft].forEach(function(e){ ro.observe(e); }); }
-    window.addEventListener('resize', function(){ measure(); upd(); }); window.addEventListener('load', measure);
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    sc.addEventListener('scroll', upd, {passive:true});
+    if(window.ResizeObserver){ var ro = new ResizeObserver(measure); [pane, hdr, ft].forEach(function(e){ ro.observe(e); }); }
+    window.addEventListener('resize', measure); window.addEventListener('load', measure);
   })();
 </script>
 <script src="js/lg.js"></script>
