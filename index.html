@@ -635,20 +635,20 @@ button.srow{cursor:pointer}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
-:root{--nk:1;--nav:calc(44px*var(--nk));--navi:calc(25px*var(--nk));--segw:calc(50px + (var(--nk) - 1)*20px);--segi:calc(19px*var(--nk));--bar:max(60px,calc(var(--nav) + 16px))}
-@media (min-width:601px){:root{--nav:calc(40px*var(--nk));--navi:calc(23px*var(--nk));--segw:calc(50px*var(--nk));--segi:calc(18px*var(--nk))}}
-@media (max-width:380px){:root{--segw:calc(45px + (var(--nk) - 1)*20px)}}
-.top #lenOut{font-size:calc(13px*var(--nk));padding:0 calc(16px*var(--nk))}
-.top #lenOut .clk{width:calc(15px*var(--nk));height:calc(15px*var(--nk))}
+:root{--nav:44px;--navi:25px;--segw:44px;--segi:19px;--bar:max(60px,calc(var(--nav) + 16px))}
+@media (min-width:601px){:root{--nav:40px;--navi:23px;--segw:44px;--segi:18px}}
+@media (max-width:380px){:root{--segw:42px}}
+.top #lenOut{font-size:13px;padding:0 16px}
+.top #lenOut .clk{width:15px;height:15px}
 .sthead,.libtop{height:calc(var(--bar) + env(safe-area-inset-top,0px))}
 .stbody{padding-top:calc(var(--bar) + 24px + env(safe-area-inset-top,0px))}
-.lfoot .fab{width:calc(56px*var(--nk));height:calc(56px*var(--nk))}
-.lfoot .fab svg{width:calc(22px*var(--nk));height:calc(22px*var(--nk))}
+.lfoot .fab{width:56px;height:56px}
+.lfoot .fab svg{width:22px;height:22px}
 @media (max-width:380px){.top #lenOut{padding:0 12px}}
 .top .acts .sbtn,.sthead .sbtn,.libtop .sbtn,.pm .pmctl .pmtop .pmb{width:var(--nav);height:var(--nav)}
 .top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.5}
 .top .acts .addb,.libtop .addb{height:var(--nav)}
-.top .mtog{height:var(--nav);padding:3px;gap:3px}
+.top .mtog{height:var(--nav);padding:3px;gap:1px}
 .top .mtog button{width:var(--segw);height:100%}
 .top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.9}
 .sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
@@ -1450,7 +1450,7 @@ html:has(body.playing){overflow:hidden}
   function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, nav:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[], yv:2};
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[], yv:2};
   var TTL = 48 * 3600 * 1000, LOCALFRESH = true;
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1464,7 +1464,6 @@ html:has(body.playing){overflow:hidden}
       else if(sv.mins && typeof sv.mins === 'object'){ state.mins.gym = +sv.mins.gym || 75; state.mins.yoga = sv.yv === 2 ? Math.min(45, Math.max(15, +sv.mins.yoga || 30)) : 30; state.mins.neck = Math.min(15, Math.max(5, +sv.mins.neck || 10)); }
       if(sv.alt && typeof sv.alt === 'object') state.alt = sv.alt;
       if(typeof sv.zoom === 'number') state.zoom = Math.min(160, Math.max(70, Math.round(sv.zoom / 5) * 5));
-      if(typeof sv.nav === 'number') state.nav = Math.min(130, Math.max(100, Math.round(sv.nav / 5) * 5));
       if(sv.view === 'regular') state.view = 'regular';
       if(sv.mode === 'yoga' || sv.mode === 'neck') state.mode = sv.mode;
       if(typeof sv.day === 'number' && DAYS[sv.day] && DAYS[sv.day].mode === state.mode) state.day = sv.day;
@@ -1490,8 +1489,7 @@ html:has(body.playing){overflow:hidden}
   });
   if(state.mode === 'gym'){ var gl = state.done.filter(function(e){ return e.m === 'gym' && (e.d === 0 || e.d === 1); }).pop(); state.day = gl ? 1 - gl.d : (state.day === 1 ? 1 : 0); state.last.gym = state.day; }
   function applyZoom(){ document.documentElement.style.zoom = state.zoom === 100 ? '' : String(state.zoom / 100); }
-  function applyNav(){ document.documentElement.style.setProperty('--nk', String(state.nav / 100)); }
-  applyZoom(); applyNav();
+  applyZoom();
   function applyView(){ document.documentElement.setAttribute('data-view', state.view === 'regular' ? 'regular' : 'condensed'); }
   applyView();
   function planSnap(){ return JSON.stringify([state.picks, state.sec, state.mins, state.alt]); }
@@ -1939,7 +1937,6 @@ html:has(body.playing){overflow:hidden}
   function popInner(){
     var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises by equipment</span>' + CHEV + '</button>' +
       '<div class="srow"><span class="sl">View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
-      '<div class="srow"><span class="sl">Navigation size</span><div class="zctl"><button class="sbtn" type="button" data-nav="-" aria-label="Smaller navigation"' + (state.nav <= 100 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-nav="0" aria-label="Reset navigation size">' + state.nav + '%</button><button class="sbtn" type="button" data-nav="+" aria-label="Larger navigation"' + (state.nav >= 130 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
       '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Row'],['regular','Card']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
     h += '<nav class="segwrap" aria-label="Panel">' + segHtml('data-ptab', 'Panel', [['eq','Equipment'],['fb','Feedback']], popTab) + '</nav>';
     if(popTab === 'eq'){
@@ -2172,8 +2169,6 @@ html:has(body.playing){overflow:hidden}
     if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom({slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}); return; }
     var zb = e.target.closest('[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
-    var nb = e.target.closest('[data-nav]');
-    if(nb){ var nv = nb.getAttribute('data-nav'); state.nav = nv === '0' ? 100 : Math.min(130, Math.max(100, state.nav + (nv === '+' ? 5 : -5))); applyNav(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
     if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); return; }
     var tb = e.target.closest('[data-ptab]');
