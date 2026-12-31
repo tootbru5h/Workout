@@ -602,6 +602,7 @@ button.srow{cursor:pointer}
 /* inside a card: equal halves and the full glass rim, same as the wide switch on black */
 .srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 3px 5px -3px rgba(255,255,255,.34),inset 0 -3px 5px -3px rgba(255,255,255,.24)}
 .segwrap{display:block;margin:0 0 20px}
+.appver{margin:28px 0 0;text-align:center;font-size:13px;color:#9d9da3;font-variant-numeric:tabular-nums}
 .stbtns{display:grid;gap:10px}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
 @media (min-width:601px){.srow .eqimg{width:42px;height:28px}}
@@ -1973,8 +1974,10 @@ html:has(body.playing){overflow:hidden}
   }
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
+  var APP_VERSION = '1.1.1';
   function popHtml(){
-    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button><h2>Settings</h2></div><div class="stbody"><div class="stcol">' + popInner() + '</div></div>';
+    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button><h2>Settings</h2></div><div class="stbody"><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
   function segHtml(attr, label, opts, cur){
     return '<div class="seg" role="group" aria-label="' + label + '">' + opts.map(function(o){ return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>';
