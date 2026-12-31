@@ -523,6 +523,10 @@ section>.sec,section>.sec:first-of-type{height:auto;min-height:40px;margin-top:3
 section>.sec h2{font-size:21px;font-weight:700;letter-spacing:-.4px;line-height:1.15}
 section>.sec .sm{font-size:13px;white-space:nowrap}
 section>.sec h2{min-width:0}
+section>.sec,section>.sec:first-of-type{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "m a";align-items:center;column-gap:10px;row-gap:6px;margin-top:34px}
+section>.sec h2{grid-area:t}
+section>.sec .sm{grid-area:m;min-width:0;white-space:normal;font-size:14px}
+section>.sec .sacts{grid-area:a;justify-self:end}
 </style>
 </head>
 <body>
