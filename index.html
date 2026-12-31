@@ -519,6 +519,10 @@ html,body{background:#000!important}
 .dayl[hidden]{display:none}
 .zbtn{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .zbtn svg{color:var(--ink-3)}
+section>.sec,section>.sec:first-of-type{height:auto;min-height:40px;margin-top:34px;margin-bottom:12px;padding-left:20px}
+section>.sec h2{font-size:21px;font-weight:700;letter-spacing:-.4px;line-height:1.15}
+section>.sec .sm{font-size:13px;white-space:nowrap}
+section>.sec h2{min-width:0}
 </style>
 </head>
 <body>
@@ -1479,7 +1483,7 @@ html,body{background:#000!important}
     planEl.setAttribute('data-plan', String(d));
     planEl.innerHTML = DAYS[d].secs.map(function(sc){
       var r = sc.r;
-      return '<section id="sec-' + sc.k + '" hidden><div class="sec"><span class="si">' + SECICON(sc.k) + '</span><h2 data-sn="' + sc.k + '"></h2><span class="sm" data-sm="' + sc.k + '"></span>' +
+      return '<section id="sec-' + sc.k + '" hidden><div class="sec"><h2 data-sn="' + sc.k + '"></h2><span class="sm" data-sm="' + sc.k + '"></span>' +
         '<div class="sacts"><button class="addb" type="button" data-sectime="' + sc.k + '" aria-expanded="false"><span data-tm="' + sc.k + '"></span></button>' +
         (sc.k === 'cardio' ? '' : '<button class="sbtn" type="button" data-shuffle="' + sc.k + '">' + SWAP + '</button>') + '</div></div>' +
         '<div class="secpanel rng" data-panel="' + sc.k + '" hidden><input type="range" data-rg="' + sc.k + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + r.min + '"><div class="ticks" data-tk="' + sc.k + '"></div></div>' +
@@ -2367,10 +2371,8 @@ html,body{background:#000!important}
     if(window.ResizeObserver) new ResizeObserver(measure).observe(hdr); else window.addEventListener('resize', measure);
     sc.addEventListener('scroll', function(){
       var y = sc.scrollTop;
-      if(y < 24) hdr.classList.remove('tabs-hidden');
-      else if(y > last + 6) hdr.classList.add('tabs-hidden');
-      else if(y < last - 6) hdr.classList.remove('tabs-hidden');
-      edge.classList.toggle('on', y >= 24 && !hdr.classList.contains('tabs-hidden'));
+      hdr.classList.remove('tabs-hidden');
+      edge.classList.toggle('on', y >= 8);
       last = y;
     }, {passive:true});
   })();
