@@ -2015,7 +2015,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.7';
+  var APP_VERSION = '1.1.8';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -2024,10 +2024,13 @@ html:has(body.playing){overflow:hidden}
   }
   function groupHtml(label, rows){ return '<section class="sg">' + (label ? '<h3>' + label + '</h3>' : '') + '<div class="scard">' + rows + '</div></section>'; }
   function popInner(){
-    var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises</span>' + CHEV + '</button>' +
-      '<button class="srow" type="button" data-openlib="eq"><span class="sl">Equipment</span>' + CHEV + '</button>' +
-      '<button class="srow" type="button" data-openlib="hist"><span class="sl">History</span><span class="sv">' + (state.done.length || '') + '</span>' + CHEV + '</button>' +
-      '<button class="srow" type="button" data-openlib="fb"><span class="sl">Feedback</span>' + CHEV + '</button>' +
+    var seen = {}, sv = function(n){ return '<span class="sv">' + n + '</span>'; };
+    libGroups(libMode()).forEach(function(g){ g.list.forEach(function(x){ seen[x.n] = 1; }); });
+    var nEq = EQ.filter(function(e){ return e.k === 'mat' ? matOn() : eqOn(e.k); }).length;
+    var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises</span>' + sv(Object.keys(seen).length) + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="eq"><span class="sl">Equipment</span>' + sv(nEq) + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="hist"><span class="sl">History</span>' + sv(state.done.length) + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="fb"><span class="sl">Feedback</span>' + sv(fbList(1).length + fbList(-1).length) + CHEV + '</button>' +
       '<div class="srow"><span class="sl">View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
       '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Row'],['regular','Card']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
     return h;
@@ -2194,7 +2197,7 @@ html:has(body.playing){overflow:hidden}
     closeMenu(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; HOPEN = {}; document.body.classList.add('libopen');
     libEl.classList.add('on'); libBtn.setAttribute('aria-expanded', 'true'); renderLib(false);
   }
-  function closeLib(){ document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); }
+  function closeLib(){ document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); if(pop.classList.contains('on')) renderPop(); }
   libBtn.addEventListener('click', function(){ if(libEl.classList.contains('on')) closeLib(); else openLib(); });
   /* drag to reorder in the filter list */
   var DR = null;
