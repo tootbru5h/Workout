@@ -530,7 +530,8 @@ section:first-of-type>.sec{margin-top:24px!important}
 /* these float straight over photos: a light tint, and the backdrop itself is dimmed so icons stay readable */
 .top .mtog,.top .sbtn,.top .addb,.lfoot .fab{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
 .top .mtog svg,.top .sbtn svg,.fab svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
-.pic .play,.zimg .play{background:rgba(20,20,22,.14);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(.6);backdrop-filter:blur(8px) saturate(180%) brightness(.6);box-shadow:var(--gedge)}
+.pic .play{background:linear-gradient(180deg,rgba(70,70,74,.6),rgba(30,30,32,.62));box-shadow:var(--gedge)}
+.zimg .play{background:rgba(20,20,22,.14);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(.6);backdrop-filter:blur(8px) saturate(180%) brightness(.6);box-shadow:var(--gedge)}
 .top .mtog button:not([aria-pressed="true"]){color:rgba(255,255,255,.8)}
 .top .mtog{padding:3px;gap:3px;height:40px;box-sizing:border-box}
 .top .mtog button{width:44px;height:34px}
@@ -544,7 +545,8 @@ section:first-of-type>.sec{margin-top:24px!important}
 .pager{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pager::-webkit-scrollbar{display:none}
 .pager .scroll{position:relative;flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;margin:0;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:auto none;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
-.pager .scroll:not(.cur) img.b,.pager.moving img.b{animation-play-state:paused}
+.pager .pic:not(.live) img.b{animation:none;opacity:0}
+.pager .pic:not(.live) img.b{visibility:hidden}
 .lfoot .fab{transition:opacity .25s ease,transform .35s cubic-bezier(.32,.72,0,1)}
 .lfoot .fab.off{opacity:0;transform:scale(.7);pointer-events:none}
 :root:root{padding-top:0!important}
@@ -654,7 +656,7 @@ button.srow{cursor:pointer}
 .top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.5}
 .top .acts .addb,.libtop .addb{height:var(--nav)}
 .top .mtog{position:relative;height:var(--nav);padding:3px;gap:1px}
-.top .mtog::before{content:"";position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:var(--segw);border-radius:999px;background:var(--selbg);transform:translateX(calc(var(--pp,0)*(var(--segw) + 1px)))}
+.top .mtog>i{position:absolute;will-change:transform;z-index:-1;left:3px;top:3px;bottom:3px;width:var(--segw);border-radius:999px;background:var(--selbg)}
 .top .mtog button{width:var(--segw);height:100%}
 .top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.9}
 .sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
@@ -778,7 +780,7 @@ html:has(body.playing){overflow:hidden}
     <div class="hdr" id="hdr">
     <header class="top">
       <div class="ttl">
-        <div class="mtog" role="group" aria-label="Workout type"><button type="button" data-mtog="gym" aria-pressed="true" aria-label="Gym" title="Gym"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button><button type="button" data-mtog="yoga" aria-pressed="false" aria-label="Yoga" title="Yoga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="1.8"/><path d="M6 3.5l4.5 4M18 3.5l-4.5 4M12 8.5V15M12 15l-4.5 6M12 15l4.5 6"/></svg></button><button type="button" data-mtog="neck" aria-pressed="false" aria-label="Neck" title="Neck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M12 9.5v3.5M4.5 21c.4-4 3.4-6.8 7.5-6.8s7.1 2.8 7.5 6.8"/></svg></button></div><span id="btnMode" hidden><span id="modeName"></span></span>
+        <div class="mtog" role="group" aria-label="Workout type"><i id="mtogSel" aria-hidden="true"></i><button type="button" data-mtog="gym" aria-pressed="true" aria-label="Gym" title="Gym"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button><button type="button" data-mtog="yoga" aria-pressed="false" aria-label="Yoga" title="Yoga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="1.8"/><path d="M6 3.5l4.5 4M18 3.5l-4.5 4M12 8.5V15M12 15l-4.5 6M12 15l4.5 6"/></svg></button><button type="button" data-mtog="neck" aria-pressed="false" aria-label="Neck" title="Neck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M12 9.5v3.5M4.5 21c.4-4 3.4-6.8 7.5-6.8s7.1 2.8 7.5 6.8"/></svg></button></div><span id="btnMode" hidden><span id="modeName"></span></span>
         <span class="meta" id="meta"></span>
       </div>
       <div class="acts">
@@ -1858,11 +1860,11 @@ html:has(body.playing){overflow:hidden}
       if(planEl.getAttribute('data-plan') !== String(d)) initSections(d);
       if(cur) renderHead(B);
       renderPage(d, DAYS[d], B); renderDone(PG[m].done);
-      if(REDRAWN){ fitRows(planEl); if(!cur) [].slice.call(planEl.querySelectorAll('img[loading]'), 0, 12).forEach(function(im){ im.removeAttribute('loading'); }); }
+      if(REDRAWN){ watch(planEl); fitRows(planEl); if(!cur) [].slice.call(planEl.querySelectorAll('img[loading]'), 0, 12).forEach(function(im){ im.removeAttribute('loading'); }); }
     } finally { state.mode = keep[0]; state.day = keep[1]; planEl = keep[2]; }
   }
-  var OTHERS = 0;
-  function othersSoon(){ clearTimeout(OTHERS); OTHERS = setTimeout(function(){ if(pagerEl.classList.contains('moving')){ othersSoon(); return; } PAGES.forEach(function(m){ if(m !== state.mode) drawPage(m, dayOf(m)); }); }, 260); }
+  var OTHERS = 0, DIRTY = false;
+  function othersSoon(){ DIRTY = true; clearTimeout(OTHERS); OTHERS = setTimeout(function(){ if(SLIDE || pagerEl.classList.contains('moving')){ othersSoon(); return; } DIRTY = false; PAGES.forEach(function(m){ if(m !== state.mode) drawPage(m, dayOf(m)); }); }, 260); }
   /* draws the sections of one page into planEl */
   var REDRAWN = false;
   function renderPage(d, P, B){
@@ -2606,27 +2608,56 @@ html:has(body.playing){overflow:hidden}
     state.last[state.mode] = state.day; state.mode = m; state.day = dayOf(m); state.last[m] = state.day;
     planEl = PG[m].plan; renderHead(build(state.day));
   }
-  function rest(){ clearTimeout(RESTT); RESTT = 0; pagerEl.classList.remove('moving'); render(); }
-  function follow(){
-    var W = pagerEl.clientWidth; if(!W || W !== PW) return;
-    var p = Math.max(0, Math.min(PAGES.length - 1, pagerEl.scrollLeft / W));
-    mtogEl.style.setProperty('--pp', p.toFixed(4)); setMode(PAGES[Math.round(p)]);
+  /* While the pages move, the only thing that changes is the tab highlight. The rest waits until they stop. */
+  var selEl = document.getElementById('mtogSel'), STEP = 0;
+  function moveSel(p){ selEl.style.transform = 'translate3d(' + (p * STEP).toFixed(2) + 'px,0,0)'; }
+  function page(){ return PAGES[Math.max(0, Math.min(PAGES.length - 1, Math.round(pagerEl.scrollLeft / pagerEl.clientWidth)))]; }
+  function rest(){
+    clearTimeout(RESTT); RESTT = 0; if(!pagerEl.classList.contains('moving')) return;
+    pagerEl.classList.remove('moving'); if(pagerEl.clientWidth !== PW) return;
+    var m = page(), changed = m !== state.mode; moveSel(PAGES.indexOf(m));
+    if(changed){ setMode(m); showCur(); save(); if(DIRTY) othersSoon(); }
+    liveNow();
   }
   pagerEl.addEventListener('scroll', function(e){
-    if(e.target !== pagerEl) return;
-    if(pagerEl.clientWidth === PW) pagerEl.classList.add('moving');
-    follow(); clearTimeout(RESTT); RESTT = setTimeout(rest, 140);
+    if(e.target !== pagerEl || SLIDE) return; var W = pagerEl.clientWidth; if(!W || W !== PW) return;
+    if(!RESTT) pagerEl.classList.add('moving');
+    moveSel(Math.max(0, Math.min(PAGES.length - 1, pagerEl.scrollLeft / W)));
+    clearTimeout(RESTT); RESTT = setTimeout(rest, 120);
   }, {passive:true});
+  pagerEl.addEventListener('scrollend', function(e){ if(e.target === pagerEl) rest(); });
+  document.addEventListener('pointerdown', function(e){ if(RESTT && e.target.closest && !e.target.closest('.pager')) rest(); }, true);
+  /* photos on screen */
+  var SEEN = new Set(), LIVEIO = window.IntersectionObserver ? new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) SEEN.add(x.target); else SEEN.delete(x.target); }); if(!SLIDE && !pagerEl.classList.contains('moving')) liveNow(); }, {threshold:.15}) : null;
+  function liveNow(){
+    [].forEach.call(pagerEl.querySelectorAll('.pic.live'), function(x){ if(!SEEN.has(x)) x.classList.remove('live'); });
+    SEEN.forEach(function(x){ if(x.isConnected) x.classList.add('live'); else SEEN.delete(x); });
+  }
+  function watch(plan){ [].forEach.call(plan.querySelectorAll('.pic'), function(x){ if(LIVEIO) LIVEIO.observe(x); else x.classList.add('live'); }); }
   /* keep the right page in view when the screen turns or the view size changes */
   function settle(){
     var W = pagerEl.clientWidth; if(!W || W === PW) return; PW = W;
-    pagerEl.scrollLeft = PAGES.indexOf(state.mode) * W; mtogEl.style.setProperty('--pp', PAGES.indexOf(state.mode)); fitAll();
+    var bs = mtogEl.querySelectorAll('button'); STEP = bs[1].offsetLeft - bs[0].offsetLeft;
+    pagerEl.scrollLeft = PAGES.indexOf(state.mode) * W; moveSel(PAGES.indexOf(state.mode)); fitAll();
   }
   if(window.ResizeObserver) new ResizeObserver(settle).observe(pagerEl); else window.addEventListener('resize', settle);
-  mtogEl.addEventListener('click', function(e){
-    var b = e.target.closest('[data-mtog]'); if(!b) return;
-    pagerEl.scrollTo({left:PAGES.indexOf(b.getAttribute('data-mtog')) * pagerEl.clientWidth, behavior:window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  });
+  /* Tapping a tab: everything is switched first, then the pages and the highlight slide in one go, on the graphics layer. */
+  var SLIDE = null;
+  function endSlide(){ if(!SLIDE) return; var l = SLIDE; SLIDE = null; l.forEach(function(x){ x.onfinish = null; x.cancel(); }); pagerEl.style.scrollSnapType = ''; pagerEl.classList.remove('sliding'); liveNow(); }
+  function goTo(m){
+    var W = pagerEl.clientWidth, i = PAGES.indexOf(m), calm = !pagerEl.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    endSlide(); clearTimeout(RESTT); RESTT = 0; pagerEl.classList.remove('moving');
+    var from = pagerEl.scrollLeft, dx = i * W - from; if(!dx) return;
+    pagerEl.style.scrollSnapType = 'none'; pagerEl.classList.add('sliding'); pagerEl.scrollLeft = i * W; moveSel(i);
+    setMode(m); showCur(); save(); if(DIRTY) othersSoon();
+    if(calm){ SLIDE = []; endSlide(); return; }
+    var o = {duration:420, easing:'cubic-bezier(.32,.72,0,1)', fill:'both'}, step = from / W * STEP;
+    SLIDE = PAGES.map(function(p){ return PG[p].sc.animate([{transform:'translate3d(' + dx + 'px,0,0)'}, {transform:'translate3d(0,0,0)'}], o); });
+    SLIDE.push(selEl.animate([{transform:'translate3d(' + step + 'px,0,0)'}, {transform:'translate3d(' + i * STEP + 'px,0,0)'}], o));
+    SLIDE[0].onfinish = endSlide;
+  }
+  pagerEl.addEventListener('touchstart', endSlide, {passive:true});
+  mtogEl.addEventListener('click', function(e){ var b = e.target.closest('[data-mtog]'); if(b) goTo(b.getAttribute('data-mtog')); });
   popscrim.addEventListener('click', closeMenu);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('on')) closeMenu(); });
   window.addEventListener('resize', function(){ if(menu.classList.contains('on')) placeMenu(); });
