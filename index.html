@@ -637,15 +637,15 @@ button.srow{cursor:pointer}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
-:root{--nav:44px;--navi:25px;--segw:44px;--segi:19px;--bar:max(60px,calc(var(--nav) + 16px))}
-@media (min-width:601px){:root{--nav:40px;--navi:23px;--segw:44px;--segi:18px}}
+:root{--nav:46px;--navi:26px;--segw:46px;--segi:20px;--bar:max(60px,calc(var(--nav) + 16px))}
+@media (min-width:601px){:root{--nav:42px;--navi:24px;--segw:46px;--segi:19px}}
 @media (max-width:380px){:root{--segw:42px}}
-.top #lenOut{font-size:13px;padding:0 16px}
+.top #lenOut{font-size:13.5px;padding:0 17px}
 .top #lenOut .clk{width:15px;height:15px}
 .sthead,.libtop{height:calc(var(--bar) + env(safe-area-inset-top,0px))}
 .stbody{padding-top:calc(var(--bar) + 24px + env(safe-area-inset-top,0px))}
-.lfoot .fab{width:56px;height:56px}
-.lfoot .fab svg{width:22px;height:22px}
+.lfoot .fab{width:58px;height:58px}
+.lfoot .fab svg{width:23px;height:23px}
 @media (max-width:380px){.top #lenOut{padding:0 12px}}
 .top .acts .sbtn,.sthead .sbtn,.libtop .sbtn,.pm .pmctl .pmtop .pmb{width:var(--nav);height:var(--nav)}
 .top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.5}
@@ -654,7 +654,11 @@ button.srow{cursor:pointer}
 .top .mtog button{width:var(--segw);height:100%}
 .top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.9}
 .sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
-.libtop{grid-template-columns:minmax(var(--nav),1fr) auto minmax(var(--nav),1fr)}
+.libtop{grid-template-columns:minmax(var(--nav),1fr) auto minmax(var(--nav),1fr)}/* row view: every card the same height, long descriptions end in an ellipsis until the card is opened */
+:root:not([data-view="regular"]) .r:not(.th){min-height:var(--rh,0)}
+:root:not([data-view="regular"]) .r:not(.th):not(.open) .c-cue{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cl,2);line-clamp:var(--cl,2);overflow:hidden}
+@media (max-width:900px){:root:not([data-view="regular"]) .r:not(.th){grid-template-rows:auto auto 1fr auto}:root:not([data-view="regular"]) .r:not(.th) .c-cue{align-self:start}:root:not([data-view="regular"]) .r:not(.th) .pname{grid-area:1/2/2/-1;padding-right:36px}}
+
 /* section time panel */
 :root{--selbg:rgba(0,0,0,.42)}
 .addb .clk{width:15px;height:15px;flex:none}
@@ -1834,12 +1838,13 @@ html:has(body.playing){overflow:hidden}
     btnPlay.disabled = !B.rows.length;
     renderTotal(B);
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
-    renderPage(d, P, B);
+    REDRAWN = false; renderPage(d, P, B); if(REDRAWN) fitRows(planEl);
     renderDone(document.getElementById('donebox'));
     save();
     warmSoon();
   }
   /* draws the sections of one page into planEl */
+  var REDRAWN = false;
   function renderPage(d, P, B){
     P.secs.forEach(function(sc){
       var k = sc.k, sec = planEl.querySelector('#sec-' + k);
@@ -1875,7 +1880,7 @@ html:has(body.playing){overflow:hidden}
           '</span></div>' + moreHtml(ex) + '</div>';
       });
       var box = sec.querySelector('[data-rows="' + k + '"]');
-      if(box._html !== html){ box._html = html; box.innerHTML = html; } /* only redraw what changed, so photos do not flicker while sliding */
+      if(box._html !== html){ box._html = html; box.innerHTML = html; REDRAWN = true; } /* only redraw what changed, so photos do not flicker while sliding */
     });
   }
 
@@ -1907,6 +1912,19 @@ html:has(body.playing){overflow:hidden}
     state.done = state.done.slice(-100); gymSync(); save(); render();
   });
 
+  /* One height for all row cards on a page: tall enough for the fullest title and tags, and each description gets the lines that are left. */
+  function fitRows(root){
+    var rs = [].slice.call(root.querySelectorAll('.r:not(.th)')); if(!rs.length) return;
+    if(state.view === 'regular'){ rs.forEach(function(r){ r.style.minHeight = ''; r.style.removeProperty('--rh'); r.style.removeProperty('--cl'); }); return; }
+    var w = document.documentElement.clientWidth, wide = w > 900, base = w <= 640 ? 196 : wide ? 0 : 172, open = rs.filter(function(r){ return r.classList.contains('open'); });
+    open.forEach(function(r){ r.classList.remove('open'); });
+    rs.forEach(function(r){ r.style.setProperty('--rh', '0px'); r.style.setProperty('--cl', wide ? 2 : 1); });
+    var hs = rs.map(function(r){ return r.offsetHeight; }), H = Math.max.apply(null, hs.concat(base)), lh = parseFloat(getComputedStyle(rs[0].querySelector('.c-cue')).lineHeight) || 17;
+    rs.forEach(function(r, i){ r.style.setProperty('--rh', H + 'px'); if(!wide) r.style.setProperty('--cl', 1 + Math.floor((H - hs[i] + .5) / lh)); });
+    open.forEach(function(r){ r.classList.add('open'); });
+  }
+  if(window.ResizeObserver){ var fitW = 0; new ResizeObserver(function(){ var w = pageEl.clientWidth; if(w === fitW) return; fitW = w; fitRows(planEl); }).observe(document.querySelector('#scroll .inner')); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitRows(planEl); });
   function fitPics(){
     var rs = [].slice.call(document.querySelectorAll('.r:not(.th)'));
     rs.forEach(function(r){ r.style.removeProperty('--pw'); });
@@ -2176,7 +2194,7 @@ html:has(body.playing){overflow:hidden}
     var zb = e.target.closest('[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
-    if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); return; }
+    if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); fitRows(planEl); return; }
     var tb = e.target.closest('[data-ptab]');
     if(tb){ popTab = tb.getAttribute('data-ptab'); renderPop(); return; }
     var one = e.target.closest('[data-eq]');
@@ -2575,7 +2593,7 @@ html:has(body.playing){overflow:hidden}
     planEl.setAttribute('data-plan', next.plan.getAttribute('data-plan'));
     POS[state.mode] = oldTop;
     state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render();
-    scrollEl.scrollTop = POS[m] || 0;
+    fitRows(planEl); scrollEl.scrollTop = POS[m] || 0;
     slidePages(old, oldTop, dir, x);
   });
   /* Swipe between Gym, Yoga and Neck. The real next page sits beside this one and both follow the finger. Each page keeps its own scroll position. */
@@ -2645,7 +2663,7 @@ html:has(body.playing){overflow:hidden}
     var dir = dx < 0 ? 1 : -1;
     if(!end && dx && (!LAYER || LAYER.dir !== dir)){
       if(LAYER) LAYER.el.remove();
-      LAYER = SW.pages[dir] || (SW.pages[dir] = makePage(PAGES[i + dir])); LAYER.dir = dir; LAYER.el = showLayer(LAYER.inner, POS[LAYER.m] || 0);
+      LAYER = SW.pages[dir] || (SW.pages[dir] = makePage(PAGES[i + dir])); LAYER.dir = dir; LAYER.el = showLayer(LAYER.inner, POS[LAYER.m] || 0); fitRows(LAYER.plan);
     }
     pageEl.style.transform = at(SW.dx);
     if(LAYER) LAYER.el.style.transform = at(SW.dx + LAYER.dir * scrollEl.clientWidth);
@@ -2737,6 +2755,9 @@ html:has(body.playing){overflow:hidden}
     if(m._anim){ m._anim.cancel(); m._anim = null; }
     var gap = parseFloat(getComputedStyle(card).rowGap) || 0;
     var shut = {height:'0px', opacity:0, marginTop:(-gap) + 'px', paddingTop:'0px', borderTopWidth:'0px'};
+    var cue = card.querySelector('.c-cue'), c0, c1;
+    if(cue){ if(cue._anim){ cue._anim.cancel(); cue._anim = null; } card.classList.remove('open'); c0 = cue.offsetHeight; card.classList.add('open'); c1 = cue.offsetHeight;
+      if(c1 > c0){ cue.style.overflow = 'hidden'; var ca = cue.animate([{height:(on ? c0 : c1) + 'px'}, {height:(on ? c1 : c0) + 'px'}], {duration:on ? 460 : 380, easing:'cubic-bezier(.32,.72,0,1)', fill:'forwards'}); cue._anim = ca; ca.onfinish = function(){ if(cue._anim !== ca) return; cue._anim = null; if(!on) card.classList.remove('open'); ca.cancel(); cue.style.overflow = ''; }; } }
     if(on) card.classList.add('open');
     var cs = getComputedStyle(m);
     var full = {height:m.offsetHeight + 'px', opacity:1, marginTop:cs.marginTop, paddingTop:cs.paddingTop, borderTopWidth:cs.borderTopWidth};
