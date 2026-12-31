@@ -586,8 +586,8 @@ html,body{background:#000!important}
   var GSECS = [
     {k:'cardio',name:'Cardio',color:'var(--c-cardio)',r:{min:5,max:30,step:1}},
     {k:'strength',name:'Strength',color:'var(--c-strength)',r:{min:10,max:60,step:1}},
-    {k:'core',name:'Core',color:'var(--c-warm)',r:{min:5,max:15,step:1}},
     {k:'neck',name:'Neck and tension circuit',color:'var(--c-neck)',r:{min:5,max:20,step:5}},
+    {k:'core',name:'Core',color:'var(--c-warm)',r:{min:5,max:20,step:1}},
     {k:'cool',name:'Cooldown',color:'var(--c-warm)',r:{min:3,max:9,step:1}}
   ];
   var YWSECS = [
@@ -1104,6 +1104,10 @@ html,body{background:#000!important}
     [['d1s5','d2s5'], S("Dumbbell hammer curl","Dumbbell rack","10-12","Biceps","Elbows at the sides, thumbs up, no swinging."), ['dumbbells']],
     [['cardio'], C("Rowing machine","Rowing machine","Easy pace","Cardio","Legs push first, then lean back, then pull the handle in. Chest tall, neck long."), ['rower']],
     [['cardio'], C("SkiErg","Ski erg","Easy pace","Cardio","Reach up, pull down with soft elbows, hinge from the hips. Chest tall, neck long."), ['skierg']]
+    ,[['d1k1','d2k1'], S("Hanging leg raise","Pull-up bar","6-10","Core","Hang with relaxed shoulders, raise straight legs as high as you can, lower slowly without swinging."), ['bar']],
+    [['d1k2','d2k2'], S("Kneeling cable crunch","Cable station","10-12","Core","Rope behind the head, hips still, curl the ribs toward the pelvis, breathe out as you crunch."), ['cable']],
+    [['d1k1','d2k1'], S("Suspension knee tuck","Suspension trainer","10-12","Core","Hands on the floor, feet in the straps, pull the knees toward the chest and extend back out."), ['trx']],
+    [['d1k2','d2k2'], S("Suspension body saw","Suspension trainer","8-10","Core","Forearms on the floor, feet in the straps, rock the body a few centimetres back and forth, ribs down."), ['trx']]
   ];
   NEWG.forEach(function(r){
     r[0].forEach(function(k){ var e = Object.assign({}, r[1]); e.eq = r[2]; LIB[k].push(e); });
@@ -1117,7 +1121,7 @@ html,body{background:#000!important}
     c4:["Diaphragmatic breathing","Lying chin tuck","Dead hang","Wall chin tuck"]
   };
   ['d1','d2'].forEach(function(p){
-    LIB[p + 'k3'] = LIB[p + 'k1'].slice();
+    LIB[p + 'k3'] = LIB[p + 'k1'].slice(); LIB[p + 'k4'] = LIB[p + 'k2'].slice();
   });
   LIB.nD = LIB.nA.slice(); LIB.nE = LIB.nC.slice();
   ['d1','d2'].forEach(function(p){
@@ -1133,7 +1137,7 @@ html,body{background:#000!important}
       {id:'cardio',sec:'cardio',lib:'cardio'},
       {id:'s1',sec:'strength',lib:p+'s1'},{id:'s2',sec:'strength',lib:p+'s2'},{id:'s3',sec:'strength',lib:p+'s3'},
       {id:'s4',sec:'strength',lib:p+'s4'},{id:'s5',sec:'strength',lib:p+'s5'},
-      {id:'k1',sec:'core',lib:p+'k1'},{id:'k2',sec:'core',lib:p+'k2'},{id:'k3',sec:'core',lib:p+'k3'},
+      {id:'k1',sec:'core',lib:p+'k1'},{id:'k2',sec:'core',lib:p+'k2'},{id:'k3',sec:'core',lib:p+'k3'},{id:'k4',sec:'core',lib:p+'k4'},
       {id:'nA',sec:'neck',lib:'nA'},{id:'nB',sec:'neck',lib:'nB'},{id:'nC',sec:'neck',lib:'nC'},{id:'nD',sec:'neck',lib:'nD'},{id:'nE',sec:'neck',lib:'nE'},
       {id:'c1',sec:'cool',lib:p+'c1'},{id:'c2',sec:'cool',lib:p+'c2'},{id:'c3',sec:'cool',lib:p+'c3'},{id:'c4',sec:'cool',lib:p+'c4'},{id:'c5',sec:'cool',lib:p+'c5'},{id:'c6',sec:'cool',lib:p+'c6'}
     ];
@@ -1237,7 +1241,7 @@ html,body{background:#000!important}
     return out;
   }
   function wpick(lib, from){
-    var w = from.map(function(i){ var e = lib[i], q = e.eq || [], b = 3; if(q.some(function(k){ return MACHK[k]; })) b = 1; else if(q.some(function(k){ return k === 'cable' || k === 'trx' || k === 'bar'; })) b = 4; if(e.cool && q.indexOf('mat') >= 0 && matOn()) b = Math.max(b, 4); return b * (state.fb[e.n] === 1 ? 3 : 1); });
+    var w = from.map(function(i){ var e = lib[i], q = e.eq || [], b = 3; if(q.some(function(k){ return MACHK[k]; })) b = 1; else if(q.some(function(k){ return k === 'cable' || k === 'trx' || k === 'bar'; })) b = 5; if(e.cool && q.indexOf('mat') >= 0 && matOn()) b = Math.max(b, 4); return b * (state.fb[e.n] === 1 ? 3 : 1); });
     var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, k = 0;
     while(k < from.length - 1 && r >= w[k]){ r -= w[k]; k++; }
     return from[k];
@@ -1315,12 +1319,12 @@ html,body{background:#000!important}
     var have = sl.filter(function(x){ return exOf(d, x); });
     var coreN = have.filter(function(x){ return x.sec === 'core'; }).length;
     var coolN = have.filter(function(x){ return x.sec === 'cool'; }).length;
-    var t = {cardio:c0, warm:0, neck:10, core:coreN ? 8 : 0, cool:coolN ? 5 : 0, strength:0};
-    t.strength = T - c0 - 10 - t.core - t.cool;
+    var t = {cardio:c0, warm:0, neck:5, core:coreN ? 12 : 0, cool:coolN ? 5 : 0, strength:0};
+    t.strength = T - c0 - 5 - t.core - t.cool;
     ['cardio','neck','strength','core','cool'].forEach(function(k){ if(typeof ov[k] === 'number') t[k] = ov[k]; });
     var cnt = function(k){ return have.filter(function(x){ return x.sec === k; }).length; };
     var nNeck = cnt('neck') ? Math.min(cnt('neck'), 5, Math.max(2, Math.round(t.neck / 2.5))) : 0;
-    var nCore = coreN ? Math.min(coreN, 3, Math.max(1, Math.round(t.core / 4))) : 0;
+    var nCore = coreN ? Math.min(coreN, 4, Math.max(1, Math.round(t.core / 3))) : 0;
     var nCool = coolN ? Math.min(coolN, 6, Math.max(2, Math.ceil(t.cool / 1.5))) : 0;
     var seen = {};
     have = have.filter(function(x){
@@ -1348,6 +1352,12 @@ html,body{background:#000!important}
       else if(s.sec === 'cool') rows.push({s:s,ex:ex,min:t.cool / coolN});
       else rows.push({s:s,ex:ex});
     });
+    var MATNECK = {'Child\u2019s pose':1,'Cat-cow':1,'Thread the needle':1,'Open book rotation':1,'Sphinx pose':1,'Lying chin tuck':1,'Thoracic extension over a towel':1,'Prone Y raise':1,'Prone T arm reach':1,'Superman lift':1,'Upper back stretch':1};
+    var onMat = function(r){ return r.s.sec === 'core' || r.s.sec === 'neck' ? ((r.ex.eq || []).indexOf('mat') >= 0 || MATNECK[r.ex.n] ? 1 : 0) : 0; };
+    var secIx = {}; GSECS.forEach(function(g, i){ secIx[g.k] = i; });
+    rows = rows.map(function(r, i){ return {r:r, i:i}; }).sort(function(a, b){
+      return (secIx[a.r.s.sec] - secIx[b.r.s.sec]) || (onMat(a.r) - onMat(b.r)) || (a.i - b.i);
+    }).map(function(x){ return x.r; });
     var times = {cardio:cardio, warm:hasWarm ? t.warm : 0, strength:10 * n + 2.5 * extra, neck:hasNeck ? t.neck : 0, core:coreN ? t.core : 0, cool:coolN ? t.cool : 0};
     return {rows:rows, times:times, req:{cardio:cardio, warm:t.warm, strength:t.strength, neck:t.neck, core:t.core, cool:t.cool}, rounds:rounds, lifts:n, coreN:coreN, coolN:coolN, neckN:nNeck,
             total:times.cardio + times.warm + times.strength + times.neck + times.core + times.cool};
