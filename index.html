@@ -623,17 +623,22 @@ button.srow{cursor:pointer}
 .r .sbtn:not([aria-expanded="true"]):not(:hover),.lrow .sbtn:not(:hover),.secpanel .sbtn:not(:hover){background:var(--gfill)}
 
 /* selected tab is black; bold is reserved for titles */
-.tabs .tab[aria-pressed="true"]{background:#000;color:#f2f2f4}
+.tabs .tab[aria-pressed="true"]{background:var(--selbg);color:#f2f2f4}
 /* the black selection is its own layer, so it can slide between tabs behind the labels */
 .mtog,.seg{isolation:isolate}
 .top .mtog button,.seg button{position:relative;transform:none!important}
 .top .mtog button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:none;color:#f2f2f4}
-.top .mtog button[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:#000;pointer-events:none}
+.top .mtog button[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:var(--selbg);pointer-events:none}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* section time panel */
+:root{--selbg:rgba(0,0,0,.42)}
+.addb .clk{width:15px;height:15px;flex:none}
+.pill.tm{align-items:center}
+.pill.tm .clk{width:11px;height:11px;flex:none;margin-right:4px;vertical-align:-1px}
+.c-time .clk{width:13px;height:13px;flex:none;margin-right:5px;vertical-align:-2px}
 .totpanel{margin:10px 12px 6px;padding:16px 18px 18px;border:0;border-radius:20px;background:#1c1c1e;box-sizing:border-box;box-shadow:0 12px 32px rgba(0,0,0,.5)}
-.top #lenOut[aria-expanded="true"]{background:#000;color:#f2f2f4}
+.top #lenOut[aria-expanded="true"]{background:rgba(255,255,255,.05);color:#f2f2f4}
 .sec .sacts .addb{min-width:68px}
 section>.secpanel{margin:0 12px 14px;padding:16px 18px 18px;border:0;border-radius:20px;background:#1c1c1e;box-sizing:border-box}
 .tphead{display:flex;align-items:center;justify-content:space-between}
@@ -642,7 +647,7 @@ section>.secpanel{margin:0 12px 14px;padding:16px 18px 18px;border:0;border-radi
 .tpstep{display:flex;gap:8px}
 .tpstep .sbtn:disabled{opacity:.35}
 .secpanel .tpstep .sbtn{border-radius:50%!important;box-shadow:var(--gedge)}
-.sec .sacts .addb[aria-expanded="true"]{background:#000;color:#f2f2f4}
+.sec .sacts .addb[aria-expanded="true"]{background:rgba(255,255,255,.05);color:#f2f2f4}
 .tprange{position:relative;height:36px;margin-top:10px}
 .tprange input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:36px;margin:0;padding:0;background:none;cursor:pointer;touch-action:pan-y;--p:0}
 .tprange input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#f2f2f4 calc(12px + (100% - 24px)*var(--p)),rgba(120,120,128,.32) calc(12px + (100% - 24px)*var(--p)))}
@@ -656,7 +661,7 @@ section>.secpanel{margin:0 12px 14px;padding:16px 18px 18px;border:0;border-radi
 .tpticks button[aria-pressed="true"]{color:#f2f2f4}
 .secpanel .tprec{margin-top:12px;height:40px;padding:0 16px;border-radius:999px;font-size:13px;background:var(--gfill);box-shadow:var(--gedge)}
 .secpanel .tprec::before{content:"";width:6px;height:6px;border-radius:50%;background:#30d158}
-.secpanel .tprec[aria-pressed="true"]{background:#000;box-shadow:none}
+.secpanel .tprec[aria-pressed="true"]{background:var(--selbg);box-shadow:none}
 section.skip>.sec h2{opacity:.5}
 
 /* play mode: full-bleed picture, controls on tap */
@@ -744,7 +749,7 @@ html:has(body.playing){overflow:hidden}
         <span class="meta" id="meta"></span>
       </div>
       <div class="acts">
-        <button class="addb" id="lenOut" type="button" aria-expanded="false" aria-controls="lenPanel" aria-label="Change total time"><span id="lenBtn">75 min</span></button>
+        <button class="addb" id="lenOut" type="button" aria-expanded="false" aria-controls="lenPanel" aria-label="Change total time"><svg class="clk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span id="lenBtn">75m</span></button>
         <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
         <button class="sbtn" id="btnShuffle" type="button" aria-label="Shuffle this day" title="Shuffle this day">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
@@ -1537,6 +1542,7 @@ html:has(body.playing){overflow:hidden}
   }
   function idxOf(d, s){ return resolveDay(d)[s.id]; }
   function exOf(d, s){ var i = idxOf(d, s); return i < 0 ? null : LIB[s.lib][i]; }
+  var CLK = '<svg class="clk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>';
   function fmt(n){ return Number.isInteger(n) ? String(n) : n.toFixed(1); }
 
   /* Every section has its own time, 0 to 60 minutes. The total is their sum. */
@@ -1723,10 +1729,10 @@ html:has(body.playing){overflow:hidden}
   var planEl = document.getElementById('plan');
   var I_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>', I_PLUS = I_MINUS.replace('M5 12h14', 'M5 12h14M12 5v14');
   function timeHtml(k, rec, max, ticks){
-    return '<div class="tphead"><div class="tpv"><b data-tv="' + k + '"></b><span>min</span></div><div class="tpstep"><button class="sbtn" type="button" data-tstep="' + k + ':-1" aria-label="One minute less">' + I_MINUS + '</button><button class="sbtn" type="button" data-tstep="' + k + ':1" aria-label="One minute more">' + I_PLUS + '</button></div></div>' +
+    return '<div class="tphead"><div class="tpv"><b data-tv="' + k + '"></b><span>m</span></div><div class="tpstep"><button class="sbtn" type="button" data-tstep="' + k + ':-1" aria-label="One minute less">' + I_MINUS + '</button><button class="sbtn" type="button" data-tstep="' + k + ':1" aria-label="One minute more">' + I_PLUS + '</button></div></div>' +
       '<div class="tprange"><i style="--r:' + rec / max + '"></i><input type="range" data-rg="' + k + '" min="0" max="' + max + '" step="1"></div>' +
       '<div class="tpticks">' + ticks.map(function(v){ return '<button type="button" data-stick="' + k + ':' + v + '" style="--r:' + v / max + '">' + v + '</button>'; }).join('') + '</div>' +
-      '<button class="addb tprec" type="button" data-stick="' + k + ':' + rec + '" data-rec="' + k + '">Recommended ' + rec + ' min</button>';
+      '<button class="addb tprec" type="button" data-stick="' + k + ':' + rec + '" data-rec="' + k + '">Recommended ' + rec + 'm</button>';
   }
   function timeSync(box, k, val, max){
     var inp = box.querySelector('[data-rg="' + k + '"]');
@@ -1775,7 +1781,7 @@ html:has(body.playing){overflow:hidden}
     var rec = recTimes(d);
     planEl.innerHTML = DAYS[d].secs.map(function(sc){
       return '<section id="sec-' + sc.k + '" hidden><div class="sec"><h2 data-sn="' + sc.k + '"></h2><span class="sm" data-sm="' + sc.k + '"></span>' +
-        '<div class="sacts"><button class="addb" type="button" data-sectime="' + sc.k + '" aria-expanded="false"><span data-tm="' + sc.k + '"></span></button>' +
+        '<div class="sacts"><button class="addb" type="button" data-sectime="' + sc.k + '" aria-expanded="false">' + CLK + '<span data-tm="' + sc.k + '"></span></button>' +
         (sc.k === 'cardio' ? '' : '<button class="sbtn" type="button" data-shuffle="' + sc.k + '">' + SWAP + '</button>') + '</div></div>' +
         '<div class="secpanel" data-panel="' + sc.k + '" hidden>' + timeHtml(sc.k, rec[sc.k], TMAX, [0,15,30,45,60]) + '</div>' +
         '<div data-rows="' + sc.k + '"></div></section>';
@@ -1802,7 +1808,7 @@ html:has(body.playing){overflow:hidden}
     [].forEach.call(document.querySelectorAll('[data-mtog]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mtog') === state.mode)); });
     btnPlay.hidden = !isY(P.mode) || btnPlay.getAttribute('data-nospeech') === '1';
     if(G.on && G.q.length && G.planIdx !== undefined && G.planIdx !== d) stopGuide();
-    document.getElementById('lenBtn').textContent = fmt(total) + ' min';
+    document.getElementById('lenBtn').textContent = fmt(total) + 'm'; lenBtnEl.setAttribute('aria-label', 'Total time ' + total + ' minutes, change');
     btnPlay.disabled = !B.rows.length;
     renderTotal(B);
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
@@ -1814,17 +1820,17 @@ html:has(body.playing){overflow:hidden}
       if(!B.avail[k]) return;
       sec.classList.toggle('skip', !B.times[k]);
       sec.querySelector('[data-sn="' + k + '"]').textContent = sc.name;
-      sec.querySelector('[data-tm="' + k + '"]').textContent = fmt(Math.round(B.times[k] * 10) / 10) + ' min';
+      sec.querySelector('[data-tm="' + k + '"]').textContent = fmt(B.times[k]) + 'm'; sec.querySelector('[data-sectime]').setAttribute('aria-label', sc.name + ' time ' + B.times[k] + ' minutes, change');
       sec.querySelector('[data-sm="' + k + '"]').textContent = countText(sc, B, k);
       timeSync(sec, k, B.times[k], TMAX);
       var html = '';
       items.forEach(function(r){
         var ex = r.ex, setsCell, timeCell = '';
-        if(k === 'strength'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps) + '<span>rest 2 min</span>'; timeCell = fmt(r.min) + ' min'; }
-        else if(k === 'core'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
-        else if(k === 'cool'){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
-        else if(isY(P.mode)){ setsCell = esc(ex.reps); timeCell = fmt(Math.round(r.min * 10) / 10) + ' min'; }
-        else if(k === 'cardio'){ setsCell = esc(ex.reps); timeCell = fmt(r.min) + ' min'; }
+        if(k === 'strength'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps) + '<span>rest 2m</span>'; timeCell = CLK + fmt(Math.round(r.min * 10) / 10) + 'm'; }
+        else if(k === 'core'){ setsCell = r.sets + ' \u00d7 ' + esc(ex.reps); timeCell = CLK + fmt(Math.round(r.min * 10) / 10) + 'm'; }
+        else if(k === 'cool'){ setsCell = esc(ex.reps); timeCell = CLK + fmt(Math.round(r.min * 10) / 10) + 'm'; }
+        else if(isY(P.mode)){ setsCell = esc(ex.reps); timeCell = CLK + fmt(Math.round(r.min * 10) / 10) + 'm'; }
+        else if(k === 'cardio'){ setsCell = esc(ex.reps); timeCell = CLK + fmt(r.min) + 'm'; }
         else setsCell = esc(ex.reps);
         var lib = LIB[r.s.lib];
         var tpill = timeCell ? '<span class="pill tm">' + timeCell + '</span>' : '';
@@ -1860,7 +1866,7 @@ html:has(body.playing){overflow:hidden}
     var wk = Date.now() - 7 * 86400000, nWeek = state.done.filter(function(e){ return e.t > wk; }).length;
     var hist = state.done.slice(-5).reverse().map(function(e){
       var dt = new Date(e.t).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
-      return '<div class="drow"><span>' + esc(dt) + '</span><span>' + esc(e.n) + (e.min ? ' \u00b7 ' + e.min + ' min' : '') + '</span></div>';
+      return '<div class="drow"><span>' + esc(dt) + '</span><span>' + esc(e.n) + (e.min ? ' \u00b7 ' + e.min + 'm' : '') + '</span></div>';
     }).join('');
     hist = hist.replace(/<\/span><\/div>/, '</span><button class="undob" type="button" data-undo="1" aria-label="Undo last completed">Undo</button></div>');
     el.innerHTML = '<button class="donebtn" type="button" data-done="1" aria-pressed="' + on + '">' + CK + '<span>' + (on ? 'Completed today' : 'Mark ' + (P.mode === 'gym' ? 'workout' : esc(P.title.toLowerCase())) + ' as completed') + '</span></button>' +
