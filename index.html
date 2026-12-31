@@ -538,12 +538,15 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sheet{--et:60px;--eb:0px}
 .hdr,.lfoot{z-index:3}
 .hdr>.top{pointer-events:none}
-.pagelayer{position:absolute;left:0;top:0;bottom:0;z-index:0;overflow:hidden;padding-top:var(--et);box-sizing:border-box;pointer-events:none;will-change:transform}
-.pagelayer .inner{min-height:0}
-.scroll{touch-action:pan-y}
 .hdr .tprange input{touch-action:none}
 .top .mtog,.top button{pointer-events:auto}
-.scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
+/* Gym, Yoga and Neck are three live pages in a native sideways scroller, so swiping is handled by the browser itself */
+.pager{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.pager .scroll{position:relative;flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;margin:0;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:auto none;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
+.pager .scroll:not(.cur) img.b,.pager.moving img.b{animation-play-state:paused}
+.lfoot .fab{transition:opacity .25s ease,transform .35s cubic-bezier(.32,.72,0,1)}
+.lfoot .fab.off{opacity:0;transform:scale(.7);pointer-events:none}
 :root:root{padding-top:0!important}
 .lfoot{--gap:max(16px,calc(env(safe-area-inset-bottom,0px) - 10px));position:fixed;left:var(--gap);right:max(var(--gap),env(safe-area-inset-right,0px));bottom:var(--gap);display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
 @media (min-width:601px){.lfoot{--gap:24px}}
@@ -633,7 +636,7 @@ button.srow{cursor:pointer}
 .mtog,.seg{isolation:isolate}
 .top .mtog button,.seg button{position:relative;transform:none!important}
 .top .mtog button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:none;color:#f2f2f4}
-.top .mtog button[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:var(--selbg);pointer-events:none}
+.seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:var(--selbg);pointer-events:none}
 .seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
 
 /* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
@@ -650,7 +653,8 @@ button.srow{cursor:pointer}
 .top .acts .sbtn,.sthead .sbtn,.libtop .sbtn,.pm .pmctl .pmtop .pmb{width:var(--nav);height:var(--nav)}
 .top .acts .sbtn svg,.sthead .sbtn svg,.libtop .sbtn svg,.pmtop .pmb svg{width:var(--navi);height:var(--navi);stroke-width:1.5}
 .top .acts .addb,.libtop .addb{height:var(--nav)}
-.top .mtog{height:var(--nav);padding:3px;gap:1px}
+.top .mtog{position:relative;height:var(--nav);padding:3px;gap:1px}
+.top .mtog::before{content:"";position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:var(--segw);border-radius:999px;background:var(--selbg);transform:translateX(calc(var(--pp,0)*(var(--segw) + 1px)))}
 .top .mtog button{width:var(--segw);height:100%}
 .top .mtog button svg{width:var(--segi);height:var(--segi);stroke-width:1.9}
 .sthead{grid-template-columns:var(--nav) minmax(0,1fr) var(--nav)}
@@ -785,14 +789,12 @@ html:has(body.playing){overflow:hidden}
     </header>
     <div class="secpanel totpanel" id="lenPanel" hidden></div>
     </div>
-    <div class="scroll" id="scroll">
-      <div class="inner">
-        
-        <div id="plan"></div>
-        <div class="donebox" id="donebox"></div>
-      </div>
+    <div class="pager" id="pager">
+      <div class="scroll" data-page="gym"><div class="inner"><div class="plan"></div><div class="donebox"></div></div></div>
+      <div class="scroll" data-page="yoga"><div class="inner"><div class="plan"></div><div class="donebox"></div></div></div>
+      <div class="scroll" data-page="neck"><div class="inner"><div class="plan"></div><div class="donebox"></div></div></div>
     </div>
-    <div class="lfoot" id="lfoot"><button class="sbtn fab" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button></div>
+    <div class="lfoot" id="lfoot"><button class="sbtn fab" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide"></button></div>
   </main>
 </div>
 
@@ -825,9 +827,9 @@ html:has(body.playing){overflow:hidden}
 <script>
 /* Slide the selected background from the old tab to the new one. Works when the switch is redrawn too. */
 (function(){
-  var SEL='.mtog,.seg',ON='button[aria-pressed="true"]',calm=matchMedia('(prefers-reduced-motion: reduce)');
+  var SEL='.seg',ON='button[aria-pressed="true"]',calm=matchMedia('(prefers-reduced-motion: reduce)');
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.mtog button,.seg button');
+    var b=e.target.closest&&e.target.closest('.seg button');
     if(!b||calm.matches)return;
     var box=b.closest(SEL),old=box.querySelector(ON);
     if(!old||old===b)return;
@@ -1752,7 +1754,9 @@ html:has(body.playing){overflow:hidden}
   }
   var OPEN = {};
 
-  var planEl = document.getElementById('plan');
+  var PAGES = ['gym','yoga','neck'], PG = {}, pagerEl = document.getElementById('pager');
+  PAGES.forEach(function(m){ var sc = pagerEl.querySelector('[data-page="' + m + '"]'); PG[m] = {sc:sc, plan:sc.querySelector('.plan'), done:sc.querySelector('.donebox')}; });
+  var planEl = PG[state.mode].plan;
   var I_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>', I_PLUS = I_MINUS.replace('M5 12h14', 'M5 12h14M12 5v14');
   function timeHtml(k, rec, max, ticks){
     return '<div class="tphead"><div class="tpv"><b data-tv="' + k + '"></b><span>m</span></div><div class="tpstep"><button class="sbtn" type="button" data-tstep="' + k + ':-1" aria-label="One minute less">' + I_MINUS + '</button><button class="sbtn" type="button" data-tstep="' + k + ':1" aria-label="One minute more">' + I_PLUS + '</button></div></div>' +
@@ -1828,21 +1832,37 @@ html:has(body.playing){overflow:hidden}
   }
 
   function render(){
-    var d = state.day, P = DAYS[d], M = MODES[P.mode], B = build(d), total = B.total;
-    if(planEl.getAttribute('data-plan') !== String(d)) initSections(d);
+    planEl = PG[state.mode].plan; showCur();
+    drawPage(state.mode, state.day); save(); othersSoon();
+  }
+  function showCur(){ PAGES.forEach(function(m){ PG[m].sc.classList.toggle('cur', m === state.mode); }); }
+  /* everything outside the pages: tabs, total time and play button */
+  function renderHead(B){
+    var d = state.day, P = DAYS[d], M = MODES[P.mode], total = B.total;
     document.getElementById('modeName').textContent = M.label;
     [].forEach.call(document.querySelectorAll('[data-mtog]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mtog') === state.mode)); });
-    btnPlay.hidden = !isY(P.mode) || btnPlay.getAttribute('data-nospeech') === '1';
+    var off = !isY(P.mode) || btnPlay.getAttribute('data-nospeech') === '1'; btnPlay.classList.toggle('off', off);
     if(G.on && G.q.length && G.planIdx !== undefined && G.planIdx !== d) stopGuide();
     document.getElementById('lenBtn').textContent = fmt(total) + 'm'; lenBtnEl.setAttribute('aria-label', 'Total time ' + total + ' minutes, change');
-    btnPlay.disabled = !B.rows.length;
+    btnPlay.disabled = off || !B.rows.length;
     renderTotal(B);
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
-    REDRAWN = false; renderPage(d, P, B); if(REDRAWN) fitRows(planEl);
-    renderDone(document.getElementById('donebox'));
-    save();
-    warmSoon();
   }
+  function dayOf(m){ return m === 'gym' ? gymNext() : state.last[m]; }
+  /* draw one page. Works for pages that are off screen too: the mode is borrowed for the moment it takes. */
+  function drawPage(m, d){
+    var keep = [state.mode, state.day, planEl], cur = m === state.mode;
+    state.mode = m; state.day = d; planEl = PG[m].plan;
+    try{
+      var B = build(d); REDRAWN = false;
+      if(planEl.getAttribute('data-plan') !== String(d)) initSections(d);
+      if(cur) renderHead(B);
+      renderPage(d, DAYS[d], B); renderDone(PG[m].done);
+      if(REDRAWN){ fitRows(planEl); if(!cur) [].slice.call(planEl.querySelectorAll('img[loading]'), 0, 12).forEach(function(im){ im.removeAttribute('loading'); }); }
+    } finally { state.mode = keep[0]; state.day = keep[1]; planEl = keep[2]; }
+  }
+  var OTHERS = 0;
+  function othersSoon(){ clearTimeout(OTHERS); OTHERS = setTimeout(function(){ if(pagerEl.classList.contains('moving')){ othersSoon(); return; } PAGES.forEach(function(m){ if(m !== state.mode) drawPage(m, dayOf(m)); }); }, 260); }
   /* draws the sections of one page into planEl */
   var REDRAWN = false;
   function renderPage(d, P, B){
@@ -1903,7 +1923,7 @@ html:has(body.playing){overflow:hidden}
     el.innerHTML = '<button class="donebtn" type="button" data-done="1" aria-pressed="' + on + '">' + CK + '<span>' + (on ? 'Completed today' : 'Mark ' + (P.mode === 'gym' ? 'workout' : esc(P.title.toLowerCase())) + ' as completed') + '</span></button>' +
       (state.done.length ? '<div class="dhist"><div class="dhead"><span>Completed</span><span>' + nWeek + ' this week</span></div>' + hist + '</div>' : '');
   }
-  document.getElementById('donebox').addEventListener('click', function(e){
+  pagerEl.addEventListener('click', function(e){
     if(e.target.closest('[data-undo]')){ state.done.pop(); gymSync(); save(); render(); return; }
     if(!e.target.closest('[data-done]')) return;
     var d = state.day, i = doneToday(d);
@@ -1923,8 +1943,8 @@ html:has(body.playing){overflow:hidden}
     rs.forEach(function(r, i){ r.style.setProperty('--rh', H + 'px'); if(!wide) r.style.setProperty('--cl', 1 + Math.floor((H - hs[i] + .5) / lh)); });
     open.forEach(function(r){ r.classList.add('open'); });
   }
-  if(window.ResizeObserver){ var fitW = 0; new ResizeObserver(function(){ var w = pageEl.clientWidth; if(w === fitW) return; fitW = w; fitRows(planEl); }).observe(document.querySelector('#scroll .inner')); }
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitRows(planEl); });
+  function fitAll(){ PAGES.forEach(function(m){ fitRows(PG[m].plan); }); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   function fitPics(){
     var rs = [].slice.call(document.querySelectorAll('.r:not(.th)'));
     rs.forEach(function(r){ r.style.removeProperty('--pw'); });
@@ -2194,7 +2214,7 @@ html:has(body.playing){overflow:hidden}
     var zb = e.target.closest('[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
-    if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); fitRows(planEl); return; }
+    if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); fitAll(); return; }
     var tb = e.target.closest('[data-ptab]');
     if(tb){ popTab = tb.getAttribute('data-ptab'); renderPop(); return; }
     var one = e.target.closest('[data-eq]');
@@ -2278,7 +2298,7 @@ html:has(body.playing){overflow:hidden}
     closeZoom();
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zoomEl.classList.contains('on')){ if(G.on) G.zoom = false; closeZoom(); } });
-  planEl.addEventListener('keydown', function(e){
+  pagerEl.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ') return;
     var pc = e.target.closest('.pic'); if(pc && e.target === pc){ e.preventDefault(); openZoom(pc); }
   });
@@ -2579,103 +2599,34 @@ html:has(body.playing){overflow:hidden}
   }
   function openMenu(){ closeEq(); closeLib(); menu.innerHTML = menuHtml(); menu.classList.add('on'); popscrim.classList.add('on'); modeBtn.setAttribute('aria-expanded', 'true'); placeMenu(); }
   function closeMenu(){ menu.classList.remove('on'); modeBtn.setAttribute('aria-expanded', 'false'); if(!pop.classList.contains('on') && !libEl.classList.contains('on')) popscrim.classList.remove('on'); }
-  document.querySelector('.mtog').addEventListener('click', function(e){
-    var b = e.target.closest('[data-mtog]'); if(!b) return;
-    var m = b.getAttribute('data-mtog');
+  /* Switching pages is plain sideways scrolling. The tab highlight follows the scroll position, the header changes over halfway, and any real work waits until the page has come to rest. */
+  var mtogEl = document.querySelector('.mtog'), PW = 0, RESTT = 0;
+  function setMode(m){
     if(m === state.mode) return;
-    var dir = PAGES.indexOf(m) > PAGES.indexOf(state.mode) ? 1 : -1, x = SWX; SWX = 0;
-    if(x === 0) dropLayer();
-    var next = LAYER && LAYER.m === m ? LAYER : makePage(m), old = document.createElement('div'), oldTop = scrollEl.scrollTop, box = document.getElementById('donebox');
-    /* the finished page moves in as it is, and the page you leave moves to the layer, so nothing is redrawn while they slide */
-    old.className = 'inner'; var oldPlan = document.createElement('div'); while(planEl.firstChild) oldPlan.appendChild(planEl.firstChild);
-    old.appendChild(oldPlan); old.appendChild(box.cloneNode(true)); old.lastChild.removeAttribute('id');
-    while(next.plan.firstChild) planEl.appendChild(next.plan.firstChild);
-    planEl.setAttribute('data-plan', next.plan.getAttribute('data-plan'));
-    POS[state.mode] = oldTop;
-    state.last[state.mode] = state.day; state.mode = m; state.day = state.last[m]; gymSync(); render();
-    fitRows(planEl); scrollEl.scrollTop = POS[m] || 0;
-    slidePages(old, oldTop, dir, x);
-  });
-  /* Swipe between Gym, Yoga and Neck. The real next page sits beside this one and both follow the finger. Each page keeps its own scroll position. */
-  var PAGES = ['gym','yoga','neck'], POS = {}, scrollEl = document.getElementById('scroll'), pageEl = scrollEl.querySelector('.inner'), SW = null, SWX = 0, LAYER = null, MOVING = null, EASE = 'cubic-bezier(.32,.72,0,1)';
-  function calmMotion(){ return !pageEl.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  /* draw another mode's page off screen, without touching what is shown */
-  function makePage(m){
-    var keep = [state.mode, state.day, planEl], plan = document.createElement('div'), inner = document.createElement('div'), done = document.createElement('div');
-    inner.className = 'inner'; done.className = 'donebox';
-    try{
-      state.mode = m; state.day = m === 'gym' ? gymNext() : state.last[m]; planEl = plan;
-      initSections(state.day); renderPage(state.day, DAYS[state.day], build(state.day)); renderDone(done);
-    } finally { state.mode = keep[0]; state.day = keep[1]; planEl = keep[2]; }
-    [].forEach.call(plan.querySelectorAll('img[loading]'), function(im){ im.removeAttribute('loading'); });
-    inner.appendChild(plan); inner.appendChild(done);
-    return {m:m, plan:plan, inner:inner};
+    state.last[state.mode] = state.day; state.mode = m; state.day = dayOf(m); state.last[m] = state.day;
+    planEl = PG[m].plan; renderHead(build(state.day));
   }
-  function showLayer(inner, top){
-    var el = document.createElement('div'); el.className = 'pagelayer'; el.setAttribute('aria-hidden', 'true');
-    el.style.width = scrollEl.clientWidth + 'px'; inner.style.marginTop = -top + 'px'; el.appendChild(inner);
-    scrollEl.parentNode.insertBefore(el, scrollEl.nextSibling); return el;
+  function rest(){ clearTimeout(RESTT); RESTT = 0; pagerEl.classList.remove('moving'); render(); }
+  function follow(){
+    var W = pagerEl.clientWidth; if(!W || W !== PW) return;
+    var p = Math.max(0, Math.min(PAGES.length - 1, pagerEl.scrollLeft / W));
+    mtogEl.style.setProperty('--pp', p.toFixed(4)); setMode(PAGES[Math.round(p)]);
   }
-  function dropLayer(){
-    if(MOVING){ MOVING.forEach(function(a){ a.onfinish = null; a.cancel(); }); MOVING = null; }
-    [].forEach.call(document.querySelectorAll('.pagelayer'), function(e){ e.remove(); });
-    LAYER = null; pageEl.style.transform = '';
-  }
-  function at(x){ return 'translate3d(' + x + 'px,0,0)'; }
-  function run(el, from, to, ms){ return el.animate([{transform:at(from)}, {transform:at(to)}], {duration:ms, easing:EASE, fill:'both'}); }
-  /* the new page is already in place: slide it in from the side while the old one leaves */
-  function slidePages(old, oldTop, dir, x){
-    dropLayer(); if(calmMotion()) return;
-    var W = scrollEl.clientWidth, el = showLayer(old, oldTop), ms = Math.round(240 + 160 * (1 - Math.abs(x) / W));
-    MOVING = [run(pageEl, x + dir * W, 0, ms), run(el, x, -dir * W, ms)];
-    MOVING[0].onfinish = dropLayer;
-  }
-  function pageBack(x){
-    var l = LAYER; if(calmMotion()){ dropLayer(); return; }
-    var W = scrollEl.clientWidth; pageEl.style.transform = '';
-    MOVING = [run(pageEl, x, 0, 300)]; if(l && l.el) MOVING.push(run(l.el, x + l.dir * W, l.dir * W, 300));
-    MOVING[0].onfinish = dropLayer;
-  }
-  /* fetch the neighbours' first photos ahead of time, so they are there on the first swipe */
-  var WARM = 0;
-  function warmSoon(){ clearTimeout(WARM); WARM = setTimeout(function(){
-    if(SW || MOVING || G.on) return;
-    var i = PAGES.indexOf(state.mode);
-    [i + 1, i - 1].forEach(function(j){ if(!PAGES[j]) return; [].slice.call(makePage(PAGES[j]).plan.querySelectorAll('.pic img'), 0, 10).forEach(function(im){ (new Image()).src = im.src; }); });
-  }, 700); }
-  scrollEl.addEventListener('touchstart', function(e){
-    SW = null; if(MOVING) dropLayer(); if(e.touches.length !== 1 || e.target.closest('input,.secpanel')) return;
-    var t = e.touches[0]; if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return; /* leave the edges to the browser's own back swipe */
-    SW = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, on:false};
+  pagerEl.addEventListener('scroll', function(e){
+    if(e.target !== pagerEl) return;
+    if(pagerEl.clientWidth === PW) pagerEl.classList.add('moving');
+    follow(); clearTimeout(RESTT); RESTT = setTimeout(rest, 140);
   }, {passive:true});
-  scrollEl.addEventListener('touchmove', function(e){
-    if(!SW) return;
-    if(e.touches.length !== 1){ if(SW.on) pageBack(SW.dx); SW = null; return; }
-    var t = e.touches[0], dx = t.clientX - SW.x, dy = t.clientY - SW.y;
-    if(!SW.on){
-      if(Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ SW = null; return; }
-      if(Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      SW.on = true; SW.x = t.clientX; dx = 0; SW.pages = {};
-    }
-    if(e.cancelable) e.preventDefault();
-    var i = PAGES.indexOf(state.mode), end = (dx < 0 && i === PAGES.length - 1) || (dx > 0 && i === 0);
-    SW.end = end; SW.dx = end ? dx * .22 : dx;
-    var dir = dx < 0 ? 1 : -1;
-    if(!end && dx && (!LAYER || LAYER.dir !== dir)){
-      if(LAYER) LAYER.el.remove();
-      LAYER = SW.pages[dir] || (SW.pages[dir] = makePage(PAGES[i + dir])); LAYER.dir = dir; LAYER.el = showLayer(LAYER.inner, POS[LAYER.m] || 0); fitRows(LAYER.plan);
-    }
-    pageEl.style.transform = at(SW.dx);
-    if(LAYER) LAYER.el.style.transform = at(SW.dx + LAYER.dir * scrollEl.clientWidth);
-  }, {passive:false});
-  function swipeEnd(e){
-    var w = SW; SW = null; if(!w || !w.on) return;
-    var W = window.innerWidth, fast = Math.abs(w.dx) > 40 && Math.abs(w.dx) / Math.max(1, Date.now() - w.at) > .35, d = w.dx < 0 ? 1 : -1;
-    if(e.type === 'touchcancel' || w.end || !(fast || Math.abs(w.dx) > W * .28)){ pageBack(w.dx); return; }
-    var btn = document.querySelector('.mtog [data-mtog="' + PAGES[PAGES.indexOf(state.mode) + d] + '"]');
-    SWX = w.dx; btn.click(); SWX = 0;
+  /* keep the right page in view when the screen turns or the view size changes */
+  function settle(){
+    var W = pagerEl.clientWidth; if(!W || W === PW) return; PW = W;
+    pagerEl.scrollLeft = PAGES.indexOf(state.mode) * W; mtogEl.style.setProperty('--pp', PAGES.indexOf(state.mode)); fitAll();
   }
-  scrollEl.addEventListener('touchend', swipeEnd); scrollEl.addEventListener('touchcancel', swipeEnd);
+  if(window.ResizeObserver) new ResizeObserver(settle).observe(pagerEl); else window.addEventListener('resize', settle);
+  mtogEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-mtog]'); if(!b) return;
+    pagerEl.scrollTo({left:PAGES.indexOf(b.getAttribute('data-mtog')) * pagerEl.clientWidth, behavior:window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
   popscrim.addEventListener('click', closeMenu);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('on')) closeMenu(); });
   window.addEventListener('resize', function(){ if(menu.classList.contains('on')) placeMenu(); });
@@ -2686,11 +2637,11 @@ html:has(body.playing){overflow:hidden}
     closeMenu();
   });
 
-  planEl.addEventListener('input', function(e){
+  pagerEl.addEventListener('input', function(e){
     var rgEl = e.target.closest('[data-rg]'); if(!rgEl) return;
     MIX = null; state.sec[state.day][rgEl.getAttribute('data-rg')] = +rgEl.value; render();
   });
-  planEl.addEventListener('click', function(e){
+  pagerEl.addEventListener('click', function(e){
     var d = state.day;
     var pcz = e.target.closest('.pic');
     if(pcz && !e.target.closest('.play')){ openZoom(pcz); return; }
@@ -2770,7 +2721,7 @@ html:has(body.playing){overflow:hidden}
       if(!on) card.classList.remove('open');
     };
   }
-  planEl.addEventListener('keydown', function(e){
+  pagerEl.addEventListener('keydown', function(e){
     if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-open]')){ e.preventDefault(); toggleCard(e.target); }
   });
 
