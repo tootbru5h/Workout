@@ -310,12 +310,7 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .hdr{position:absolute;top:0;left:0;right:0;z-index:6;padding-bottom:8px;pointer-events:none;background:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
 .hdr>*{pointer-events:auto}
 .hdr .bar{max-height:64px;overflow:hidden;transition:max-height .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1),margin-top .3s cubic-bezier(.2,.8,.2,1)}
-.hdr.tabs-hidden{transform:translateY(-110%);opacity:0}
 /* Edge blur lives outside .hdr so the header's own fade/slide does not delay it */
-.edge{position:absolute;left:0;right:0;top:0;height:calc(var(--hh,60px) + 30px);z-index:5;pointer-events:none;opacity:0;transition:opacity .12s ease;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,0));-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
-.edge.on{opacity:1}
-.hdr.tabs-hidden>*{pointer-events:none}
-.scroll{position:absolute;inset:0;margin-top:0;padding-top:var(--hh,120px)}
 @media (prefers-reduced-motion:reduce){.hdr{transition:none}}
 /* Larger tap targets for the controls outside the cards */
 .top .acts .sbtn,.sec .sacts .sbtn{width:38px;height:38px;border-radius:11px}
@@ -515,8 +510,6 @@ html,body{background:#000!important}
 .dhead{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);padding:0 4px 8px}
 .drow{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}
 .undob{margin-left:10px;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:var(--ink-2);background:var(--gfill);box-shadow:var(--gedge);cursor:pointer}
-.dayl{padding:4px 2px 12px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px}
-.dayl[hidden]{display:none}
 .zbtn{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .zbtn svg{color:var(--ink-3)}
 section>.sec,section>.sec:first-of-type{height:auto;min-height:40px;margin-top:34px;margin-bottom:12px;padding-left:20px}
@@ -538,12 +531,35 @@ section>.sec:has(.sm:empty) h2{align-self:center}
 section>.sec:has(.sm:empty) .sacts{align-self:center}
 section>.sec,section>.sec:first-of-type{margin-top:60px!important;margin-bottom:12px!important}
 section:first-of-type>.sec{margin-top:24px!important}
-.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;z-index:30;background:rgba(40,40,40,.65);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--gedge),0 8px 24px rgba(0,0,0,.4);border-radius:50%!important}
-.fab{background:linear-gradient(155deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 42%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.2) 100%),rgba(60,60,64,.42)!important;-webkit-backdrop-filter:blur(26px) saturate(220%) brightness(1.25)!important;backdrop-filter:blur(26px) saturate(220%) brightness(1.25)!important;border:0!important;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 1px rgba(255,255,255,.18),inset 1.5px 0 1px rgba(255,255,255,.22),inset -1.5px 0 1px rgba(255,255,255,.12),inset 0 0 14px rgba(255,255,255,.14),0 0 0 .5px rgba(255,255,255,.28),0 10px 28px rgba(0,0,0,.55)!important;transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .15s}
-.fab:hover{filter:brightness(1.18)}
-.fab:active{transform:scale(.92)}
-.fab svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .playing .fab{display:none}
+
+/* ---- Notes styling: same dark glass, floating header and footer, edge blur, collapsing title ---- */
+:root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#000}
+.top .mtog,.chip:not([aria-pressed="true"]){background:var(--gfill);box-shadow:var(--gedge)}
+.top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.fab{-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%)}
+.top .addb[aria-expanded="true"]{background:var(--gact);color:var(--ink)}
+.sheet{--et:60px;--eb:0px}
+.hdr,.ltitle,.lfoot{z-index:3}
+.hdr>.top{pointer-events:none}
+.top .mtog,.top button{pointer-events:auto}
+.scroll{position:absolute;inset:0;z-index:0;margin:0;padding-top:var(--et);padding-bottom:max(calc(var(--eb) + 12px),calc(env(safe-area-inset-bottom,0px) + 28px))!important}
+.sheet::before,.sheet::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.sheet::before{--t:var(--eh,var(--et));top:0;height:calc(var(--t) + 26px);transition:height .26s cubic-bezier(.2,.8,.2,1);background:linear-gradient(to bottom,var(--edge) 0,var(--edge) calc(var(--t) - 16px),color-mix(in srgb,var(--edge) 60%,transparent) calc(var(--t) + 2px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--t) - 14px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--t) - 14px),transparent 100%)}
+.sheet::after{bottom:0;height:calc(var(--eb) + 30px);background:linear-gradient(to top,color-mix(in srgb,var(--edge) 88%,transparent) 0,color-mix(in srgb,var(--edge) 88%,transparent) calc(var(--eb) - 14px),color-mix(in srgb,var(--edge) 50%,transparent) calc(var(--eb) + 4px),transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0,#000 calc(var(--eb) - 14px),transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 calc(var(--eb) - 14px),transparent 100%)}
+.sheet.nofoot::after{display:none}
+.ltitle{position:absolute;left:0;right:0;top:var(--hb,60px);display:flex;align-items:baseline;gap:10px;padding:6px 20px 8px max(20px,env(safe-area-inset-left,0px));pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+.ltitle h1{margin:0;font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.4px;white-space:nowrap}
+.ltitle span{font-size:13px;color:var(--ink-2)}
+.ltitle.off{opacity:0;transform:translateY(-12px)}
+.lfoot{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
+.fab{width:56px;height:56px;border-radius:50%!important;background:var(--gfill);box-shadow:var(--gedge);color:var(--ink);pointer-events:auto}
+.fab svg{width:22px;height:22px}
+.playing .fab{visibility:hidden}
+#pop .phead,.libhead{background:none;border:0}
+#pop .phead::before,.libhead::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);background:linear-gradient(to bottom,var(--edge) 0,var(--edge) calc(100% - 42px),color-mix(in srgb,var(--edge) 60%,transparent) calc(100% - 24px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%)}
+@media (max-width:600px){.ltitle h1{font-size:26px}}
+@media (min-width:641px){.app{padding-top:0;padding-bottom:0}.sheet{border-radius:0}.hdr>.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){.ltitle,.sheet::before{transition:none}}
 
 /* play mode: full-bleed picture, controls on tap */
 html:has(body.playing){overflow:hidden}
@@ -622,7 +638,6 @@ html:has(body.playing){overflow:hidden}
 <body>
 <div class="app">
   <main class="sheet">
-    <div class="edge" id="edge"></div>
     <div class="hdr" id="hdr">
     <header class="top">
       <div class="ttl">
@@ -644,18 +659,18 @@ html:has(body.playing){overflow:hidden}
       <div class="ticks" id="ticks"></div>
     </div>
     </div>
+    <div class="ltitle" id="ltitle"><h1 id="ltName"></h1><span id="ltSub"></span></div>
     <div class="scroll" id="scroll">
       <div class="inner">
-        <div class="dayl" id="dayl"></div>
         
         <div id="plan"></div>
         <div class="donebox" id="donebox"></div>
       </div>
     </div>
+    <div class="lfoot" id="lfoot"><button class="sbtn fab" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button></div>
   </main>
 </div>
 
-<button class="sbtn fab" id="btnPlay" type="button" aria-label="Start voice guide" title="Start voice guide" hidden></button>
 <div class="pm" id="player" role="dialog" aria-modal="true" aria-label="Play mode">
   <div class="pmstage" id="pmStage"></div>
   <div class="pmshade"></div>
@@ -1634,7 +1649,7 @@ html:has(body.playing){overflow:hidden}
     }
     document.getElementById('ticks').innerHTML = tk;
     document.getElementById('meta').textContent = (P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub + ' \u00b7 ' : '') + fmt(total) + ' min planned';
-    var dl = document.getElementById('dayl'); dl.textContent = P.mode === 'gym' ? P.title + ' \u00b7 ' + P.sub : ''; dl.hidden = P.mode !== 'gym';
+    document.getElementById('ltName').textContent = P.title; document.getElementById('ltSub').textContent = P.sub;
 
     P.secs.forEach(function(sc){
       var k = sc.k, sec = document.getElementById('sec-' + k);
@@ -2564,18 +2579,29 @@ html:has(body.playing){overflow:hidden}
   window.addEventListener('blur', release);
 })();
 
-  /* Header floats over the list. Day tabs slide away on scroll down and return on scroll up. */
+  /* Header, title and footer float over the list. Measure them and hand the result to CSS as --et and --eb. */
   (function(){
-    var hdr = document.getElementById('hdr'), edge = document.getElementById('edge'), sc = document.getElementById('scroll'), last = 0;
-    function measure(){ if(!hdr.classList.contains('tabs-hidden')) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'); }
+    var q = function(i){ return document.getElementById(i); };
+    var hdr = q('hdr'), lt = q('ltitle'), ft = q('lfoot'), sc = q('scroll'), pane = hdr.parentNode, off = false;
+    function eh(){ if(off) pane.style.setProperty('--eh', (hdr.offsetTop + hdr.offsetHeight + 6) + 'px'); else pane.style.removeProperty('--eh'); }
+    function measure(){
+      pane.style.setProperty('--hb', (hdr.offsetTop + hdr.offsetHeight) + 'px');
+      pane.style.setProperty('--et', Math.max(hdr.offsetTop + hdr.offsetHeight, lt.offsetTop + lt.offsetHeight) + 'px');
+      pane.style.setProperty('--eb', (ft.offsetHeight ? Math.max(0, pane.clientHeight - ft.offsetTop) : 0) + 'px');
+      pane.classList.toggle('nofoot', !ft.offsetHeight);
+      eh();
+    }
+    /* phone: the title leaves after 8px and only returns at the very top, so it never flickers */
+    function upd(){
+      var y = sc.scrollTop, want = off;
+      if(window.innerWidth > 600) want = false; else if(y > 8) want = true; else if(y <= 1) want = false;
+      if(want !== off){ off = want; lt.classList.toggle('off', off); eh(); }
+    }
     measure();
-    if(window.ResizeObserver) new ResizeObserver(measure).observe(hdr); else window.addEventListener('resize', measure);
-    sc.addEventListener('scroll', function(){
-      var y = sc.scrollTop;
-      hdr.classList.remove('tabs-hidden');
-      edge.classList.toggle('on', y >= 8);
-      last = y;
-    }, {passive:true});
+    if(window.ResizeObserver){ var ro = new ResizeObserver(measure); [pane, hdr, lt, ft].forEach(function(e){ ro.observe(e); }); }
+    window.addEventListener('resize', function(){ measure(); upd(); }); window.addEventListener('load', measure);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    sc.addEventListener('scroll', upd, {passive:true});
   })();
 </script>
 <script src="js/lg.js"></script>
