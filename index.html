@@ -580,7 +580,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .sg{margin:0 0 20px}
 .sg h3{margin:0 0 8px 16px;font-size:13px;font-weight:600;color:#9d9da3}
 .scard{background:#1c1c1e;border-radius:20px;overflow:hidden}
-.srow{position:relative;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 16px;border:0;background:none;color:#f2f2f4;font:inherit;font-size:15px;text-align:left}
+.srow{position:relative;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:0 16px;border:0;background:none;color:#f2f2f4;font:inherit;font-size:15px;text-align:left}
 button.srow{cursor:pointer}
 .srow+.srow::before{content:"";position:absolute;left:16px;right:16px;top:0;height:.5px;background:rgba(255,255,255,.1)}
 @media (hover:hover){button.srow:hover{background:rgba(255,255,255,.07)}}
@@ -594,16 +594,15 @@ button.srow{cursor:pointer}
 .tgl::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
 .srow[aria-pressed="true"] .tgl{background:#30d158}
 .srow[aria-pressed="true"] .tgl::after{transform:translateX(14px)}
-.srow:has(.seg,.sbtn){padding-right:6px}
+.srow:has(.seg,.sbtn){padding-right:10px}
 .seg{display:flex;align-items:center;gap:3px;height:40px;padding:3px;box-sizing:border-box;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
 .seg button{flex:1;height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.8);font:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--gact);color:#f2f2f4}
 .seg button{font-size:14px}
 /* inside a card: equal halves and the full glass rim, same as the wide switch on black */
 .srow .seg{flex:none;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24)}
-.segwrap{display:block;margin:0 0 20px}
-/* no bar and no visible title: only the floating glass buttons, which carry their own blur */
-.sthead h2,.libtop h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* no bar: the glass buttons float and stay, the title is part of the page and scrolls away with it */
+.sctitle{position:absolute;left:64px;right:64px;top:env(safe-area-inset-top,0px);height:var(--bar);margin:0;display:grid;place-items:center;text-align:center;font-size:17px;font-weight:600;color:#f2f2f4;pointer-events:none}
 .sthead .sbtn,.libtop .sbtn,.libtop .addb,.libhead .chip:not([aria-pressed="true"]){background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
 .libhead,.libtop{pointer-events:none}
 .libtop .sbtn,.libtop .addb,.libhead .chips{pointer-events:auto}
@@ -612,7 +611,7 @@ button.srow{cursor:pointer}
 .srow .zctl,.srow .seg{width:144px;box-sizing:border-box;flex:none}
 .srow .zctl{justify-content:space-between}
 /* history */
-#lib>.hist{padding-top:22px}
+#lib>.hist,#lib>.setp{padding-top:22px}
 .hist h3{display:flex;justify-content:space-between;margin:24px 16px 8px;font-size:13px;font-weight:600;color:#9d9da3}
 .hist h3:first-child{margin-top:0}
 .hist h3 span{font-weight:400}
@@ -822,7 +821,7 @@ html:has(body.playing){overflow:hidden}
       </div>
       <div class="acts">
         <button class="addb" id="lenOut" type="button" aria-expanded="false" aria-controls="lenPanel" aria-label="Change total time"><svg class="clk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span id="lenBtn">75m</span></button>
-        <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises by equipment" title="Exercises by equipment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
+        <button class="sbtn" id="btnLib" type="button" hidden aria-expanded="false" aria-label="Exercises" title="Exercises"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></button>
         <button class="sbtn" id="btnEq" type="button" aria-expanded="false" aria-label="Settings" title="Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
     </header>
@@ -888,7 +887,7 @@ html:has(body.playing){overflow:hidden}
 </script>
 <div class="popscrim" id="popscrim"></div>
 <div class="pop" id="pop" role="dialog" aria-label="Settings"></div>
-<div class="pop" id="lib" role="dialog" aria-label="Exercises by equipment"></div>
+<div class="pop" id="lib" role="dialog" aria-label="Exercises"></div>
 <div class="pop" id="menu" role="dialog" aria-label="Workout type"></div>
 <script>
 (function(){
@@ -2011,45 +2010,50 @@ html:has(body.playing){overflow:hidden}
   /* equipment dropdown */
   var eqBtn = document.getElementById('btnEq'), pop = document.getElementById('pop'), popscrim = document.getElementById('popscrim');
   var CHECK = '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-  var popTab = 'eq';
   function fbList(v){
     return Object.keys(state.fb).filter(function(n){ return state.fb[n] === v; }).sort(function(a, b){ return a.localeCompare(b); });
   }
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.5';
+  var APP_VERSION = '1.1.6';
   function popHtml(){
-    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button><h2>Settings</h2></div><div class="stbody"><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
+    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
   function segHtml(attr, label, opts, cur){
     return '<div class="seg" role="group" aria-label="' + label + '">' + opts.map(function(o){ return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>';
   }
   function groupHtml(label, rows){ return '<section class="sg">' + (label ? '<h3>' + label + '</h3>' : '') + '<div class="scard">' + rows + '</div></section>'; }
   function popInner(){
-    var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises by equipment</span>' + CHEV + '</button>' +
+    var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises</span>' + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="eq"><span class="sl">Equipment</span>' + CHEV + '</button>' +
       '<button class="srow" type="button" data-openlib="hist"><span class="sl">History</span><span class="sv">' + (state.done.length || '') + '</span>' + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="fb"><span class="sl">Feedback</span>' + CHEV + '</button>' +
       '<div class="srow"><span class="sl">View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
       '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Row'],['regular','Card']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
-    h += '<nav class="segwrap" aria-label="Panel">' + segHtml('data-ptab', 'Panel', [['eq','Equipment'],['fb','Feedback']], popTab) + '</nav>';
-    if(popTab === 'eq'){
-      var gs = [];
-      EQ.forEach(function(e){
-        var gr = gs.filter(function(x){ return x.g === e.g; })[0]; if(!gr) gs.push(gr = {g:e.g, h:''});
-        var isMat = e.k === 'mat';
-        gr.h += '<button class="srow" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : eqOn(e.k)) + '">' + (eqThumb(e.k) || '<span class="eqimg"></span>') + '<span class="sl">' + (isMat ? 'Mat for ' + (isY(DAYS[state.day].mode) ? 'yoga' : 'gym') : e.n) + '</span><span class="tgl"></span></button>';
-      });
-      return h + gs.map(function(x){ return groupHtml(x.g, x.h); }).join('');
-    }
+    return h;
+  }
+  function pageTop(t){ return '<h2 class="sctitle">' + t + '</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button></div></div>'; }
+  function eqHtml(){
+    var gs = [];
+    EQ.forEach(function(e){
+      var gr = gs.filter(function(x){ return x.g === e.g; })[0]; if(!gr) gs.push(gr = {g:e.g, h:''});
+      var isMat = e.k === 'mat';
+      gr.h += '<button class="srow" type="button" data-eq="' + e.k + '" aria-pressed="' + (isMat ? matOn() : eqOn(e.k)) + '">' + (eqThumb(e.k) || '<span class="eqimg"></span>') + '<span class="sl">' + (isMat ? 'Mat for ' + (isY(DAYS[state.day].mode) ? 'yoga' : 'gym') : e.n) + '</span><span class="tgl"></span></button>';
+    });
+    return pageTop('Equipment') + '<div class="libin setp">' + gs.map(function(x){ return groupHtml(x.g, x.h); }).join('') + '<div class="lbot"></div></div>';
+  }
+  function fbHtml(){
+    var h = pageTop('Feedback') + '<div class="libin setp">';
     [[1, 'Liked'], [-1, 'Disliked']].forEach(function(grp){
       var list = fbList(grp[0]);
       h += groupHtml(grp[1] + ' ' + list.length, list.length ? list.map(function(n, i){
         return '<div class="srow"><span class="sl">' + esc(n) + '</span><button class="sbtn" type="button" data-fbclear="' + grp[0] + ':' + i + '" aria-label="Remove feedback for ' + esc(n) + '">' + XICON + '</button></div>';
       }).join('') : '<div class="srow"><span class="sv">None</span></div>');
     });
-    return h + '<div class="stbtns">' + (CLOUD.ref ? '' : '<button class="addb wf" type="button" data-fbsync="1">Reload saved feedback</button>') + '<button class="addb wf" type="button" data-fbcopy="1">Copy feedback</button></div>';
+    return h + '<div class="stbtns">' + (CLOUD.ref ? '' : '<button class="addb wf" type="button" data-fbsync="1">Reload saved feedback</button>') + '<button class="addb wf" type="button" data-fbcopy="1">Copy feedback</button></div><div class="lbot"></div></div>';
   }
-  function renderPop(){ var b = pop.querySelector('.stbody'), top = b ? b.scrollTop : 0; pop.innerHTML = popHtml(); pop.querySelector('.stbody').scrollTop = top; }
+  function renderPop(){ var b = pop.querySelector('.stbody'), top = b ? b.scrollTop : 0; pop.innerHTML = popHtml(); pop.querySelector('.stbody').scrollTop = top; if(LIBPAGE && libEl.classList.contains('on')) renderLib(true); }
   function placeAt(el, btn){
     if(window.innerWidth <= 900){ el.style.left = ''; el.style.top = ''; return; }
     var r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
@@ -2115,7 +2119,7 @@ html:has(body.playing){overflow:hidden}
   var UPI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', DNI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var GRIP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
   function libEditHtml(mode){
-    var gs = libGroups(mode), h = '<div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-ldone="1" aria-label="Back">' + BACK + '</button><h2>Reorder filters</h2>' + (state.lord && state.lord[mode] ? '<button class="addb" type="button" data-lreset="1">Reset</button>' : '') + '</div></div><div class="libin">';
+    var gs = libGroups(mode), h = '<h2 class="sctitle">Reorder filters</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-ldone="1" aria-label="Back">' + BACK + '</button>' + (state.lord && state.lord[mode] ? '<button class="addb" type="button" data-lreset="1">Reset</button>' : '') + '</div></div><div class="libin">';
     gs.forEach(function(g, i){
       h += '<div class="ord" data-k="' + esc(g.k) + '"><span class="gi">' + libIcon(g.k, 20) + '</span><span class="on">' + esc(g.label) + '</span><span class="cnt">' + g.list.length + '</span><span class="grip" role="button" aria-label="Drag to reorder ' + esc(g.label) + '" title="Drag to reorder">' + GRIP + '</span></div>';
     });
@@ -2132,9 +2136,9 @@ html:has(body.playing){overflow:hidden}
     ks.splice(i, 1); ks.splice(j, 0, k);
     state.lord = state.lord || {}; state.lord[mode] = ks; save(); renderLib(true);
   }
-  var LIBHIST = false, HOPEN = {};
+  var LIBPAGE = '', HOPEN = {}; /* which page is open: '' exercises, hist, eq, fb */
   function histHtml(){
-    var h = '<div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button><h2>History</h2></div></div><div class="libin hist">', months = [];
+    var h = pageTop('History') + '<div class="libin hist">', months = [];
     state.done.slice().reverse().forEach(function(e){
       var k = new Date(e.t).toLocaleDateString('en-GB', {month:'long', year:'numeric'}), g = months[months.length - 1];
       if(!g || g.k !== k) months.push(g = {k:k, l:[]}); g.l.push(e);
@@ -2156,7 +2160,7 @@ html:has(body.playing){overflow:hidden}
     return h + '<div class="lbot"></div></div>';
   }
   function libHtml(){
-    if(LIBHIST) return histHtml();
+    if(LIBPAGE) return LIBPAGE === 'hist' ? histHtml() : LIBPAGE === 'eq' ? eqHtml() : fbHtml();
     var mode = libMode();
     if(LIBEDIT) return libEditHtml(mode);
     var groups = libGroups(mode), body = '', chips = '';
@@ -2174,7 +2178,7 @@ html:has(body.playing){overflow:hidden}
       chips += '<button class="chip' + (gr.avail ? '' : ' off') + '" type="button" data-lk="' + esc(slug(gr.k)) + '" aria-pressed="false">' + libIcon(gr.k) + esc(gr.label) + '</button>';
     });
     chips += '<button class="chip pen" type="button" data-ledit="1" aria-label="Reorder filters" title="Reorder filters">' + PENCIL + '</button>';
-    return '<div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button><h2>' + (mode === 'yoga' ? 'Yoga moves' : 'Exercises') + ' by ' + (mode === 'yoga' ? 'area' : 'equipment') + '</h2></div>' +
+    return '<h2 class="sctitle">' + 'Exercises</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button></div>' +
       '<div class="libin"><nav class="chips" id="chips" aria-label="Filter"><button class="chip star" type="button" data-lrec="1" aria-pressed="' + LIBREC + '" aria-label="Recommended only" title="Recommended only">' + STAR + '</button><button class="chip" type="button" data-lk="all" aria-pressed="true">All</button>' + chips + '</nav></div></div>' +
       '<div class="libin">' + body + '<div class="lbot"></div></div>';
   }
@@ -2187,8 +2191,8 @@ html:has(body.playing){overflow:hidden}
     libEl.querySelectorAll('.chip[data-lk]').forEach(function(c){ var on = c.getAttribute('data-lk') === cur; c.setAttribute('aria-pressed', String(on)); if(on) act = c; });
     if(act && chips) chips.scrollTo({left: act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2, behavior: 'smooth'});
   }
-  function openLib(hist){
-    closeMenu(); LIBEDIT = false; LIBHIST = hist === true; HOPEN = {}; document.body.classList.add('libopen');
+  function openLib(page){
+    closeMenu(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; HOPEN = {}; document.body.classList.add('libopen');
     libEl.classList.add('on'); libBtn.setAttribute('aria-expanded', 'true'); renderLib(false);
   }
   function closeLib(){ document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); }
@@ -2280,18 +2284,16 @@ html:has(body.playing){overflow:hidden}
   }
   function closeEq(){ document.body.classList.remove('setopen'); pop.classList.remove('on'); popscrim.classList.remove('on'); eqBtn.setAttribute('aria-expanded', 'false'); }
   eqBtn.addEventListener('click', function(){ if(pop.classList.contains('on')) closeEq(); else openEq(); });
-  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); var ol = e.target.closest('[data-openlib]'); if(ol) openLib(ol.getAttribute('data-openlib') === 'hist'); });
+  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); var ol = e.target.closest('[data-openlib]'); if(ol) openLib(ol.getAttribute('data-openlib')); });
   popscrim.addEventListener('click', function(){ closeEq(); closeLib(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !zoomEl.classList.contains('on')){ if(libEl.classList.contains('on')) closeLib(); else if(pop.classList.contains('on')) closeEq(); } });
-  pop.addEventListener('click', function(e){
+  function setClick(e){
     var ez = e.target.closest('[data-eqzoom]');
     if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom({slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}); return; }
     var zb = e.target.closest('[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
     if(vb){ state.view = vb.getAttribute('data-view') === 'regular' ? 'regular' : 'condensed'; applyView(); save(); renderPop(); fitPics(); fitAll(); return; }
-    var tb = e.target.closest('[data-ptab]');
-    if(tb){ popTab = tb.getAttribute('data-ptab'); renderPop(); return; }
     var one = e.target.closest('[data-eq]');
     if(one){
       var k = one.getAttribute('data-eq');
@@ -2314,7 +2316,8 @@ html:has(body.playing){overflow:hidden}
       try{ navigator.clipboard.writeText(text).then(function(){ done('Copied'); }, function(){ done('Copy not allowed'); }); }
       catch(err){ done('Copy not allowed'); }
     }
-  });
+  }
+  pop.addEventListener('click', setClick); libEl.addEventListener('click', setClick);
 
   /* enlarged photo. Shown on tap, and kept in step with the voice guide while it plays. */
   var zoomEl = document.getElementById('zoom'), Z = {info:null};
