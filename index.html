@@ -608,6 +608,36 @@ button.srow{cursor:pointer}
 .libhead,.libtop{pointer-events:none}
 .libtop .sbtn,.libtop .addb,.libhead .chips{pointer-events:auto}
 .libtop .addb{grid-column:3}
+/* controls in settings rows share one width */
+.srow .zctl,.srow .seg{width:144px;box-sizing:border-box;flex:none}
+.srow .zctl{justify-content:space-between}
+/* history */
+#lib>.hist{padding-top:22px}
+.hist h3{display:flex;justify-content:space-between;margin:24px 16px 8px;font-size:13px;font-weight:600;color:#9d9da3}
+.hist h3:first-child{margin-top:0}
+.hist h3 span{font-weight:400}
+.hcard{margin:0 0 10px;background:#1c1c1e;border-radius:20px;overflow:hidden}
+.hrow{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:66px;padding:12px 16px;border:0;background:none;color:#f2f2f4;font:inherit;text-align:left;transform:none!important}
+button.hrow{cursor:pointer}
+.hrow .gi{border-radius:50%;width:38px;height:38px;background:rgba(255,255,255,.07)}
+.hrow .gi svg{width:18px;height:18px}
+.ht{flex:1;min-width:0;display:grid;gap:2px}
+.ht b{font-size:15px;font-weight:600}
+.ht span,.hmin{font-size:13px;color:#9d9da3;font-variant-numeric:tabular-nums}
+.hmin{display:inline-flex;align-items:center;gap:5px;flex:none}
+.hmin .clk{width:13px;height:13px}
+.hrow .chev{flex:none;color:#66666c;transition:transform .38s cubic-bezier(.32,.72,0,1)}
+.hrow[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.hmore{padding:0 16px 16px}
+.hmore[hidden]{display:none}
+.hsec{padding-top:14px;border-top:.5px solid rgba(255,255,255,.1)}
+.hsec+.hsec{margin-top:14px}
+.hsh,.hmv{display:flex;justify-content:space-between;gap:16px}
+.hsh{margin-bottom:6px;font-size:13px}
+.hsh b{font-weight:600}
+.hsh span{color:#9d9da3;font-variant-numeric:tabular-nums}
+.hmv{padding:4px 0;font-size:14px;line-height:1.35}
+.hmv span:last-child{flex:none;max-width:45%;text-align:right;color:#9d9da3}
 .appver{margin:28px 0 0;text-align:center;font-size:13px;color:#9d9da3;font-variant-numeric:tabular-nums}
 .stbtns{display:grid;gap:10px}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
@@ -1488,7 +1518,7 @@ html:has(body.playing){overflow:hidden}
       if(state.mode === 'yoga') state.day = 2;
       if(sv.last) state.last = {gym:+sv.last.gym || 0, yoga:2, neck:4};
       state.planAt = +sv.planAt || Date.now();
-      state.done = Array.isArray(sv.done) ? sv.done.filter(function(x){ return x && x.t; }).slice(-100) : [];
+      state.done = Array.isArray(sv.done) ? sv.done.filter(function(x){ return x && x.t; }).slice(-200) : [];
       LOCALFRESH = false;
       if(Date.now() - state.planAt > TTL){
         state.picks = [{},{},{},{},{}]; state.sec = [{},{},{},{},{}]; state.alt = {};
@@ -1914,6 +1944,13 @@ html:has(body.playing){overflow:hidden}
   }
 
   function dayKey(t){ var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
+  /* what a completed workout consisted of: [section key, minutes, rounds, [[move, sets or reps], ...]] for every section that was not skipped */
+  function doneMoves(d){
+    var B = build(d);
+    return DAYS[d].secs.filter(function(sc){ return B.times[sc.k] > 0; }).map(function(sc){
+      return [sc.k, B.times[sc.k], B.rounds[sc.k] || 1, B.rows.filter(function(r){ return r.s.sec === sc.k; }).map(function(r){ return [r.ex.n, (r.sets ? r.sets + ' \u00d7 ' : '') + r.ex.reps]; })];
+    });
+  }
   function doneToday(d){ var k = dayKey(Date.now()); for(var i = state.done.length - 1; i >= 0; i--){ if(state.done[i].d === d && dayKey(state.done[i].t) === k) return i; } return -1; }
   function gymNext(){
     for(var i = state.done.length - 1; i >= 0; i--){ var e = state.done[i]; if(e.m === 'gym' && (e.d === 0 || e.d === 1)) return 1 - e.d; }
@@ -1937,8 +1974,8 @@ html:has(body.playing){overflow:hidden}
     if(!e.target.closest('[data-done]')) return;
     var d = state.day, i = doneToday(d);
     if(i >= 0) state.done.splice(i, 1);
-    else state.done.push({t:Date.now(), d:d, n:MODES[DAYS[d].mode].label + ' \u00b7 ' + DAYS[d].title, m:DAYS[d].mode, min:build(d).total});
-    state.done = state.done.slice(-100); gymSync(); save(); render();
+    else state.done.push({t:Date.now(), d:d, n:MODES[DAYS[d].mode].label + ' \u00b7 ' + DAYS[d].title, m:DAYS[d].mode, min:build(d).total, mv:doneMoves(d)});
+    state.done = state.done.slice(-200); gymSync(); save(); render();
   });
 
   /* One height for all row cards on a page: tall enough for the fullest title and tags, and each description gets the lines that are left. */
@@ -1981,7 +2018,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.4';
+  var APP_VERSION = '1.1.5';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button><h2>Settings</h2></div><div class="stbody"><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -1991,6 +2028,7 @@ html:has(body.playing){overflow:hidden}
   function groupHtml(label, rows){ return '<section class="sg">' + (label ? '<h3>' + label + '</h3>' : '') + '<div class="scard">' + rows + '</div></section>'; }
   function popInner(){
     var h = groupHtml('', '<button class="srow" type="button" data-openlib="1"><span class="sl">Exercises by equipment</span>' + CHEV + '</button>' +
+      '<button class="srow" type="button" data-openlib="hist"><span class="sl">History</span><span class="sv">' + (state.done.length || '') + '</span>' + CHEV + '</button>' +
       '<div class="srow"><span class="sl">View size</span><div class="zctl"><button class="sbtn" type="button" data-zoom="-" aria-label="Smaller"' + (state.zoom <= 70 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zpct" type="button" data-zoom="0" aria-label="Reset view size">' + state.zoom + '%</button><button class="sbtn" type="button" data-zoom="+" aria-label="Larger"' + (state.zoom >= 160 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>' +
       '<div class="srow"><span class="sl">Card view</span>' + segHtml('data-view', 'Card view', [['condensed','Row'],['regular','Card']], state.view === 'regular' ? 'regular' : 'condensed') + '</div>');
     h += '<nav class="segwrap" aria-label="Panel">' + segHtml('data-ptab', 'Panel', [['eq','Equipment'],['fb','Feedback']], popTab) + '</nav>';
@@ -2094,7 +2132,31 @@ html:has(body.playing){overflow:hidden}
     ks.splice(i, 1); ks.splice(j, 0, k);
     state.lord = state.lord || {}; state.lord[mode] = ks; save(); renderLib(true);
   }
+  var LIBHIST = false, HOPEN = {};
+  function histHtml(){
+    var h = '<div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button><h2>History</h2></div></div><div class="libin hist">', months = [];
+    state.done.slice().reverse().forEach(function(e){
+      var k = new Date(e.t).toLocaleDateString('en-GB', {month:'long', year:'numeric'}), g = months[months.length - 1];
+      if(!g || g.k !== k) months.push(g = {k:k, l:[]}); g.l.push(e);
+    });
+    if(!months.length) h += '<div class="scard"><div class="srow"><span class="sv">No workouts yet</span></div></div>';
+    months.forEach(function(g){
+      h += '<h3>' + esc(g.k) + '<span>' + g.l.length + (g.l.length === 1 ? ' workout' : ' workouts') + '</span></h3>';
+      g.l.forEach(function(e){
+        var x = new Date(e.t), P = DAYS[e.d], ic = document.querySelector('[data-mtog="' + e.m + '"]'), mv = Array.isArray(e.mv) && e.mv.length ? e.mv : null, on = !!HOPEN[e.t], tag = mv ? 'button' : 'div';
+        h += '<div class="hcard"><' + tag + ' class="hrow"' + (mv ? ' type="button" data-hist="' + (+e.t) + '" aria-expanded="' + on + '"' : '') + '><span class="gi">' + (ic ? ic.innerHTML : '') + '</span><span class="ht"><b>' + esc(String(e.n).replace(/^(\S+) \u00b7 (?=\1)/, '')) + '</b><span>' + esc(x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}) + ', ' + x.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})) + '</span></span>' +
+          (e.min ? '<span class="hmin">' + CLK + fmt(+e.min) + 'm</span>' : '') + (mv ? CHEV : '') + '</' + tag + '>';
+        if(mv) h += '<div class="hmore"' + (on ? '' : ' hidden') + '>' + mv.map(function(m){
+          var sc = P && P.secs.filter(function(q){ return q.k === m[0]; })[0];
+          return '<div class="hsec"><div class="hsh"><b>' + esc(sc ? sc.name : m[0]) + '</b><span>' + (m[2] > 1 ? (+m[2]) + ' rounds \u00b7 ' : '') + fmt(+m[1]) + 'm</span></div>' + m[3].map(function(q){ return '<div class="hmv"><span>' + esc(q[0]) + '</span><span>' + esc(q[1]) + '</span></div>'; }).join('') + '</div>';
+        }).join('') + '</div>';
+        h += '</div>';
+      });
+    });
+    return h + '<div class="lbot"></div></div>';
+  }
   function libHtml(){
+    if(LIBHIST) return histHtml();
     var mode = libMode();
     if(LIBEDIT) return libEditHtml(mode);
     var groups = libGroups(mode), body = '', chips = '';
@@ -2125,8 +2187,8 @@ html:has(body.playing){overflow:hidden}
     libEl.querySelectorAll('.chip[data-lk]').forEach(function(c){ var on = c.getAttribute('data-lk') === cur; c.setAttribute('aria-pressed', String(on)); if(on) act = c; });
     if(act && chips) chips.scrollTo({left: act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2, behavior: 'smooth'});
   }
-  function openLib(){
-    closeMenu(); LIBEDIT = false; document.body.classList.add('libopen');
+  function openLib(hist){
+    closeMenu(); LIBEDIT = false; LIBHIST = hist === true; HOPEN = {}; document.body.classList.add('libopen');
     libEl.classList.add('on'); libBtn.setAttribute('aria-expanded', 'true'); renderLib(false);
   }
   function closeLib(){ document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); }
@@ -2178,6 +2240,8 @@ html:has(body.playing){overflow:hidden}
   }
   libEl.addEventListener('click', function(e){
     if(e.target.closest('[data-lclose]')){ closeLib(); return; }
+    var hb = e.target.closest('[data-hist]');
+    if(hb){ var hk = hb.getAttribute('data-hist'), ho = hb.getAttribute('aria-expanded') !== 'true'; hb.setAttribute('aria-expanded', String(ho)); if(ho) HOPEN[hk] = 1; else delete HOPEN[hk]; slidePanel(hb.nextElementSibling, ho); return; }
     if(e.target.closest('[data-ledit]')){ LIBEDIT = true; renderLib(false); return; }
     if(e.target.closest('[data-ldone]')){ LIBEDIT = false; renderLib(false); return; }
     var rs = e.target.closest('[data-lreset]');
@@ -2216,7 +2280,7 @@ html:has(body.playing){overflow:hidden}
   }
   function closeEq(){ document.body.classList.remove('setopen'); pop.classList.remove('on'); popscrim.classList.remove('on'); eqBtn.setAttribute('aria-expanded', 'false'); }
   eqBtn.addEventListener('click', function(){ if(pop.classList.contains('on')) closeEq(); else openEq(); });
-  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); if(e.target.closest('[data-openlib]')) openLib(); });
+  pop.addEventListener('click', function(e){ if(e.target.closest('[data-pclose]')) closeEq(); var ol = e.target.closest('[data-openlib]'); if(ol) openLib(ol.getAttribute('data-openlib') === 'hist'); });
   popscrim.addEventListener('click', function(){ closeEq(); closeLib(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !zoomEl.classList.contains('on')){ if(libEl.classList.contains('on')) closeLib(); else if(pop.classList.contains('on')) closeEq(); } });
   pop.addEventListener('click', function(e){
@@ -2818,7 +2882,7 @@ html:has(body.playing){overflow:hidden}
         if(Array.isArray(rem.done) && rem.done.length){
           var seen = {}; state.done.forEach(function(e){ seen[e.t] = 1; });
           var add = rem.done.filter(function(e){ return e && e.t && !seen[e.t]; });
-          if(add.length){ state.done = state.done.concat(add).sort(function(a, b){ return a.t - b.t; }).slice(-100); changed = true; }
+          if(add.length){ state.done = state.done.concat(add).sort(function(a, b){ return a.t - b.t; }).slice(-200); changed = true; }
         }
         gymSync();
         CLOUD.ref = x.ref; CLOUD.last = '';
