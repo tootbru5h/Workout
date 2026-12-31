@@ -129,22 +129,8 @@ a{color:inherit}
 .play{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;text-decoration:none;transition:background-color .15s,transform .15s;z-index:1}
 .play:hover{background:rgba(0,0,0,.8);transform:scale(1.08)}
 .play svg{display:block;margin:0;transform:translateX(-4%);width:10px;height:10px}
-.zoom{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);cursor:zoom-out}
-.zoom.on{display:flex}
-.zbox{width:min(560px,100%);background:var(--bg);border-radius:16px;overflow:hidden}
-.zimg{position:relative;aspect-ratio:3/2;background:var(--field)}
-.zimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.zimg img.b{opacity:0;animation:xf 4.5s ease-in-out infinite}
-.zimg .play{right:10px;bottom:10px;width:30px;height:30px}
-.zimg .play svg{width:12px;height:12px}
-.zcap{padding:12px 14px 14px;display:grid;gap:4px}
 .zrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.zfb{display:flex;gap:6px;flex:none}
-.zfb .sbtn,.zoom .sbtn{cursor:pointer}
-.playing .zoom{padding-bottom:104px}
 .player .pt{cursor:pointer}
-.zcap b{font-size:15px;font-weight:600}
-.zcap span{font-size:13px;color:var(--ink-2);line-height:1.4}
 .hv{opacity:0;transition:opacity .15s}
 .r:hover .hv,.hv:focus-visible{opacity:1}
 .sbtn[hidden]{display:none}
@@ -277,7 +263,6 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .fbrow:hover{background:var(--card-h)}
 .ord{background:var(--card);border:0;border-radius:var(--r);margin-bottom:12px;padding:10px 12px}
 .ord.drag{background:var(--bg)}
-.zbox{border-radius:12px}
 .sec .si{display:grid;place-items:center;color:var(--ink);flex:none}
 .c-name .t .tags .rec,.tags .rec{margin:0}
 .tags{gap:4px}
@@ -387,19 +372,6 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 
 /* tablet play view: centered, scaled up */
 @media (min-width:700px){
-.zoom{padding:24px}
-.zbox{width:min(820px,100%);border-radius:20px}
-.zimg{aspect-ratio:auto;height:min(44vh,470px)}
-.zimg .play{width:44px;height:44px;right:14px;bottom:14px}
-.zimg .play svg{width:16px;height:16px}
-.zcap{padding:22px 26px 26px;gap:10px}
-.zcap b{font-size:28px;line-height:1.15}
-.zcap span{font-size:19px;line-height:1.5}
-.zcap .zrow{gap:16px}
-.zoom .sbtn{width:52px;height:52px;border-radius:12px}
-.zoom .sbtn svg{width:24px;height:24px}
-.zfb{gap:12px}
-.playing .zoom{padding-bottom:150px}
 .player{width:min(820px,calc(100% - 48px));bottom:20px;padding:16px 20px 18px;border-radius:20px}
 .player .pr{gap:18px}
 .player .pl{font-size:15px}
@@ -410,19 +382,7 @@ html.btn-hold, html.btn-hold *{ -webkit-user-select:none!important; user-select:
 .player .sbtn svg{width:24px;height:24px}
 .player .bar2{height:5px;margin-top:14px}
 }
-.zintro{text-align:left}
-.zintro .zcap{padding:28px 26px 30px;gap:10px}
-.zintro .zcap b{font-size:26px}
-.zintro .zcap em{font-style:normal;font-size:16px;color:var(--ink-2)}
-.zintro .zcap span{font-size:16px;margin-top:6px}
-.ztip{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--card);font-size:14px;line-height:1.45;color:var(--ink)}
-.ztip[hidden]{display:none}
 @media (min-width:700px){
-.zintro .zcap{padding:44px 44px 48px;gap:14px}
-.zintro .zcap b{font-size:44px}
-.zintro .zcap em{font-size:24px}
-.zintro .zcap span{font-size:22px;line-height:1.55}
-.ztip{font-size:19px;padding:14px 16px;border-radius:14px}
 }
 
 /* Notes dark buttons as they actually look: flat soft gray, one hairline, no blur, no shadow */
@@ -481,14 +441,6 @@ html,body{background:#000!important}
 .sec{margin-top:16px!important;margin-bottom:10px!important}
 
 /* fullscreen photo viewer: truly full screen, photo fitted (never stretched) */
-.zoom,.zoom.on{padding:0!important;background:#000}
-.zoom .zbox{width:100%!important;max-width:none!important;height:100%;border-radius:0!important;display:flex;flex-direction:column;background:#000}
-.zoom .zimg{flex:1 1 auto;min-height:0;aspect-ratio:auto!important;height:auto!important;background:#000}
-.zoom .zimg img{object-fit:contain!important}
-.zoom .zcap{flex:none;background:var(--bg);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.zoom .zbox.zintro{justify-content:center;align-items:flex-start;background:var(--bg)}
-.zoom .zbox.zintro .zcap{padding-bottom:30px}
-.playing .zoom{padding-bottom:104px!important}
 @media (min-width:700px){.playing .zoom{padding-bottom:150px!important}}
 
 /* completed workout */
@@ -531,7 +483,6 @@ section:first-of-type>.sec{margin-top:24px!important}
 .top .mtog,.top .sbtn,.top .addb,.lfoot .fab{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62)}
 .top .mtog svg,.top .sbtn svg,.fab svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 .pic .play{background:linear-gradient(180deg,rgba(70,70,74,.6),rgba(30,30,32,.62));box-shadow:var(--gedge)}
-.zimg .play{background:rgba(20,20,22,.14);-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(.6);backdrop-filter:blur(8px) saturate(180%) brightness(.6);box-shadow:var(--gedge)}
 .top .mtog button:not([aria-pressed="true"]){color:rgba(255,255,255,.8)}
 .top .mtog{padding:3px;gap:3px;height:40px;box-sizing:border-box}
 .top .mtog button{width:44px;height:34px}
@@ -827,6 +778,29 @@ html:has(body.playing){overflow:hidden}
 #lib .libhead .chip.star[aria-pressed="true"]{color:#fff}
 #lib .libhead .chip[aria-pressed="true"]::before{opacity:1}
 @media (hover:hover){#lib .libhead .chip:not([aria-pressed="true"]):hover{background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)),rgba(24,24,26,.88)}}
+/* enlarged photo: play mode's screen without the parts that belong to playing */
+.zm{outline:none;animation:pmin .2s ease-out;touch-action:pan-x}
+.zm .pmshade{background:linear-gradient(rgba(0,0,0,.55),transparent 24%,transparent 52%,rgba(0,0,0,.78) 82%);opacity:0;transition:opacity .22s}
+.zm.ctl .pmshade{opacity:1}
+.zm .pmshade::after{display:none}
+.zm .pmshot img:not(.bg),.zm .pmshot video{object-fit:contain}
+.zm .pmshot.next{animation:zl .24s ease-out}
+.zm .pmshot.prev{animation:zr .24s ease-out}
+.zinfo{padding:0 var(--px);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.zinfo b{display:block;font-size:22px;font-weight:600;letter-spacing:-.4px;line-height:1.2}
+.zinfo span{display:block;margin-top:4px;max-width:620px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.8)}
+.zinfo span:empty,.zm .pmstrip:empty{display:none}
+.zm .pmstrip{margin-top:14px}
+.zm .zarr{display:none}
+@media (hover:hover) and (min-width:700px){
+  .zm .zarr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.07)),rgba(20,20,22,.3);-webkit-backdrop-filter:blur(14px) brightness(.7);backdrop-filter:blur(14px) brightness(.7);box-shadow:var(--gedge)}
+  .zm .zarr svg{width:20px;height:20px}
+  .zm .zarr[data-zgo="-1"]{left:var(--px)}
+  .zm .zarr[data-zgo="1"]{right:var(--px)}
+  .zm .zarr:disabled{opacity:.3}
+}
+@media (min-width:700px){.zinfo b{font-size:28px}.zinfo span{font-size:17px}}
+@media (max-height:480px){.zinfo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}.zm .pmstrip{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -880,7 +854,7 @@ html:has(body.playing){overflow:hidden}
   </div>
   <div class="pmask" id="pmAsk" role="alertdialog" aria-label="Exit" hidden><div><b>Exit</b><p>Are you sure you want to leave your current workout?</p><button type="button" class="ok" id="pmOk">Ok</button><button type="button" class="no" id="pmNo">Cancel</button></div></div>
 </div>
-<div class="zoom" id="zoom" role="dialog" aria-label="Exercise photo"></div>
+<div class="pm zm" id="zoom" tabindex="-1" role="dialog" aria-modal="true" aria-label="Exercise photo"></div>
 <script>
 /* Slide the selected background from the old tab to the new one. Works when the switch is redrawn too. */
 (function(){
@@ -2039,7 +2013,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.10';
+  var APP_VERSION = '1.1.11';
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
   }
@@ -2392,7 +2366,7 @@ html:has(body.playing){overflow:hidden}
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !zoomEl.classList.contains('on')){ if(wkEl.classList.contains('on')) closeWork(); else if(libEl.classList.contains('on')) closeLib(); else if(pop.classList.contains('on')) closeEq(); } });
   function setClick(e){
     var ez = e.target.closest('[data-eqzoom]');
-    if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom({slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}); return; }
+    if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom([{slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}], 0); return; }
     var zb = e.target.closest('button[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
@@ -2424,26 +2398,41 @@ html:has(body.playing){overflow:hidden}
 
   /* enlarged photo. Shown on tap, and kept in step with the voice guide while it plays. */
   var zoomEl = document.getElementById('zoom'), Z = {info:null};
-  function zoomHtml(info){
-    if(info.intro) return '<div class="zbox zintro"><div class="zcap"><b>' + esc(info.name) + '</b><em>' + esc(info.sub) + '</em></div></div>';
-    var k = info.slug ? (IMGS[info.slug] || 0) : 0;
-    var imgs = k ? '<img src="' + IMGSRC(info.slug,0) + '" alt="' + esc(info.name) + '">' + (k > 1 ? '<img class="b" src="' + IMGSRC(info.slug,1) + '" alt="">' : '') : '<div class="ph">' + ICON + '</div>';
-    var link = info.url ? '<a class="play" target="_blank" rel="noopener noreferrer" href="' + info.url + '" aria-label="Watch ' + esc(info.name) + ' video" title="Watch video">' + PLAY + '</a>' : '';
-    var fb = (info.slot || info.lib) ? '<div class="zfb"><button class="sbtn" type="button" data-zlike="1" aria-pressed="' + (state.fb[info.name] === 1) + '" aria-label="Like ' + esc(info.name) + '" title="Like">' + THUP + '</button><button class="sbtn" type="button" data-zdis="1" aria-pressed="' + (state.fb[info.name] === -1) + '" aria-label="Dislike ' + esc(info.name) + '" title="Dislike">' + THDN + '</button></div>' : '';
-    return '<div class="zbox"><div class="zimg">' + imgs + link + '</div><div class="zcap"><div class="zrow"><b>' + esc(info.name) + '</b>' + fb + '</div>' + (info.cue ? '<span>' + esc(info.cue) + '</span>' : '') + '<div class="ztip" id="ztip" hidden></div></div></div>';
+  function zq(q){ return zoomEl.querySelector(q); }
+  function zoomHtml(items){
+    var many = items.length > 1;
+    return '<div class="pmstage"></div><div class="pmshade"></div><div class="pmctl"><div class="pmtop"><button class="pmexit" type="button" data-zclose="1"><span class="pmb">' + I_BACK + '</span>Back</button><div class="pmr"><span class="zvid"></span><span class="pmrate"></span></div></div>' +
+      (many ? '<button class="zarr" type="button" data-zgo="-1" aria-label="Previous photo">' + I_BACK + '</button><button class="zarr" type="button" data-zgo="1" aria-label="Next photo">' + I_FWD + '</button>' : '') +
+      '<div class="pmbot"><div class="zinfo"><b></b><span></span></div><div class="pmstrip">' + (many ? items.map(function(x, i){ return thumbBtn(x, 'data-zat="' + i + '"'); }).join('') : '') + '</div></div></div>';
   }
-  function showZoom(info, keep){ if(!keep) Z.nav = null; Z.info = info; zoomEl.innerHTML = zoomHtml(info); zoomEl.classList.add('on'); }
-  function closeZoom(){ zoomEl.classList.remove('on'); zoomEl.innerHTML = ''; Z.info = null; Z.nav = null; }
-  function zoomGo(d){
-    var n = Z.nav; if(!n) return; var i = n.i + d; if(i < 0 || i >= n.items.length) return;
-    n.i = i; showZoom(n.items[i], true);
-    var bx = zoomEl.querySelector('.zbox'); if(bx) bx.style.animation = (d > 0 ? 'zl' : 'zr') + ' .22s ease-out';
-    if(n.onMove) n.onMove(i);
+  /* fills the screen with one move. dir: 1 next, -1 previous, 0 no slide */
+  function paintZoom(dir, still){
+    var n = Z.nav, x = Z.info = n.items[n.i], vid = VID[x.name] || '', strip = zq('.pmstrip'), cur = null;
+    zq('.pmstage').innerHTML = '<div class="pmshot' + (dir > 0 ? ' next' : dir < 0 ? ' prev' : '') + '">' + shot({info:x, vid:vid}, !!Z.vid) + '</div>';
+    zq('.zvid').innerHTML = x.url && !CLIPS[x.name] ? vidBtn(vid, x.url, !!Z.vid) : '';
+    zq('.pmrate').innerHTML = x.slot || x.lib ? rateBtns(x.name) : '';
+    zq('.zinfo b').textContent = x.name; zq('.zinfo span').textContent = x.cue || '';
+    var pv = zq('[data-zgo="-1"]'), nx = zq('[data-zgo="1"]'); if(pv){ pv.disabled = n.i === 0; nx.disabled = n.i === n.items.length - 1; }
+    [].forEach.call(strip.children, function(b, i){ b.setAttribute('aria-current', String(i === n.i)); if(i === n.i) cur = b; });
+    if(cur){ var mid = function(){ if(cur.isConnected) strip.scrollTo({left:cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior:still ? 'auto' : 'smooth'}); }; if(still) mid(); else { clearTimeout(Z.mid); Z.mid = setTimeout(mid, 240); } }
+    [n.i + 1, n.i - 1].forEach(function(k){ var q = n.items[k]; if(q && q.slug && IMGS[q.slug]) (new Image()).src = IMGSRC(q.slug, 0); });
   }
+  function showZoom(items, i, onMove){
+    Z.nav = {items:items, i:i, onMove:onMove}; Z.vid = false; Z.from = document.activeElement;
+    zoomEl.innerHTML = zoomHtml(items); zoomEl.classList.add('on', 'ctl'); paintZoom(0, true);
+    zoomEl.focus({preventScroll:true});
+  }
+  function closeZoom(){
+    if(!zoomEl.classList.contains('on')) return;
+    clearTimeout(Z.mid); zoomEl.classList.remove('on', 'ctl'); zoomEl.innerHTML = ''; Z.info = Z.nav = null;
+    if(Z.from && Z.from.isConnected && Z.from !== document.body) Z.from.focus({preventScroll:true}); Z.from = null;
+  }
+  function zoomTo(i){ var n = Z.nav, d; if(!n || i < 0 || i >= n.items.length || i === n.i) return; d = i - n.i; n.i = i; paintZoom(d); if(n.onMove) n.onMove(i); }
+  function zoomGo(d){ if(Z.nav) zoomTo(Z.nav.i + d); }
   var tch = {x:0, y:0};
   zoomEl.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tch.x = t.clientX; tch.y = t.clientY; }, {passive:true});
   zoomEl.addEventListener('touchend', function(e){
-    if(!Z.nav) return; var t = e.changedTouches[0], dx = t.clientX - tch.x, dy = t.clientY - tch.y;
+    if(!Z.nav || e.target.closest('.pmstrip')) return; var t = e.changedTouches[0], dx = t.clientX - tch.x, dy = t.clientY - tch.y;
     if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ Z.swipeAt = Date.now(); zoomGo(dx < 0 ? 1 : -1); }
   }, {passive:true});
   document.addEventListener('keydown', function(e){ if(zoomEl.classList.contains('on') && Z.nav){ if(e.key === 'ArrowRight') zoomGo(1); else if(e.key === 'ArrowLeft') zoomGo(-1); } });
@@ -2452,33 +2441,29 @@ html:has(body.playing){overflow:hidden}
   }
   function openZoom(pc){
     var box = pc.closest('#lib,#wk'), pics = Array.prototype.slice.call((box || planEl).querySelectorAll('.pic')), items = pics.map(infoFromPic), i = pics.indexOf(pc);
-    showZoom(items[i]); if(pics.length > 1) Z.nav = {items:items, i:i, onMove:box ? function(n){ var r = pics[n].closest('.r'); if(r) r.scrollIntoView({block:'center'}); } : null};
-  }
-  function syncZoomButtons(){
-    if(!Z.info) return;
-    var l = zoomEl.querySelector('[data-zlike]'), x = zoomEl.querySelector('[data-zdis]');
-    if(l) l.setAttribute('aria-pressed', String(state.fb[Z.info.name] === 1));
-    if(x) x.setAttribute('aria-pressed', String(state.fb[Z.info.name] === -1));
+    showZoom(items, i, box ? function(n){ var r = pics[n].closest('.r'); if(r) r.scrollIntoView({block:'center'}); } : null);
   }
   zoomEl.addEventListener('click', function(e){
-    if(Date.now() - (Z.swipeAt || 0) < 450) return;
-    if(e.target.closest('.play')) return;
-    var lk = e.target.closest('[data-zlike]'), dl = e.target.closest('[data-zdis]');
-    if(lk || dl){
-      var inf = Z.info; if(!inf) return;
-      var sl = inf.slot ? slotById(inf.d, inf.slot) : null, want = lk ? 1 : -1;
-      if(state.fb[inf.name] === want) delete state.fb[inf.name]; else state.fb[inf.name] = want;
-      if(dl && state.fb[inf.name] === -1 && sl) reroll(inf.d, sl);
-      render(); if(pop.classList.contains('on')) renderPop();
-      if(inf.lib){ save(); syncFb(); syncZoomButtons(); return; }
-      syncZoomButtons();
-      if(dl && state.fb[inf.name] === -1){ if(G.on) startStep(Math.min(G.q.length - 1, G.i + 1)); else closeZoom(); }
+    if(Date.now() - (Z.swipeAt || 0) < 450 || !Z.nav || !document.contains(e.target)) return;
+    var at = e.target.closest('[data-zat]'), go = e.target.closest('[data-zgo]'), fb = e.target.closest('[data-pmfb]'), x = Z.info;
+    if(e.target.closest('[data-zclose]')){ closeZoom(); return; }
+    if(at){ zoomTo(+at.getAttribute('data-zat')); return; }
+    if(go){ zoomGo(+go.getAttribute('data-zgo')); return; }
+    if(e.target.closest('[data-pmvid]')){ Z.vid = !Z.vid; paintZoom(0); return; }
+    if(fb){
+      var w = +fb.getAttribute('data-pmfb'), off = state.fb[x.name] === w, sl = x.slot ? slotById(x.d, x.slot) : null, i = Z.nav.i;
+      if(off) delete state.fb[x.name]; else state.fb[x.name] = w;
+      if(w < 0 && !off && sl) reroll(x.d, sl);
+      save(); render(); syncFb();
+      /* a disliked move is swapped in the workout, so show the one that took its place */
+      if(w < 0 && !off && sl){ var now = [].map.call(planEl.querySelectorAll('.pic'), infoFromPic); if(now[i] && now[i].name !== x.name){ Z.nav.items = now; zq('.pmstrip').innerHTML = now.map(function(q, k){ return thumbBtn(q, 'data-zat="' + k + '"'); }).join(''); paintZoom(1, true); return; } }
+      zq('.pmrate').innerHTML = rateBtns(x.name);
       return;
     }
-    if(G.on) G.zoom = false;
-    closeZoom();
+    if(e.target.closest('a,button,.pmstrip')) return;
+    zoomEl.classList.toggle('ctl');
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zoomEl.classList.contains('on')){ if(G.on) G.zoom = false; closeZoom(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zoomEl.classList.contains('on')) closeZoom(); });
   pagerEl.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ') return;
     var pc = e.target.closest('.pic'); if(pc && e.target === pc){ e.preventDefault(); openZoom(pc); }
@@ -2604,32 +2589,35 @@ html:has(body.playing){overflow:hidden}
   el('pmBack').innerHTML = I_BACK; el('pPrev').innerHTML = I_BACK; el('pNext').innerHTML = I_FWD;
   function stepLen(s){ return (s.lead || 0) + (s.hold || 0); }
   function stepAt(t){ for(var i = G.q.length - 1; i > 0; i--) if(t >= G.q[i].at && G.q[i].kind !== 'end') return i; return 0; }
-  function shot(st){
+  function rateBtns(n){ return [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" class="pmb" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[n] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(n) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join(''); }
+  function vidBtn(vid, url, on){ return CANEMBED && vid ? '<button class="pmb" type="button" data-pmvid="1" aria-pressed="' + on + '" aria-label="Show video" title="Show video">' + I_VID + '</button>' : '<a class="pmb" target="_blank" rel="noopener noreferrer" href="' + url + '" aria-label="Watch video on YouTube" title="Watch video on YouTube">' + I_VID + '</a>'; }
+  function thumbBtn(f, attr){ return '<button type="button" ' + attr + ' aria-label="Go to ' + esc(f.name) + '">' + (IMGS[f.slug] ? '<img loading="lazy" src="' + IMGSRC(f.slug,0) + '" alt="">' : '<span class="ph">' + ICON + '</span>') + '<em>' + esc(f.name) + '</em></button>'; }
+  function shot(st, vidOn){
     var f = st.info, k = f.slug ? (IMGS[f.slug] || 0) : 0, bg = k ? '<img class="bg" src="' + IMGSRC(f.slug,0) + '" alt="">' : '';
     if(CLIPS[f.name]) return bg + '<video src="' + CLIPS[f.name] + '" autoplay muted loop playsinline></video>';
-    if(CANEMBED && G.vid && st.vid) return '<iframe title="' + esc(f.name) + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + st.vid + '?autoplay=1&mute=1&loop=1&playlist=' + st.vid + '&controls=0&playsinline=1&rel=0"></iframe>';
+    if(CANEMBED && vidOn && st.vid) return '<iframe title="' + esc(f.name) + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + st.vid + '?autoplay=1&mute=1&loop=1&playlist=' + st.vid + '&controls=0&playsinline=1&rel=0"></iframe>';
     return k ? bg + '<img src="' + IMGSRC(f.slug,0) + '" alt="' + esc(f.name) + '">' + (k > 1 ? '<img class="b" src="' + IMGSRC(f.slug,1) + '" alt="">' : '') : '<div class="ph">' + ICON + '</div>';
   }
   function showStage(st){
     var mv = st.kind === 'move', src = mv ? st : (st.kind === 'intro' ? G.q[1] : G.q[G.q.length - 2]), hello = el('pmHello');
-    el('pmStage').innerHTML = '<div class="pmshot">' + (src && src.info ? shot(src) : '') + '</div>';
+    el('pmStage').innerHTML = '<div class="pmshot">' + (src && src.info ? shot(src, G.vid) : '') + '</div>';
     player.classList.toggle('still', !mv);
     hello.hidden = mv;
     hello.innerHTML = mv ? '' : '<b>' + esc(st.info.name) + '</b><span>' + esc(st.info.sub || st.info.cue || '') + '</span>';
     showFb(st);
-    el('pmVid').innerHTML = !mv || CLIPS[st.name] ? '' : CANEMBED && st.vid ? '<button class="pmb" type="button" data-pmvid="1" aria-pressed="' + !!G.vid + '" aria-label="Show video" title="Show video">' + I_VID + '</button>' : '<a class="pmb" target="_blank" rel="noopener noreferrer" href="' + st.info.url + '" aria-label="Watch video on YouTube" title="Watch video on YouTube">' + I_VID + '</a>';
+    el('pmVid').innerHTML = !mv || CLIPS[st.name] ? '' : vidBtn(st.vid, st.info.url, !!G.vid);
     el('pPrev').disabled = G.i === 0; el('pNext').disabled = st.kind === 'end';
     var nx = G.q[G.i + 1]; if(nx && nx.info.slug && IMGS[nx.info.slug]) (new Image()).src = IMGSRC(nx.info.slug,0);
     markThumb(G.i);
   }
   function showFb(st){
-    var h = st.kind !== 'move' ? '' : [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" class="pmb" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[st.name] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(st.name) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join('');
+    var h = st.kind !== 'move' ? '' : rateBtns(st.name);
     el('pmFb').innerHTML = h; el('pmRate').innerHTML = h;
   }
   function buildStrip(){
     var t = 0; G.q.forEach(function(s){ s.at = t; t += stepLen(s); }); G.total = t;
     el('pmBar').max = t; el('pmTot').textContent = fmtT(t);
-    el('pmStrip').innerHTML = G.q.map(function(s, i){ return s.kind !== 'move' ? '' : '<button type="button" data-pmgo="' + i + '" aria-label="Go to ' + esc(s.name) + '">' + (IMGS[s.info.slug] ? '<img loading="lazy" src="' + IMGSRC(s.info.slug,0) + '" alt="">' : '<span class="ph">' + ICON + '</span>') + '<em>' + esc(s.name) + '</em></button>'; }).join('');
+    el('pmStrip').innerHTML = G.q.map(function(s, i){ return s.kind !== 'move' ? '' : thumbBtn(s.info, 'data-pmgo="' + i + '"'); }).join('');
     el('pmStrip').scrollLeft = 0;
   }
   function markThumb(i, still){
