@@ -835,6 +835,22 @@ html:has(body.playing){overflow:hidden}
 .pager .scroll,.stbody,:is(#lib,#wk){overscroll-behavior:auto contain;-webkit-overflow-scrolling:touch}
 .pager .scroll::after,.stbody::after,:is(#lib,#wk)::after{content:"";position:absolute;left:0;top:0;width:1px;height:calc(100% + 1px);visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.popscrim,.popscrim.on{transition:none}}
+/* search on the Exercises page */
+.libtop .finder{grid-column:3;justify-self:end}
+.libtop .finder svg{margin-left:0}
+.libtop .finder svg+svg,.finding .libtop .finder svg:first-child{display:none}
+.finding .libtop .finder svg+svg{display:block}
+.nope{display:none!important}
+.findbox{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + (var(--bar) - var(--nav)) / 2);left:calc(max(16px,env(safe-area-inset-left,0px)) + var(--nav) + 8px);right:calc(max(16px,env(safe-area-inset-right,0px)) + var(--nav) + 8px);max-width:640px;margin:0 auto;visibility:hidden;opacity:0;transform:translateX(24px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
+.finding .findbox{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .3s var(--ease),visibility 0s}
+.findbox input{display:block;width:100%;height:var(--nav);box-sizing:border-box;margin:0;padding:0 18px;border:0;border-radius:999px;outline:none;-webkit-appearance:none;appearance:none;font:400 17px var(--ui);color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62);box-shadow:var(--gedge)}
+.findbox input::placeholder{color:var(--ink-3)}
+.findbox input::-webkit-search-cancel-button{display:none}
+#lib .sctitle{transition:opacity .2s}
+#lib.finding .sctitle{opacity:0}
+.finding .chips{display:none}
+.nohit{margin:28px 0;text-align:center;font-size:15px;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.findbox,.finding .findbox{transition:none}}
 </style>
 </head>
 <body>
@@ -2091,7 +2107,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.22';
+  var APP_VERSION = '1.1.23';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '' + (Object.keys(CLIPS).length ? '<br>' + CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2165,8 +2181,10 @@ html:has(body.playing){overflow:hidden}
     var seen = {}, all = [], g = [];
     Object.keys(LIB).forEach(function(key){
       if((mode === 'yoga') !== /^[wcn]y/.test(key)) return;
-      if(mode === 'gym' && /^(wu|n[A-Z])/.test(key)) return;
+      if(mode === 'gym' && /^wu/.test(key)) return;
       LIB[key].forEach(function(ex){
+        /* from the neck and tension circuit only the moves that use gym equipment belong here */
+        if(mode === 'gym' && /^n[A-Z]/.test(key) && (!ex.eq[0] || ex.eq[0] === 'mat')) return;
         if(seen[ex.n]) return; seen[ex.n] = 1;
         ex._k = mode === 'gym' ? (ex.eq[0] || (/^(wu|n[A-Z])/.test(key) ? 'warm' : 'none')) : '';
         all.push(ex);
@@ -2208,7 +2226,7 @@ html:has(body.playing){overflow:hidden}
     var t = libEl.scrollTop, oc = document.getElementById('chips'), ox = keep && oc ? oc.scrollLeft : 0; rowStop(); SPY = 'all'; libEl.innerHTML = libHtml();
     if(ox && document.getElementById('chips')) document.getElementById('chips').scrollLeft = ox;
     libEl.style.setProperty('--lhh', (libEl.querySelector('.libhead').offsetHeight + 4) + 'px');
-    fitRows(libEl); watch(libEl);
+    fitRows(libEl); watch(libEl); findNow();
     libEl.scrollTop = keep ? t : 0; if(keep) libSpy();
   }
   function libMove(k, d){
@@ -2255,12 +2273,34 @@ html:has(body.playing){overflow:hidden}
     });
     return h + '<div class="lbot"></div></div>';
   }
+  /* Search on the Exercises page: by name, body part or equipment. "video" finds every exercise that has a looping video. */
+  var LIBKEY = [], LIBFIND = false, LIBQ = '';
+  function plainText(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function findNow(){
+    var box = document.getElementById('libFind'); if(!box || LIBPAGE || LIBEDIT) return;
+    var ws = LIBFIND ? plainText(LIBQ).split(' ').filter(Boolean) : [], any = 0;
+    libEl.classList.toggle('finding', LIBFIND); box.tabIndex = LIBFIND ? 0 : -1; if(box.value !== LIBQ) box.value = LIBQ;
+    var fb = libEl.querySelector('.finder'); fb.setAttribute('aria-label', LIBFIND ? 'Close search' : 'Search'); fb.title = LIBFIND ? 'Close search' : 'Search';
+    [].forEach.call(libEl.querySelectorAll('.r[data-open]'), function(r, i){
+      var key = LIBKEY[i] || '', hit = ws.every(function(w){ return key.indexOf(w) >= 0 || (w.length > 3 && /s$/.test(w) && key.indexOf(w.slice(0, -1)) >= 0); });
+      r.classList.toggle('nope', !hit); if(hit) any++;
+    });
+    [].forEach.call(libEl.querySelectorAll('.lsec'), function(sec){ var n = sec.querySelectorAll('.r:not(.nope)').length; sec.classList.toggle('nope', !n); sec.querySelector('.lh2 > span:last-child').textContent = n; });
+    document.getElementById('libNone').hidden = any > 0;
+  }
+  function findOpen(on){
+    if(on && LIBREC){ LIBREC = false; renderLib(false); }
+    LIBFIND = on; LIBQ = ''; findNow(); libEl.scrollTop = 0;
+    var box = document.getElementById('libFind'); if(on) box.focus({preventScroll:true}); else { box.blur(); SPY = ''; libSpy(); }
+  }
+  libEl.addEventListener('input', function(e){ if(e.target.id === 'libFind'){ LIBQ = e.target.value; findNow(); libEl.scrollTop = 0; } });
+  libEl.addEventListener('keydown', function(e){ if(e.target.id !== 'libFind') return; if(e.key === 'Enter') e.target.blur(); if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); findOpen(false); } });
   function libHtml(){
     if(LIBPAGE) return LIBPAGE === 'hist' ? histHtml() : LIBPAGE === 'eq' ? eqHtml() : fbHtml();
     var mode = libMode();
     if(LIBEDIT) return libEditHtml(mode);
     var groups = libGroups(mode), body = '', chips = '';
-    LIBX = [];
+    LIBX = []; LIBKEY = [];
     if(LIBREC) groups = groups.map(function(gr){ return {k:gr.k,label:gr.label,avail:gr.avail,list:gr.list.filter(isRec)}; }).filter(function(gr){ return gr.list.length; });
     groups.forEach(function(gr){
       gr.list.sort(function(a, b){ return a.n.localeCompare(b.n); });
@@ -2268,14 +2308,17 @@ html:has(body.playing){overflow:hidden}
       body += '<section class="lsec' + (gr.avail ? '' : ' off') + '" id="ls-' + esc(slug(gr.k)) + '"><div class="lh2">' + th + '<b>' + esc(gr.label) + '</b><span>' + gr.list.length + '</span></div>';
       gr.list.forEach(function(ex){
         LIBX.push(ex); body += plainCard(ex, {key:'l:' + ex.n, sets:esc(ex.reps), cls:ok(ex) ? '' : ' na'});
+        LIBKEY.push(plainText([ex.n, ex.f, gr.label].concat((ex.eq || []).map(function(k){ return EQN[k] || k; }), CLIPS[ex.n] ? 'video' : '', isRec(ex) ? 'recommended' : '').join(' ')));
       });
       body += '</section>';
       chips += '<button class="chip' + (gr.avail ? '' : ' off') + '" type="button" data-lk="' + esc(slug(gr.k)) + '" aria-pressed="false">' + libIcon(gr.k) + esc(gr.label) + '</button>';
     });
     chips += '<button class="chip pen" type="button" data-ledit="1" aria-label="Reorder filters" title="Reorder filters">' + PENCIL + '</button>';
-    return '<h2 class="sctitle">' + 'Exercises</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button></div>' +
+    return '<h2 class="sctitle">' + 'Exercises</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button>' +
+      '<button class="sbtn finder" type="button" data-lfind="1" aria-label="Search" title="Search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>' + XICON + '</button></div>' +
+      '<div class="findbox"><input id="libFind" type="search" placeholder="Search" aria-label="Search exercises" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" tabindex="-1"></div>' +
       '<div class="libin"><nav class="chips" id="chips" aria-label="Filter"><button class="chip star" type="button" data-lrec="1" aria-pressed="' + LIBREC + '" aria-label="Recommended only" title="Recommended only">' + STAR + '</button><button class="chip" type="button" data-lk="all" aria-pressed="true">All</button>' + chips + '</nav></div></div>' +
-      '<div class="libin">' + body + '<div class="lbot"></div></div>';
+      '<div class="libin">' + body + '<p class="nohit" id="libNone" hidden>No exercises found</p><div class="lbot"></div></div>';
   }
   var COVERT = 0;
   /* call before a page starts to move. Hiding waits until the movement is over; hold = a finger is still dragging */
@@ -2307,13 +2350,13 @@ html:has(body.playing){overflow:hidden}
     if(act) rowTo(chips, act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2);
   }
   function libSpy(){
-    var head = libEl.querySelector('.libhead'); if(!head || LIBPAGE || LIBEDIT) return;
+    var head = libEl.querySelector('.libhead'); if(!head || LIBPAGE || LIBEDIT || LIBFIND) return;
     var line = head.getBoundingClientRect().bottom + 8, cur = 'all';
     if(libEl.scrollTop >= 4) [].some.call(libEl.querySelectorAll('.lsec'), function(sec){ if(sec.getBoundingClientRect().top > line) return true; cur = sec.id.slice(3); return false; });
     markChip(cur);
   }
   function openLib(page){
-    closeMenu(); cover(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; forgetOpen(); document.body.classList.add('libopen');
+    closeMenu(); cover(); LIBEDIT = false; LIBPAGE = /^(hist|eq|fb)$/.test(page) ? page : ''; LIBFIND = false; LIBQ = ''; libEl.classList.remove('finding'); forgetOpen(); document.body.classList.add('libopen');
     libEl.classList.add('on'); libBtn.setAttribute('aria-expanded', 'true'); renderLib(false);
   }
   function closeLib(){ cover(); closeWork(); document.body.classList.remove('libopen'); libEl.classList.remove('on'); libBtn.setAttribute('aria-expanded', 'false'); if(pop.classList.contains('on')) renderPop(); }
@@ -2378,6 +2421,7 @@ html:has(body.playing){overflow:hidden}
   wkEl.addEventListener('keydown', cardKey);
   libEl.addEventListener('click', function(e){
     if(e.target.closest('[data-lclose]')){ closeLib(); return; }
+    if(e.target.closest('[data-lfind]')){ findOpen(!LIBFIND); return; }
     var hb = e.target.closest('[data-hist]');
     if(hb){ openWork(hb.getAttribute('data-hist')); return; }
     if(cardClick(e)) return;
@@ -2519,7 +2563,7 @@ html:has(body.playing){overflow:hidden}
     return {slug:pc.getAttribute('data-s'), name:pc.getAttribute('data-n'), cue:pc.getAttribute('data-c'), url:pc.getAttribute('data-u'), slot:pc.getAttribute('data-slot'), d:+pc.getAttribute('data-d'), lib:!pc.getAttribute('data-slot')};
   }
   function openZoom(pc){
-    var box = pc.closest('#lib,#wk'), pics = Array.prototype.slice.call((box || planEl).querySelectorAll('.pic')), items = pics.map(infoFromPic), i = pics.indexOf(pc);
+    var box = pc.closest('#lib,#wk'), pics = Array.prototype.filter.call((box || planEl).querySelectorAll('.pic'), function(x){ return !x.closest('.nope'); }), items = pics.map(infoFromPic), i = pics.indexOf(pc);
     showZoom(items, i, box ? function(n){ var r = pics[n].closest('.r'); if(r) r.scrollIntoView({block:'center'}); } : null);
   }
   zoomEl.addEventListener('click', function(e){
