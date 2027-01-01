@@ -512,7 +512,6 @@ section:first-of-type>.sec{margin-top:24px!important}
 
 /* ---- Settings: full-screen page in the Notes style ---- */
 #pop{inset:0!important;width:auto;height:auto;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;background:#000;overflow:hidden;color:#f2f2f4}
-.setopen .popscrim{background:none!important}
 @media (max-width:600px){
   /* Settings rises from the bottom and drops back down; only the pages inside it slide sideways */
   .pop:not(#lib,#wk)#pop{transform:translateY(100%);opacity:1;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
@@ -828,6 +827,14 @@ html:has(body.playing){overflow:hidden}
 .zby{margin-top:6px}
 .zby .clipby{color:rgba(255,255,255,.6)}
 .appver .clipby{display:inline-block;margin-top:6px}
+/* the page behind dims while Settings opens and lights up again while it closes, in step with the panel */
+.popscrim,.popscrim.on{background:rgba(0,0,0,.68)}
+.popscrim{transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
+.popscrim.on{transition:opacity var(--dur) var(--ease),visibility 0s}
+/* native iOS bounce on every page and full-screen overlay. iOS only bounces what can scroll, so each one is always a pixel taller than the screen. Give any new page or full-screen overlay the same. */
+.pager .scroll,.stbody,:is(#lib,#wk){overscroll-behavior:auto contain;-webkit-overflow-scrolling:touch}
+.pager .scroll::after,.stbody::after,:is(#lib,#wk)::after{content:"";position:absolute;left:0;top:0;width:1px;height:calc(100% + 1px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.popscrim,.popscrim.on{transition:none}}
 </style>
 </head>
 <body>
@@ -2084,7 +2091,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.21';
+  var APP_VERSION = '1.1.22';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '' + (Object.keys(CLIPS).length ? '<br>' + CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
