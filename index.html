@@ -1499,8 +1499,21 @@ html:has(body.playing){overflow:hidden}
   function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), done:[], yv:2};
-  var TTL = 48 * 3600 * 1000, LOCALFRESH = true;
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', sec:[{},{},{},{},{}], planAt:Date.now(), used:[0,0,0,0,0], done:[], yv:2};
+  var LOCALFRESH = true;
+  /* A plan (exercises, swaps and times) stays until it is completed. The day after that, this clears it so a new one is drawn.
+     state.used[d] is the completion that was last followed by a new plan. */
+  function freshen(){
+    var today = dayKey(Date.now()), hit = false;
+    DAYS.forEach(function(D, d){
+      var t = 0; state.done.forEach(function(e){ if(e.d === d && e.t > t) t = e.t; });
+      if(t <= (state.used[d] || 0) || dayKey(t) === today) return;
+      state.picks[d] = {}; state.sec[d] = {}; delete state.alt[d]; state.used[d] = t; hit = true;
+    });
+    return hit;
+  }
+  /* plans saved before this rule count as drawn when they were last changed */
+  function usedOf(a, at){ return DAYS.map(function(D, d){ return Array.isArray(a) ? +a[d] || 0 : at; }); }
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(sv && sv.picks && sv.picks.length >= 2){
@@ -1522,10 +1535,7 @@ html:has(body.playing){overflow:hidden}
       state.planAt = +sv.planAt || Date.now();
       state.done = Array.isArray(sv.done) ? sv.done.filter(function(x){ return x && x.t; }).slice(-200) : [];
       LOCALFRESH = false;
-      if(Date.now() - state.planAt > TTL){
-        state.picks = [{},{},{},{},{}]; state.sec = [{},{},{},{},{}]; state.alt = {};
-        state.mins = {gym:75, yoga:30, neck:10}; state.planAt = Date.now(); LOCALFRESH = true;
-      }
+      state.used = usedOf(sv.used, state.planAt); freshen();
     }
   }catch(e){}
   /* Older saves gave both days the same warm-up and neck picks. Clear day two's copies so they are drawn again and differ. */
@@ -1581,7 +1591,11 @@ html:has(body.playing){overflow:hidden}
       if(s.lib === 'cardio' && !state.alt[d]){
         for(i = 0; i < lib.length; i++){ if(lib[i].n === 'Treadmill run' && ok(lib[i]) && !disliked(lib[i])){ pick = i; state.picks[d][s.id] = i; break; } }
       }
-      if(pick < 0 && typeof st === 'number' && st >= 0 && st < lib.length && ok(lib[st]) && !used[lib[st].n] && !disliked(lib[st])) pick = st;
+      if(pick < 0 && typeof st === 'number' && st >= 0 && st < lib.length && ok(lib[st])){
+        /* a repeated or disliked move also stays when the pool has nothing better, instead of being drawn again on every redraw */
+        var rank = function(e){ return used[e.n] ? 3 : disliked(e) ? 2 : 1; }, mine = rank(lib[st]);
+        if(mine === 1 || (!s.xn && !lib.some(function(e){ return ok(e) && rank(e) < mine; }))) pick = st;
+      }
       for(tier = 0; pick < 0 && tier < (s.xn ? 2 : 4); tier++){
         var cand = [];
         for(i = 0; i < lib.length; i++){
@@ -2024,7 +2038,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.19';
+  var APP_VERSION = '1.1.20';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
@@ -2986,7 +3000,7 @@ html:has(body.playing){overflow:hidden}
 
   /* Ratings, equipment and filter order are also kept in a private per-person doc, so they survive cleared browser storage and follow you across devices. */
   var CLOUD = {ref:null, last:'', busy:false, dirty:false, t:0};
-  function cloudBody(){ return {fb:state.fb, eq:state.eq, lord:state.lord, plan:{at:state.planAt, picks:state.picks, sec:state.sec, mins:state.mins, alt:state.alt}, done:state.done}; }
+  function cloudBody(){ return {fb:state.fb, eq:state.eq, lord:state.lord, plan:{at:state.planAt, picks:state.picks, sec:state.sec, mins:state.mins, alt:state.alt, used:state.used}, done:state.done}; }
   function cloudSoon(){
     if(!CLOUD.ref) return;
     clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudPush, 700);
@@ -3022,20 +3036,23 @@ html:has(body.playing){overflow:hidden}
         if(rem.eq && !Object.keys(state.eq).length && Object.keys(rem.eq).length){ state.eq = rem.eq; changed = true; }
         if(rem.lord && !Object.keys(state.lord).length && Object.keys(rem.lord).length){ state.lord = rem.lord; changed = true; }
         var rp = rem.plan;
-        if(rp && rp.at && Date.now() - rp.at < TTL && (LOCALFRESH || rp.at > state.planAt) && Array.isArray(rp.picks)){
-          for(var qi2 = 0; qi2 < DAYS.length; qi2++){
-            state.picks[qi2] = (rp.picks[qi2] && typeof rp.picks[qi2] === 'object') ? rp.picks[qi2] : {};
-            state.sec[qi2] = (rp.sec && rp.sec[qi2] && typeof rp.sec[qi2] === 'object') ? rp.sec[qi2] : {};
-          }
-          if(rp.mins){ state.mins.gym = +rp.mins.gym || state.mins.gym; state.mins.yoga = Math.min(45, Math.max(15, +rp.mins.yoga || state.mins.yoga)); state.mins.neck = Math.min(15, Math.max(5, +rp.mins.neck || state.mins.neck)); }
-          state.alt = (rp.alt && typeof rp.alt === 'object') ? rp.alt : {};
-          state.planAt = rp.at; PS = planSnap(); LOCALFRESH = false; changed = true;
+        if(rp && rp.at && Array.isArray(rp.picks)){
+          /* per day: the plan drawn after the latest completion wins, otherwise the one changed last */
+          var ru = usedOf(rp.used, rp.at), newer = LOCALFRESH || rp.at > state.planAt, obj = function(x){ return x && typeof x === 'object' ? x : {}; };
+          DAYS.forEach(function(D, d){
+            if(ru[d] === state.used[d] ? !newer : ru[d] < state.used[d]) return;
+            state.picks[d] = obj(rp.picks[d]); state.sec[d] = obj(obj(rp.sec)[d]); state.used[d] = ru[d];
+            if(obj(rp.alt)[d] === undefined) delete state.alt[d]; else state.alt[d] = rp.alt[d];
+            changed = true;
+          });
+          state.planAt = Math.max(rp.at, LOCALFRESH ? 0 : state.planAt); PS = planSnap(); LOCALFRESH = false;
         }
         if(Array.isArray(rem.done) && rem.done.length){
           var seen = {}; state.done.forEach(function(e){ seen[e.t] = 1; });
           var add = rem.done.filter(function(e){ return e && e.t && !seen[e.t]; });
           if(add.length){ state.done = state.done.concat(add).sort(function(a, b){ return a.t - b.t; }).slice(-200); changed = true; }
         }
+        if(freshen()) changed = true;
         gymSync();
         CLOUD.ref = x.ref; CLOUD.last = '';
         if(changed){ save(); render(); if(libEl.classList.contains('on')) renderLib(true); }
@@ -3045,6 +3062,11 @@ html:has(body.playing){overflow:hidden}
     }catch(e){}
   }
   cloudLoad(0);
+  /* the app can stay open overnight: check again when it comes back into view, but never in the middle of something */
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden || G.on || zoomEl.classList.contains('on')) return;
+    if(freshen()){ gymSync(); save(); render(); }
+  });
 
   render();
 })();
