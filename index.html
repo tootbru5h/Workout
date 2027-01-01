@@ -801,6 +801,11 @@ html:has(body.playing){overflow:hidden}
 }
 @media (min-width:700px){.zinfo b{font-size:28px}.zinfo span{font-size:17px}}
 @media (max-height:480px){.zinfo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}.zm .pmstrip{margin-top:8px}}
+/* the picture flies between its card and the full screen */
+.zfly{transform-origin:0 0}
+.zfly>*{position:absolute;inset:0;width:100%;height:100%}
+.zm.hero,.zm.hero .pmshot{animation:none}
+.zm.zout,.zm.zout *{pointer-events:none!important}
 /* shared timing for panels and sheets */
 :root{--ease:cubic-bezier(0.32,0.72,0,1);--dur:450ms}
 /* hover lean: only the icon or label inside a button drifts toward the mouse. The script at the end sets --mx and --my */
@@ -987,7 +992,7 @@ html:has(body.playing){overflow:hidden}
   function clipSync(){
     clearTimeout(CLIPT); CLIPT = 0;
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var full = document.querySelector('.pm.on'), cov = document.body.classList.contains('covered');
+    var full = document.querySelector('.pm.on:not(.zout)'), cov = document.body.classList.contains('covered');
     [].forEach.call(document.querySelectorAll('video[data-clip]'), function(v){
       var card = v.closest('.pic'), go = card ? !full && card.classList.contains('live') && !(cov && v.closest('.app')) : true;
       if(!go){ if(!v.paused) v.pause(); return; }
@@ -2109,7 +2114,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.24';
+  var APP_VERSION = '1.1.25';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2491,7 +2496,7 @@ html:has(body.playing){overflow:hidden}
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !zoomEl.classList.contains('on')){ if(wkEl.classList.contains('on')) closeWork(); else if(libEl.classList.contains('on')) closeLib(); else if(pop.classList.contains('on')) closeEq(); } });
   function setClick(e){
     var ez = e.target.closest('[data-eqzoom]');
-    if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom([{slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}], 0); return; }
+    if(ez){ var ek = ez.getAttribute('data-eqzoom'); showZoom([{slug:EQIMG[ek], name:EQN[ek] || ek, cue:''}], 0, null, function(){ return ez; }); return; }
     var zb = e.target.closest('button[data-zoom]');
     if(zb){ var zv = zb.getAttribute('data-zoom'); state.zoom = zv === '0' ? 100 : Math.min(160, Math.max(70, state.zoom + (zv === '+' ? 5 : -5))); applyZoom(); save(); renderPop(); return; }
     var vb = e.target.closest('button[data-view]');
@@ -2566,8 +2571,11 @@ html:has(body.playing){overflow:hidden}
   }
   /* fills the screen with one move. dir: 1 next, -1 previous, 0 no slide */
   function paintZoom(dir, still){
+    flyEnd(); if(!still) zoomEl.classList.remove('hero');
     var n = Z.nav, x = Z.info = n.items[n.i], vid = VID[x.name] || '', strip = zq('.pmstrip'), cur = null;
     zq('.pmstage').innerHTML = '<div class="pmshot' + (dir > 0 ? ' next' : dir < 0 ? ' prev' : '') + '">' + shot({info:x, vid:vid}, !!Z.vid) + '</div>';
+    var ps = zq('.pmshot'), fl = document.createElement('div'); fl.className = 'zfly';
+    [].slice.call(ps.children).forEach(function(c){ if(!c.classList.contains('bg')) fl.appendChild(c); }); ps.appendChild(fl);
     zq('.zvid').innerHTML = x.url ? vidBtn(vid, x.url, !!Z.vid) : '';
     zq('.pmrate').innerHTML = x.slot || x.lib ? rateBtns(x.name) : '';
     zq('.zinfo b').textContent = x.name; zq('.zinfo span').textContent = x.cue || ''; zq('.zby').innerHTML = CLIPS[x.name] ? CLIPBY : ''; clipSync();
@@ -2576,36 +2584,158 @@ html:has(body.playing){overflow:hidden}
     if(cur){ var mid = function(){ if(cur.isConnected) strip.scrollTo({left:cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior:still ? 'auto' : 'smooth'}); }; if(still) mid(); else { clearTimeout(Z.mid); Z.mid = setTimeout(mid, 240); } }
     [n.i + 1, n.i - 1].forEach(function(k){ var q = n.items[k]; if(q && q.slug && IMGS[q.slug]) (new Image()).src = IMGSRC(q.slug, 0); });
   }
-  function showZoom(items, i, onMove){
-    Z.nav = {items:items, i:i, onMove:onMove}; Z.vid = false; Z.from = document.activeElement;
-    zoomEl.innerHTML = zoomHtml(items); zoomEl.classList.add('on', 'ctl'); paintZoom(0, true);
+  function showZoom(items, i, onMove, spot){
+    closeZoom();
+    Z.nav = {items:items, i:i, onMove:onMove, spot:spot}; Z.vid = false; Z.from = document.activeElement;
+    var fly = calm() ? null : spotAt();
+    zoomEl.innerHTML = zoomHtml(items); zoomEl.classList.toggle('hero', !!fly); zoomEl.classList.add('on'); paintZoom(0, true);
+    if(fly) flyOpen(fly); else zoomEl.classList.add('ctl');
     zoomEl.focus({preventScroll:true});
   }
   function closeZoom(){
     if(!zoomEl.classList.contains('on')) return;
-    clearTimeout(Z.mid); zoomEl.classList.remove('on', 'ctl'); zoomEl.innerHTML = ''; Z.info = Z.nav = null; clipSoon();
+    flyEnd(); clearTimeout(Z.mid); zoomEl.classList.remove('on', 'ctl', 'zout', 'hero'); zoomEl.innerHTML = ''; Z.info = Z.nav = null; clipSoon();
     if(Z.from && Z.from.isConnected && Z.from !== document.body) Z.from.focus({preventScroll:true}); Z.from = null;
+  }
+  /* The picture flies out of its card and back into it. F.st is where it is now: s scale, x/y the middle of the visible part on screen,
+     l/t/r/b the visible part inside the full screen picture, c the corner radii, a how black the background is, o its own opacity. */
+  var F = {raf:0, st:null, hid:null, tok:0}, FK = ['s','x','y','l','t','r','b','a','o'];
+  function calm(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function spotAt(){ var n = Z.nav, e = n && n.spot ? n.spot(n.i) : null; return e && e.isConnected && e.offsetWidth ? e : null; }
+  function boxOf(e){ var z = zoomEl.getBoundingClientRect(), k = z.width / zoomEl.offsetWidth || 1, q = e.getBoundingClientRect(); return {x:(q.left - z.left) / k, y:(q.top - z.top) / k, w:q.width / k, h:q.height / k}; }
+  function easeAt(p){ /* cubic-bezier(.32,.72,0,1), the same curve as EASE */
+    if(p <= 0) return 0; if(p >= 1) return 1; var lo = 0, hi = 1, u = p;
+    for(var i = 0; i < 18; i++){ u = (lo + hi) / 2; if(3 * (1 - u) * (1 - u) * u * .32 + u * u * u < p) lo = u; else hi = u; }
+    return 3 * (1 - u) * (1 - u) * u * .72 + 3 * (1 - u) * u * u + u * u * u;
+  }
+  function fullSt(im){
+    var W = zoomEl.offsetWidth, H = zoomEl.offsetHeight, nw = im && im.naturalWidth, nh = im && im.naturalHeight, w = W, h = H;
+    if(nw && nh){ var k = Math.min(W / nw, H / nh); w = nw * k; h = nh * k; }
+    return {s:1, x:W / 2, y:H / 2, l:(W - w) / 2, t:(H - h) / 2, r:(W + w) / 2, b:(H + h) / 2, c:[0,0,0,0], a:1, o:1};
+  }
+  function spotImg(e){ return e.tagName === 'IMG' ? e : e.querySelector('img:not(.cbg):not(.b)'); }
+  function spotSt(e, f){
+    var k = boxOf(e), im = spotImg(e), cs = getComputedStyle(im || e), w = f.r - f.l, h = f.b - f.t, op = (cs.objectPosition || '50% 50%').split(' ').map(function(v){ return /%/.test(v) ? parseFloat(v) / 100 : .5; });
+    var fit = cs.objectFit === 'contain', s = Math[fit ? 'min' : 'max'](k.w / w, k.h / h), c = [0,0,0,0];
+    var x0 = k.x + (k.w - s * w) * op[0], y0 = k.y + (k.h - s * h) * op[1];
+    if(fit) k = {x:x0, y:y0, w:s * w, h:s * h};
+    else {
+      var row = e.closest('.r'), q = row && boxOf(row), rs = row && getComputedStyle(row), es = getComputedStyle(e);
+      c = [['TopLeft',0,0],['TopRight',1,0],['BottomRight',1,1],['BottomLeft',0,1]].map(function(v){
+        var n = 'border' + v[0] + 'Radius', own = parseFloat(es[n]) || 0;
+        return q && rs.overflowX !== 'visible' && Math.abs(k.x + v[1] * k.w - q.x - v[1] * q.w) < 3 && Math.abs(k.y + v[2] * k.h - q.y - v[2] * q.h) < 3 ? Math.max(own, parseFloat(rs[n]) || 0) : own;
+      });
+    }
+    var l = f.l + (k.x - x0) / s, t = f.t + (k.y - y0) / s;
+    return {s:s, x:k.x + k.w / 2, y:k.y + k.h / 2, l:l, t:t, r:l + k.w / s, b:t + k.h / s, c:c, a:0, o:1};
+  }
+  function flyPut(q){
+    var el = zq('.zfly'), bg = zq('.pmshot .bg'), W = zoomEl.offsetWidth, H = zoomEl.offsetHeight; if(!el) return; F.st = q;
+    el.style.transform = 'translate(' + (q.x - q.s * (q.l + q.r) / 2).toFixed(2) + 'px,' + (q.y - q.s * (q.t + q.b) / 2).toFixed(2) + 'px) scale(' + q.s.toFixed(5) + ')';
+    el.style.clipPath = el.style.webkitClipPath = 'inset(' + [q.t, W - q.r, H - q.b, q.l].map(function(v){ return v.toFixed(2) + 'px'; }).join(' ') + ' round ' + q.c.map(function(v){ return (v / q.s).toFixed(2) + 'px'; }).join(' ') + ')';
+    el.style.opacity = q.o; zoomEl.style.background = 'rgba(0,0,0,' + q.a.toFixed(3) + ')'; if(bg) bg.style.opacity = (q.a * q.a).toFixed(3);
+  }
+  function flyEnd(){
+    cancelAnimationFrame(F.raf); F.raf = 0; F.tok++; F.st = null; if(F.hid) F.hid.style.visibility = ''; F.hid = null; zoomEl.style.background = '';
+    var el = zq('.zfly'), bg = zq('.pmshot .bg'); if(el) el.style.cssText = ''; if(bg) bg.style.opacity = '';
+  }
+  function flyHide(e){ if(F.hid && F.hid !== e) F.hid.style.visibility = ''; F.hid = e; if(e) e.style.visibility = 'hidden'; }
+  /* from where it is now to goal(), along a curve that starts in the direction of v (px per ms) */
+  function flyTo(goal, ms, v, arc, done){
+    var a = F.st, t0 = 0, g0 = goal(), dx = g0.x - a.x, dy = g0.y - a.y, d = Math.hypot(dx, dy) || 1, vx = v.x * ms / 4.5, vy = v.y * ms / 4.5, m = Math.hypot(vx, vy), lim = m > 170 ? 170 / m : 1;
+    var side = arc ? Math.min(120, d * .36) * (dy * dx > 0 || !dx ? 1 : -1) : 0, rest = arc ? .3 * (1 - Math.min(1, m / 60)) : .5;
+    var ox = vx * lim + dx * rest + dy / d * side * (dy < 0 ? -1 : 1), oy = vy * lim + dy * rest - dx / d * side * (dy < 0 ? -1 : 1);
+    cancelAnimationFrame(F.raf);
+    F.raf = requestAnimationFrame(function tick(now){
+      if(!t0) t0 = now; var p = Math.min(1, (now - t0) / ms), e = easeAt(p), g = goal(), q = {c:g.c.map(function(c, i){ return a.c[i] + (c - a.c[i]) * e; })};
+      FK.forEach(function(k){ q[k] = a[k] + (g[k] - a[k]) * e; });
+      q.x = (1 - e) * (1 - e) * a.x + 2 * (1 - e) * e * (a.x + ox) + e * e * g.x; q.y = (1 - e) * (1 - e) * a.y + 2 * (1 - e) * e * (a.y + oy) + e * e * g.y;
+      flyPut(q); if(p < 1) F.raf = requestAnimationFrame(tick); else { F.raf = 0; done(); }
+    });
+  }
+  /* the card and the large picture show the same moment, so the swap at the end can't be seen */
+  function inStep(from, to){
+    var a = from.querySelector('video'), b = to.querySelector('video'); if(a && b && a.src && b.src) try{ b.currentTime = a.currentTime; }catch(e){}
+    a = from.querySelector('img.b'); b = to.querySelector('img.b'); a = a && a.getAnimations && a.getAnimations()[0]; b = b && b.getAnimations && b.getAnimations()[0]; if(a && b) b.currentTime = a.currentTime;
+  }
+  function flyOpen(card){
+    var im = zq('.zfly img:not(.b)'), f = fullSt(spotImg(card)), q = spotSt(card, f), tok = F.tok, go = function(){
+      if(tok !== F.tok || F.raf || !Z.nav) return; flyHide(card); inStep(card, zq('.zfly')); zoomEl.classList.add('ctl');
+      flyTo(function(){ return f; }, 460, {x:0, y:0}, true, flyEnd);
+    };
+    flyPut(q); setTimeout(go, 90); if(im && im.decode) im.decode().then(go, go); else go();
+  }
+  /* brings the card of the current move fully into view while the photo still covers it */
+  function spotReady(){
+    var e = spotAt(); if(!e) return null;
+    var page = e.closest('#lib,#wk'), sc = page || e.closest('.scroll'), head = page ? page.querySelector('.libhead') || page.querySelector('.libtop') : document.querySelector('#hdr .top'); if(!sc) return e;
+    for(var i = 0; i < 2; i++){
+      var k = boxOf(e), h = head ? boxOf(head) : {y:0, h:0}, top = Math.max(0, h.y + h.h) + 14, end = zoomEl.offsetHeight - (page ? 24 : 110), mv = k.y < top || k.h > end - top ? k.y - top : k.y + k.h > end ? k.y + k.h - end : 0;
+      if(Math.abs(mv) < 1) break; sc.scrollTop += mv;
+    }
+    return e;
+  }
+  function flyStart(){ if(F.raf){ cancelAnimationFrame(F.raf); F.raf = 0; } F.tok++; if(!F.st) flyPut(fullSt(zq('.zfly img:not(.b)'))); }
+  /* closes it for the person: the picture goes back to its card */
+  function dismiss(v){
+    if(!zoomEl.classList.contains('on') || zoomEl.classList.contains('zout')) return; if(calm()){ closeZoom(); return; }
+    flyStart(); var card = F.hid || spotReady(), f = fullSt(zq('.zfly img:not(.b)')), last;
+    zoomEl.classList.remove('ctl'); zoomEl.classList.add('zout');
+    if(card){ flyHide(card); clipSync(); inStep(zq('.zfly'), card); }
+    else last = Object.assign({}, F.st, {s:F.st.s * .8, y:F.st.y + 60, a:0, o:0});
+    flyTo(function(){ if(card && card.isConnected) last = spotSt(card, f); return last; }, 460, v || {x:0, y:0}, !!card, closeZoom);
   }
   function zoomTo(i){ var n = Z.nav, d; if(!n || i < 0 || i >= n.items.length || i === n.i) return; d = i - n.i; n.i = i; paintZoom(d); if(n.onMove) n.onMove(i); }
   function zoomGo(d){ if(Z.nav) zoomTo(Z.nav.i + d); }
-  var tch = {x:0, y:0};
-  zoomEl.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tch.x = t.clientX; tch.y = t.clientY; }, {passive:true});
-  zoomEl.addEventListener('touchend', function(e){
-    if(!Z.nav || e.target.closest('.pmstrip')) return; var t = e.changedTouches[0], dx = t.clientX - tch.x, dy = t.clientY - tch.y;
-    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ Z.swipeAt = Date.now(); zoomGo(dx < 0 ? 1 : -1); }
+  /* sideways goes to the next photo. Down takes hold of the picture: it follows the finger, and letting go sends it back to its card */
+  var tch = null;
+  function tpt(t){ var k = window.innerWidth / zoomEl.offsetWidth || 1; return {x:t.clientX / k, y:t.clientY / k}; }
+  function dragOff(){
+    var ctl = tch.ctl; tch = null; Z.swipeAt = Date.now(); var f = fullSt(zq('.zfly img:not(.b)')); if(ctl) zoomEl.classList.add('ctl');
+    flyTo(function(){ return f; }, 380, {x:0, y:0}, false, flyEnd);
+  }
+  zoomEl.addEventListener('touchstart', function(e){
+    if(tch && tch.on){ dragOff(); return; } tch = null; if(e.touches.length !== 1 || !Z.nav) return;
+    var q = tpt(e.touches[0]); tch = {x:q.x, y:q.y, on:false, strip:!!e.target.closest('.pmstrip'), lx:q.x, ly:q.y, lt:e.timeStamp, vx:0, vy:0};
   }, {passive:true});
+  zoomEl.addEventListener('touchmove', function(e){
+    if(!tch) return; var q = tpt(e.touches[0]), dx = q.x - tch.x, dy = q.y - tch.y, H = zoomEl.offsetHeight;
+    if(!tch.on){
+      if(tch.side || (Math.abs(dx) < 8 && Math.abs(dy) < 8)) return;
+      if(dy < Math.abs(dx) * 1.1 || calm()){ tch.side = true; return; }
+      flyStart(); flyHide(F.hid || spotReady()); tch.on = true; tch.x = q.x; tch.y = q.y; dx = dy = 0; tch.b = F.st; tch.ctl = zoomEl.classList.contains('ctl'); zoomEl.classList.remove('ctl');
+    }
+    if(e.cancelable) e.preventDefault();
+    var dt = e.timeStamp - tch.lt; if(dt > 0){ tch.vx = .4 * tch.vx + .6 * (q.x - tch.lx) / dt; tch.vy = .4 * tch.vy + .6 * (q.y - tch.ly) / dt; tch.lx = q.x; tch.ly = q.y; tch.lt = e.timeStamp; }
+    if(dy < 0) dy *= .3;
+    var b = tch.b, p = Math.max(0, dy), sc = b.s * (1 - .4 * Math.min(1, p / (H * .7))), rd = Math.min(18, p / 6);
+    flyPut(Object.assign({}, b, {s:sc, x:tch.x + dx + (b.x - tch.x) * sc / b.s, y:tch.y + dy + (b.y - tch.y) * sc / b.s, a:b.a * (1 - .85 * Math.min(1, p / (H * .4))), c:b.c.map(function(c){ return Math.max(c, rd); })}));
+  }, {passive:false});
+  zoomEl.addEventListener('touchend', function(e){
+    if(!tch || !Z.nav) return; var t = tch, q = tpt(e.changedTouches[0]), dx = q.x - t.x, dy = q.y - t.y;
+    if(t.on){
+      if(e.timeStamp - t.lt > 90) t.vx = t.vy = 0;
+      if(t.vy > -.25 && (dy > 90 || (dy > 12 && t.vy > .4))){ tch = null; Z.swipeAt = Date.now(); dismiss({x:t.vx, y:t.vy}); } else dragOff();
+      return;
+    }
+    tch = null; if(!t.strip && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ Z.swipeAt = Date.now(); zoomGo(dx < 0 ? 1 : -1); }
+  }, {passive:true});
+  zoomEl.addEventListener('touchcancel', function(){ if(tch && tch.on) dragOff(); tch = null; }, {passive:true});
   document.addEventListener('keydown', function(e){ if(zoomEl.classList.contains('on') && Z.nav){ if(e.key === 'ArrowRight') zoomGo(1); else if(e.key === 'ArrowLeft') zoomGo(-1); } });
   function infoFromPic(pc){
     return {slug:pc.getAttribute('data-s'), name:pc.getAttribute('data-n'), cue:pc.getAttribute('data-c'), url:pc.getAttribute('data-u'), slot:pc.getAttribute('data-slot'), d:+pc.getAttribute('data-d'), lib:!pc.getAttribute('data-slot')};
   }
   function openZoom(pc){
     var box = pc.closest('#lib,#wk'), pics = Array.prototype.filter.call((box || planEl).querySelectorAll('.pic'), function(x){ return !x.closest('.nope'); }), items = pics.map(infoFromPic), i = pics.indexOf(pc);
-    showZoom(items, i, box ? function(n){ var r = pics[n].closest('.r'); if(r) r.scrollIntoView({block:'center'}); } : null);
+    showZoom(items, i, box ? function(n){ var r = pics[n].closest('.r'); if(r) r.scrollIntoView({block:'center'}); } : null, function(n){
+      if(box) return pics[n];
+      var now = planEl.querySelectorAll('.pic'), nm = Z.nav.items[n].name; return now[n] && now[n].getAttribute('data-n') === nm ? now[n] : [].filter.call(now, function(x){ return x.getAttribute('data-n') === nm; })[0];
+    });
   }
   zoomEl.addEventListener('click', function(e){
     if(Date.now() - (Z.swipeAt || 0) < 450 || !Z.nav || !document.contains(e.target)) return;
     var at = e.target.closest('[data-zat]'), go = e.target.closest('[data-zgo]'), fb = e.target.closest('[data-pmfb]'), x = Z.info;
-    if(e.target.closest('[data-zclose]')){ closeZoom(); return; }
+    if(e.target.closest('[data-zclose]')){ dismiss(); return; }
     if(at){ zoomTo(+at.getAttribute('data-zat')); return; }
     if(go){ zoomGo(+go.getAttribute('data-zgo')); return; }
     if(e.target.closest('[data-pmvid]')){ Z.vid = !Z.vid; paintZoom(0); return; }
@@ -2627,7 +2757,7 @@ html:has(body.playing){overflow:hidden}
     if(e.target.closest('a,button,.pmstrip')) return;
     zoomEl.classList.toggle('ctl');
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zoomEl.classList.contains('on')) closeZoom(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zoomEl.classList.contains('on')) dismiss(); });
   pagerEl.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ') return;
     var pc = e.target.closest('.pic'); if(pc && e.target === pc){ e.preventDefault(); openZoom(pc); }
