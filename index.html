@@ -851,6 +851,8 @@ html:has(body.playing){overflow:hidden}
 .finding .chips{display:none}
 .nohit{margin:28px 0;text-align:center;font-size:15px;color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){.findbox,.finding .findbox{transition:none}}
+.appver .upd{display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:0 18px;height:40px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);font-size:15px}
+.appver .clipby{margin-top:16px}
 </style>
 </head>
 <body>
@@ -2107,10 +2109,10 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.23';
+  var APP_VERSION = '1.1.24';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
-    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '' + (Object.keys(CLIPS).length ? '<br>' + CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
+    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
   }
   function segHtml(attr, label, opts, cur){
     return '<div class="seg" role="group" aria-label="' + label + '">' + opts.map(function(o){ return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>';
@@ -2518,6 +2520,40 @@ html:has(body.playing){overflow:hidden}
     }
   }
   pop.addEventListener('click', setClick); libEl.addEventListener('click', setClick);
+  /* Check for update. In Claude the newest version number is kept in the shared doc app/version: write it there with every new version. Elsewhere it is read from the page on the server. */
+  function newerThan(a, b){ var x = String(a).split('.'), y = String(b).split('.'); for(var i = 0; i < 3; i++){ var d = (+x[i] || 0) - (+y[i] || 0); if(d) return d > 0; } return false; }
+  function latest(){
+    if(window.claude && window.claude.use) return window.claude.use('db').then(function(db){ if(!db) throw 0; return db.doc('app/version').get(); }).then(function(d){ var v = d.exists && d.data().v; if(!v) throw 0; return v; });
+    return fetch('index.html?t=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ var m = /APP_VERSION = '([\d.]+)'/.exec(t); if(!m) throw 0; return m[1]; });
+  }
+  var TRIED = 'gym-update-tried';
+  pop.addEventListener('click', function(e){
+    var b = e.target.closest('[data-upd]'); if(!b || b._busy) return; b._busy = true;
+    var say = function(t, ms){ b.textContent = t; if(ms) setTimeout(function(){ b.textContent = 'Check for update'; b._busy = false; }, ms); };
+    say('Checking\u2026');
+    Promise.race([latest(), new Promise(function(y, n){ setTimeout(n, 9000); })]).then(function(v){
+      if(!newerThan(v, APP_VERSION)){ say('You have the latest version', 2600); return; }
+      var tried = ''; try{ tried = sessionStorage.getItem(TRIED); sessionStorage.setItem(TRIED, v); }catch(x){}
+      if(tried === v){ say('Version ' + v + ' is ready: close the app and reopen it', 6000); return; }
+      say('Loading version ' + v + '\u2026'); save();
+      setTimeout(function(){ if(window.claude && window.claude.use) location.reload(); else location.replace(location.pathname + '?v=' + v); }, 350);
+    }).catch(function(){ say('Couldn\u2019t check, try again', 2600); });
+  });
+  /* Tapping the strip at the top scrolls to the top, like the status bar in iOS apps (a web page never hears taps on the real one). Buttons in the strip keep working; what has scrolled underneath it does not react. */
+  function topStrip(e){
+    if(!e.target.closest || document.querySelector('.pm.on')) return null;
+    var page = wkEl.classList.contains('on') ? [wkEl, '.libtop'] : libEl.classList.contains('on') ? [libEl, '.libtop'] : pop.classList.contains('on') ? [pop.querySelector('.stbody'), '.sthead'] : [PG[state.mode].sc, '.top'];
+    var head = (page[1] === '.top' ? document.getElementById('hdr') : page[1] === '.sthead' ? pop : page[0]).querySelector(page[1]);
+    if(!head || e.clientY > head.getBoundingClientRect().bottom || page[0].scrollTop < 2) return null;
+    if(e.target.closest('.hdr,.sthead,.libhead') && e.target.closest('button,a,input')) return null;
+    return page[0];
+  }
+  window.addEventListener('pointerdown', function(e){ if(!e.button && topStrip(e)) e.stopImmediatePropagation(); }, true);
+  window.addEventListener('click', function(e){
+    var sc = topStrip(e); if(!sc) return; e.stopImmediatePropagation(); e.preventDefault();
+    var all = sc === libEl && !LIBFIND && libEl.querySelector('#chips [data-lk="all"]');
+    if(all) all.click(); else sc.scrollTo({top:0, behavior:window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }, true);
 
   /* enlarged photo. Shown on tap, and kept in step with the voice guide while it plays. */
   var zoomEl = document.getElementById('zoom'), Z = {info:null};
