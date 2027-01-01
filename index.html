@@ -810,6 +810,24 @@ html:has(body.playing){overflow:hidden}
   [data-mag].pmexit>.pmb{translate:none}
   .maglabel{display:inline-block}
 }
+/* looping videos on the cards and in the enlarged view */
+.pic.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.pic.clip video.on,.pmshot video[data-clip].on{opacity:1}
+.pic.clip img,.pic.clip video{object-position:50% 82%}
+.pic.clip .cbg{display:none}
+.pm .pmstrip img.tall{object-position:50% 22%}
+.pmshot video[data-clip]{opacity:0;pointer-events:none}
+/* upright videos in a wide frame: show all of the movement, with a soft fill at the sides */
+:root[data-view="regular"] .pic.clip img,:root[data-view="regular"] .pic.clip video{object-fit:contain}
+:root[data-view="regular"] .pic.clip .cbg{display:block;object-fit:cover;filter:blur(18px) brightness(.82);transform:scale(1.25)}
+@media (min-width:901px){.pic.clip img,.pic.clip video{object-fit:contain}.pic.clip .cbg{display:block;object-fit:cover;filter:blur(8px) brightness(.82);transform:scale(1.25)}}
+.clipby{color:var(--ink-3);font-size:13px;text-decoration:none}
+.clipby:hover{text-decoration:underline}
+.c-more .clipby{display:block;grid-column:1/-1}
+.zby:empty{display:none}
+.zby{margin-top:6px}
+.zby .clipby{color:rgba(255,255,255,.6)}
+.appver .clipby{display:inline-block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -927,6 +945,33 @@ html:has(body.playing){overflow:hidden}
   var YCSECS = YCSECS0.map(function(sc, i){ return {k:'z' + (i + 1), name:sc.name, color:sc.color, share:sc.share * .45, r:sc.r}; });
   YWSECS.forEach(function(sc){ sc.share = sc.share * .55; });
   var YSECS = YWSECS.concat(YCSECS);
+  /* Looping videos, by exercise name. They are filmed by Your Move (ymove.app): free to use in an app with a credit, not to be shared as a collection.
+     The files sit together in clips.json, which is only loaded once a card with a video is on screen. The first frame of each is in DATAIMG as ym-<key>-0. */
+  var CLIPS = {};
+  var CLIPURL = null, CLIPWAIT = null, CLIPT = 0;
+  function picSlug(ex){ return CLIPS[ex.n] ? 'ym-' + CLIPS[ex.n] : ex.db ? slug(ex.db) : ''; }
+  function clipTag(n){ return '<video data-clip="' + CLIPS[n] + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'; }
+  var CLIPBY = '<a class="clipby" target="_blank" rel="noopener noreferrer" href="https://ymove.app/free-exercise-videos">Exercise video by Your Move</a>';
+  function clipLoad(){
+    if(!CLIPWAIT) CLIPWAIT = fetch('clips.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(o){
+      CLIPURL = {}; Object.keys(o).forEach(function(k){ var b = atob(o[k]), a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); CLIPURL[k] = URL.createObjectURL(new Blob([a], {type:'video/mp4'})); });
+      clipSync();
+    }).catch(function(){ CLIPWAIT = null; });
+  }
+  /* plays the videos that are really in view and pauses the rest. Until a video runs, its first frame is shown. */
+  function clipSync(){
+    clearTimeout(CLIPT); CLIPT = 0;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var full = document.querySelector('.pm.on'), cov = document.body.classList.contains('covered');
+    [].forEach.call(document.querySelectorAll('video[data-clip]'), function(v){
+      var card = v.closest('.pic'), go = card ? !full && card.classList.contains('live') && !(cov && v.closest('.app')) : true;
+      if(!go){ if(!v.paused) v.pause(); return; }
+      if(!CLIPURL){ clipLoad(); return; }
+      if(!v.src){ v.muted = true; v.onplaying = function(){ v.classList.add('on'); }; v.src = CLIPURL[v.getAttribute('data-clip')] || ''; }
+      if(v.paused){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    });
+  }
+  function clipSoon(ms){ if(!CLIPT) CLIPT = setTimeout(clipSync, ms || 140); }
   function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   /* C: circuit move. S: strength lift, 4 sets as a base, 2.5 min per set. */
   function C(n,db,reps,f,cue){ return {n:n,db:db,reps:reps,f:f,cue:cue}; }
@@ -1745,12 +1790,13 @@ html:has(body.playing){overflow:hidden}
   function vurl(ex){ return VID[ex.n] ? 'https://www.youtube.com/watch?v=' + VID[ex.n] : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.n + ' proper form'); }
   function playLink(ex){ return '<a class="play" target="_blank" rel="noopener noreferrer" href="' + vurl(ex) + '" aria-label="Watch ' + esc(ex.n) + ' video" title="Watch video">' + PLAY + '</a>'; }
   function frames(ex, cls){
-    var sl = ex.db ? slug(ex.db) : '', k = IMGS[sl] || 0;
+    var sl = picSlug(ex), k = IMGS[sl] || 0;
+    if(CLIPS[ex.n]) return '<img class="cbg" src="' + IMGSRC(sl,0) + '" alt=""><img src="' + IMGSRC(sl,0) + '" alt="">' + clipTag(ex.n);
     if(!k) return '<div class="ph">' + ICON + '</div>';
     return '<img src="' + IMGSRC(sl,0) + '" alt="" loading="lazy">' + (k > 1 ? '<img class="b" src="' + IMGSRC(sl,1) + '" alt="" loading="lazy">' : '');
   }
   function pic(ex, slotId, d){
-    return '<div class="pic" role="button" tabindex="0" data-zoom="1" data-slot="' + (slotId || '') + '" data-d="' + (d === undefined ? '' : d) + '" data-s="' + esc(ex.db ? slug(ex.db) : '') + '" data-n="' + esc(ex.n) + '" data-c="' + esc(ex.cue) + '" data-u="' + esc(vurl(ex)) + '" aria-label="Enlarge ' + esc(ex.n) + '">' + frames(ex) + playLink(ex) + '</div>';
+    return '<div class="pic' + (CLIPS[ex.n] ? ' clip' : '') + '" role="button" tabindex="0" data-zoom="1" data-slot="' + (slotId || '') + '" data-d="' + (d === undefined ? '' : d) + '" data-s="' + esc(picSlug(ex)) + '" data-n="' + esc(ex.n) + '" data-c="' + esc(ex.cue) + '" data-u="' + esc(vurl(ex)) + '" aria-label="Enlarge ' + esc(ex.n) + '">' + frames(ex) + playLink(ex) + '</div>';
   }
 
   /* Technique notes shown when a card is opened: how to do it, then what to watch out for. Matched by movement type, first match wins. */
@@ -1805,7 +1851,7 @@ html:has(body.playing){overflow:hidden}
   }
   function moreHtml(ex){
     var t = tipsFor(ex), li = function(a){ return a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join(''); };
-    return '<div class="c-more"><div><b>How to do it</b><ul>' + li(t.how) + '</ul></div><div class="warn"><b>Watch out for</b><ul>' + li(t.watch) + '</ul></div></div>';
+    return '<div class="c-more"><div><b>How to do it</b><ul>' + li(t.how) + '</ul></div><div class="warn"><b>Watch out for</b><ul>' + li(t.watch) + '</ul></div>' + (CLIPS[ex.n] ? CLIPBY : '') + '</div>';
   }
   var OPEN = {};
 
@@ -2038,10 +2084,10 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.20';
+  var APP_VERSION = '1.1.21';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
-    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '</p></div></div>';
+    return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '' + (Object.keys(CLIPS).length ? '<br>' + CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
   }
   function segHtml(attr, label, opts, cur){
     return '<div class="seg" role="group" aria-label="' + label + '">' + opts.map(function(o){ return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>';
@@ -2227,8 +2273,8 @@ html:has(body.playing){overflow:hidden}
   var COVERT = 0;
   /* call before a page starts to move. Hiding waits until the movement is over; hold = a finger is still dragging */
   function cover(hold){
-    clearTimeout(COVERT); document.body.classList.remove('covered');
-    if(hold !== true) COVERT = setTimeout(function(){ if([pop, libEl, wkEl].some(function(x){ return x.classList.contains('on'); })) document.body.classList.add('covered'); }, 560);
+    clearTimeout(COVERT); document.body.classList.remove('covered'); clipSoon(300);
+    if(hold !== true) COVERT = setTimeout(function(){ if([pop, libEl, wkEl].some(function(x){ return x.classList.contains('on'); })) document.body.classList.add('covered'); clipSync(); }, 560);
   }
   [libEl, wkEl].forEach(function(el){ var t = 0; el.addEventListener('scroll', function(e){ if(e.target !== el) return; if(!t) el.classList.add('rolling'); clearTimeout(t); t = setTimeout(function(){ t = 0; el.classList.remove('rolling'); }, 180); }, {passive:true}); });
   /* The filter row follows the list in one continuous glide. A new target only bends the movement, it never restarts it. */
@@ -2429,15 +2475,15 @@ html:has(body.playing){overflow:hidden}
     var many = items.length > 1;
     return '<div class="pmstage"></div><div class="pmshade"></div><div class="pmctl"><div class="pmtop"><button class="pmexit" type="button" data-zclose="1"><span class="pmb">' + I_BACK + '</span>Back</button><div class="pmr"><span class="zvid"></span><span class="pmrate"></span></div></div>' +
       (many ? '<button class="zarr" type="button" data-zgo="-1" aria-label="Previous photo">' + I_BACK + '</button><button class="zarr" type="button" data-zgo="1" aria-label="Next photo">' + I_FWD + '</button>' : '') +
-      '<div class="pmbot"><div class="zinfo"><b></b><span></span></div><div class="pmstrip">' + (many ? items.map(function(x, i){ return thumbBtn(x, 'data-zat="' + i + '"'); }).join('') : '') + '</div></div></div>';
+      '<div class="pmbot"><div class="zinfo"><b></b><span></span><div class="zby"></div></div><div class="pmstrip">' + (many ? items.map(function(x, i){ return thumbBtn(x, 'data-zat="' + i + '"'); }).join('') : '') + '</div></div></div>';
   }
   /* fills the screen with one move. dir: 1 next, -1 previous, 0 no slide */
   function paintZoom(dir, still){
     var n = Z.nav, x = Z.info = n.items[n.i], vid = VID[x.name] || '', strip = zq('.pmstrip'), cur = null;
     zq('.pmstage').innerHTML = '<div class="pmshot' + (dir > 0 ? ' next' : dir < 0 ? ' prev' : '') + '">' + shot({info:x, vid:vid}, !!Z.vid) + '</div>';
-    zq('.zvid').innerHTML = x.url && !CLIPS[x.name] ? vidBtn(vid, x.url, !!Z.vid) : '';
+    zq('.zvid').innerHTML = x.url ? vidBtn(vid, x.url, !!Z.vid) : '';
     zq('.pmrate').innerHTML = x.slot || x.lib ? rateBtns(x.name) : '';
-    zq('.zinfo b').textContent = x.name; zq('.zinfo span').textContent = x.cue || '';
+    zq('.zinfo b').textContent = x.name; zq('.zinfo span').textContent = x.cue || ''; zq('.zby').innerHTML = CLIPS[x.name] ? CLIPBY : ''; clipSync();
     var pv = zq('[data-zgo="-1"]'), nx = zq('[data-zgo="1"]'); if(pv){ pv.disabled = n.i === 0; nx.disabled = n.i === n.items.length - 1; }
     [].forEach.call(strip.children, function(b, i){ b.setAttribute('aria-current', String(i === n.i)); if(i === n.i) cur = b; });
     if(cur){ var mid = function(){ if(cur.isConnected) strip.scrollTo({left:cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior:still ? 'auto' : 'smooth'}); }; if(still) mid(); else { clearTimeout(Z.mid); Z.mid = setTimeout(mid, 240); } }
@@ -2450,7 +2496,7 @@ html:has(body.playing){overflow:hidden}
   }
   function closeZoom(){
     if(!zoomEl.classList.contains('on')) return;
-    clearTimeout(Z.mid); zoomEl.classList.remove('on', 'ctl'); zoomEl.innerHTML = ''; Z.info = Z.nav = null;
+    clearTimeout(Z.mid); zoomEl.classList.remove('on', 'ctl'); zoomEl.innerHTML = ''; Z.info = Z.nav = null; clipSoon();
     if(Z.from && Z.from.isConnected && Z.from !== document.body) Z.from.focus({preventScroll:true}); Z.from = null;
   }
   function zoomTo(i){ var n = Z.nav, d; if(!n || i < 0 || i >= n.items.length || i === n.i) return; d = i - n.i; n.i = i; paintZoom(d); if(n.onMove) n.onMove(i); }
@@ -2608,8 +2654,7 @@ html:has(body.playing){overflow:hidden}
     return q;
   }
   function fmtT(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  /* play mode screen. CLIPS maps an exercise name to a looping video file, e.g. {"Plank": "video/plank.mp4"}. A move without a clip shows its photos. */
-  var CLIPS = {};
+  /* play mode screen */
   /* claude.ai blocks other sites inside an artifact, so YouTube only plays in place on the web version. */
   var CANEMBED = /\.github\.io$/.test(location.hostname);
   var el = function(id){ return document.getElementById(id); };
@@ -2622,10 +2667,10 @@ html:has(body.playing){overflow:hidden}
   function stepAt(t){ for(var i = G.q.length - 1; i > 0; i--) if(t >= G.q[i].at && G.q[i].kind !== 'end') return i; return 0; }
   function rateBtns(n){ return [[1,'Like',THUP],[-1,'Dislike',THDN]].map(function(x){ return '<button type="button" class="pmb" data-pmfb="' + x[0] + '" aria-pressed="' + (state.fb[n] === x[0]) + '" aria-label="' + x[1] + ' ' + esc(n) + '" title="' + x[1] + '">' + x[2] + '</button>'; }).join(''); }
   function vidBtn(vid, url, on){ return CANEMBED && vid ? '<button class="pmb" type="button" data-pmvid="1" aria-pressed="' + on + '" aria-label="Show video" title="Show video">' + I_VID + '</button>' : '<a class="pmb" target="_blank" rel="noopener noreferrer" href="' + url + '" aria-label="Watch video on YouTube" title="Watch video on YouTube">' + I_VID + '</a>'; }
-  function thumbBtn(f, attr){ return '<button type="button" ' + attr + ' aria-label="Go to ' + esc(f.name) + '">' + (IMGS[f.slug] ? '<img loading="lazy" src="' + IMGSRC(f.slug,0) + '" alt="">' : '<span class="ph">' + ICON + '</span>') + '<em>' + esc(f.name) + '</em></button>'; }
+  function thumbBtn(f, attr){ return '<button type="button" ' + attr + ' aria-label="Go to ' + esc(f.name) + '">' + (IMGS[f.slug] ? '<img loading="lazy"' + (/^ym-/.test(f.slug) ? ' class="tall"' : '') + ' src="' + IMGSRC(f.slug,0) + '" alt="">' : '<span class="ph">' + ICON + '</span>') + '<em>' + esc(f.name) + '</em></button>'; }
   function shot(st, vidOn){
     var f = st.info, k = f.slug ? (IMGS[f.slug] || 0) : 0, bg = k ? '<img class="bg" src="' + IMGSRC(f.slug,0) + '" alt="">' : '';
-    if(CLIPS[f.name]) return bg + '<video src="' + CLIPS[f.name] + '" autoplay muted loop playsinline></video>';
+    if(CLIPS[f.name]) return bg + '<img src="' + IMGSRC(f.slug,0) + '" alt="' + esc(f.name) + '">' + clipTag(f.name);
     if(CANEMBED && vidOn && st.vid) return '<iframe title="' + esc(f.name) + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + st.vid + '?autoplay=1&mute=1&loop=1&playlist=' + st.vid + '&controls=0&playsinline=1&rel=0"></iframe>';
     return k ? bg + '<img src="' + IMGSRC(f.slug,0) + '" alt="' + esc(f.name) + '">' + (k > 1 ? '<img class="b" src="' + IMGSRC(f.slug,1) + '" alt="">' : '') : '<div class="ph">' + ICON + '</div>';
   }
@@ -2637,7 +2682,7 @@ html:has(body.playing){overflow:hidden}
     hello.innerHTML = mv ? '' : '<b>' + esc(st.info.name) + '</b><span>' + esc(st.info.sub || st.info.cue || '') + '</span>';
     showFb(st);
     el('pmVid').innerHTML = !mv || CLIPS[st.name] ? '' : vidBtn(st.vid, st.info.url, !!G.vid);
-    el('pPrev').disabled = G.i === 0; el('pNext').disabled = st.kind === 'end';
+    clipSync(); el('pPrev').disabled = G.i === 0; el('pNext').disabled = st.kind === 'end';
     var nx = G.q[G.i + 1]; if(nx && nx.info.slug && IMGS[nx.info.slug]) (new Image()).src = IMGSRC(nx.info.slug,0);
     markThumb(G.i);
   }
@@ -2835,7 +2880,7 @@ html:has(body.playing){overflow:hidden}
   var SEEN = new Set(), LIVEIO = window.IntersectionObserver ? new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) SEEN.add(x.target); else SEEN.delete(x.target); }); if(!SLIDE && !pagerEl.classList.contains('moving')) liveNow(); }, {threshold:.15}) : null;
   function liveNow(){
     [].forEach.call(document.querySelectorAll('.pic.live'), function(x){ if(!SEEN.has(x)) x.classList.remove('live'); });
-    SEEN.forEach(function(x){ if(x.isConnected) x.classList.add('live'); else SEEN.delete(x); });
+    SEEN.forEach(function(x){ if(x.isConnected) x.classList.add('live'); else SEEN.delete(x); }); clipSoon();
   }
   function watch(plan){ [].forEach.call(plan.querySelectorAll('.pic'), function(x){ if(LIVEIO) LIVEIO.observe(x); else x.classList.add('live'); }); }
   /* keep the right page in view when the screen turns or the view size changes */
