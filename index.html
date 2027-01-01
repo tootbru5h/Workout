@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="dark">
 <title>Workout</title>
 <meta name="claude:search" content="Workout planner for gym, yoga and neck routines. Pick a length, shuffle and like moves, then press play for a full-screen guided session with voice, exercise photos, a thumbnail strip and a timeline. Dark, clean, glass-style buttons.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#121214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Workout">
@@ -430,8 +430,8 @@ html.btn-hold,html.btn-hold *{-webkit-user-select:none!important;user-select:non
 .mtog,.top .mtog{border-radius:999px!important}
 .mtog button,.top .mtog button{border-radius:999px!important}
 /* True black background, darker grays, full-bleed on phones */
-:root:root{--bg:#000;--canvas:#000;--field:#1a1a1a;--field-hover:#262626;--chip:#262626;--line:#181818;--line-strong:#2a2a2a;--band:#000;--row-hover:#0b0b0b;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.1);--card-h:rgba(255,255,255,.13);--gfill:rgba(255,255,255,.1)}
-html,body{background:#000!important}
+:root:root{--bg:#121214;--canvas:#121214;--field:#222225;--field-hover:#2c2c30;--chip:#2c2c30;--line:#242427;--line-strong:#2a2a2a;--band:#121214;--row-hover:#1a1a1c;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.1);--card-h:rgba(255,255,255,.13);--gfill:rgba(255,255,255,.1)}
+html,body{background:#121214!important}
 @media (max-width:640px){
 :root:root{padding-bottom:0!important}
 .app{padding:0!important}
@@ -476,7 +476,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 .playing .fab{display:none}
 
 /* ---- Notes styling: same dark glass, floating header and footer, edge blur, collapsing title ---- */
-:root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#000}
+:root:root:root{--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#121214}
 .top .mtog,.chip:not([aria-pressed="true"]){background:var(--gfill);box-shadow:var(--gedge)}
 .top .mtog,.top .sbtn,.top .addb,.libtop .sbtn,.libacts .addb,.sthead .sbtn,.fab{-webkit-backdrop-filter:blur(28px) saturate(180%) brightness(.72);backdrop-filter:blur(28px) saturate(180%) brightness(.72)}
 /* these float straight over photos: a light tint, and the backdrop itself is dimmed so icons stay readable */
@@ -512,7 +512,7 @@ section:first-of-type>.sec{margin-top:24px!important}
 @media (min-width:641px){.app{padding-top:0;padding-bottom:0}.sheet{border-radius:0}.hdr>.top{padding-top:calc(16px + env(safe-area-inset-top,0px))}}
 
 /* ---- Settings: full-screen page in the Notes style ---- */
-#pop{inset:0!important;width:auto;height:auto;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;background:#000;overflow:hidden;color:#f2f2f4}
+#pop{inset:0!important;width:auto;height:auto;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;background:#121214;overflow:hidden;color:#f2f2f4}
 @media (max-width:600px){
   /* Settings rises from the bottom and drops back down; only the pages inside it slide sideways */
   .pop:not(#lib,#wk)#pop{transform:translateY(100%);opacity:1;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
@@ -580,7 +580,7 @@ button.hrow{cursor:pointer}
 .stbtns .addb{height:40px;font-size:15px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge)}
 @media (min-width:601px){.srow .eqimg{width:42px;height:28px}}
 /* exercise library: a sub-page of Settings, same bar, same column */
-:is(#lib,#wk).pop{background:#000;box-shadow:none;scrollbar-width:none}
+:is(#lib,#wk).pop{background:#121214;box-shadow:none;scrollbar-width:none}
 .stbody{scrollbar-width:none}
 :is(#lib,#wk)::-webkit-scrollbar,.stbody::-webkit-scrollbar{display:none}
 .libin{max-width:640px;padding:0}
@@ -677,7 +677,7 @@ section.skip>.sec h2{opacity:.5}
 
 /* play mode: full-bleed picture, controls on tap */
 html:has(body.playing){overflow:hidden}
-.pm{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;background:#000;color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--px:max(20px,env(safe-area-inset-left,0px));--pt:max(18px,env(safe-area-inset-top,0px));--pb:max(18px,env(safe-area-inset-bottom,0px))}
+.pm{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;background:#121214;color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--px:max(20px,env(safe-area-inset-left,0px));--pt:max(18px,env(safe-area-inset-top,0px));--pb:max(18px,env(safe-area-inset-bottom,0px))}
 .pm.on{display:block}
 .pm [hidden]{display:none!important}
 .pm button,.pm a{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:none}
@@ -2115,7 +2115,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.33';
+  var APP_VERSION = '1.1.34';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2634,7 +2634,7 @@ html:has(body.playing){overflow:hidden}
     var el = zq('.zfly'), bg = zq('.pmshot .bg'), W = zoomEl.offsetWidth, H = zoomEl.offsetHeight; if(!el) return; F.st = q;
     el.style.transform = 'translate(' + (q.x - q.s * (q.l + q.r) / 2).toFixed(2) + 'px,' + (q.y - q.s * (q.t + q.b) / 2).toFixed(2) + 'px) scale(' + q.s.toFixed(5) + ')';
     el.style.clipPath = el.style.webkitClipPath = 'inset(' + [q.t, W - q.r, H - q.b, q.l].map(function(v){ return v.toFixed(2) + 'px'; }).join(' ') + ' round ' + q.c.map(function(v){ return (v / q.s).toFixed(2) + 'px'; }).join(' ') + ')';
-    el.style.opacity = q.o; zoomEl.style.background = 'rgba(0,0,0,' + q.a.toFixed(3) + ')'; if(bg) bg.style.opacity = (q.a * q.a).toFixed(3);
+    el.style.opacity = q.o; zoomEl.style.background = 'rgba(18,18,20,' + q.a.toFixed(3) + ')'; if(bg) bg.style.opacity = (q.a * q.a).toFixed(3);
   }
   function flyEnd(){
     cancelAnimationFrame(F.raf); F.raf = 0; F.tok++; F.st = null; if(F.hid) F.hid.style.visibility = ''; F.hid = null; zoomEl.style.background = '';
