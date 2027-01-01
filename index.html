@@ -873,28 +873,34 @@ html:has(body.playing){overflow:hidden}
 .appver .clipby{margin-top:16px}
 /* light look. Photos and play mode keep the dark look, so the picture stays the brightest thing on screen. */
 :root{--tx:#f2f2f4;--tx2:#9d9da3;--panel:#1c1c1e;--chev:#66666c;--w:255,255,255}
-:root[data-look="light"]:root:root:root{color-scheme:light;--bg:#f4f4f6;--canvas:#f4f4f6;--edge:#f4f4f6;--band:#f4f4f6;--field:#ececef;--field-hover:#e3e3e7;--chip:#eeeef1;--line:#e6e6ea;--line-strong:#dadade;--row-hover:#fafafb;--knob:#fff;--track:#d9d9de;--ink:#161618;--ink-2:#55555b;--ink-3:#6a6a70;--acc:#2b7de9;--sel:#e6f0fe;--card:#fff;--card-h:#fbfbfc;--tx:#161618;--tx2:#6a6a70;--panel:#fff;--chev:#a3a3aa;--w:0,0,0;--selbg:rgba(0,0,0,.085);
-  --gfill:linear-gradient(180deg,rgba(0,0,0,.055) 0%,rgba(0,0,0,.07) 100%);--gact:rgba(0,0,0,.08);--gedge:inset 0 0 0 .5px rgba(0,0,0,.07),inset 0 5px 5px -5px #fff,inset 0 -5px 5px -5px rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.05),0 3px 10px rgba(0,0,0,.05)}
+:root[data-look="light"]:root:root:root{color-scheme:light;--bg:#f4f4f6;--canvas:#f4f4f6;--edge:#f4f4f6;--band:#f4f4f6;--field:#ececef;--field-hover:#e3e3e7;--chip:#eeeef1;--line:#e6e6ea;--line-strong:#dadade;--row-hover:#fafafb;--knob:#fff;--track:#d9d9de;--ink:#161618;--ink-2:#55555b;--ink-3:#6a6a70;--acc:#2b7de9;--sel:#e6f0fe;--card:#fff;--card-h:#fbfbfc;--tx:#161618;--tx2:#6a6a70;--panel:#fff;--chev:#a3a3aa;--w:0,0,0;--selbg:rgba(0,0,0,.06);
+  --gfill:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.42) 100%);--gact:rgba(0,0,0,.06);--gedge:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 4px 5px -3px #fff,inset 0 -4px 5px -3px #fff,0 1px 2px rgba(0,0,0,.05)}
 :root[data-look="light"]:root:root:root .pm{color-scheme:dark;--bg:#121214;--canvas:#121214;--field:#222225;--field-hover:#2c2c30;--chip:#2c2c30;--line:#242427;--line-strong:#2a2a2a;--band:#121214;--row-hover:#1a1a1c;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.1);--card-h:rgba(255,255,255,.13);--gfill:rgba(255,255,255,.1);--ink:#ececec;--ink-2:#b4b4b4;--ink-3:#8f8f8f;--acc:#4da3ff;--tx:#f2f2f4;--tx2:#9d9da3;--panel:#1c1c1e;--chev:#66666c;--w:255,255,255;--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#121214;--selbg:rgba(0,0,0,.42)}
-:root[data-look="light"] :is(.top .mtog,.top .sbtn,.top .addb,.lfoot .fab,.sthead .sbtn,.libtop .sbtn,.libtop .addb,.findbox input){background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.56));-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.07),inset 0 6px 6px -5px #fff,inset 0 -6px 6px -5px #fff,0 1px 3px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.09)}
+/* one glass for every control: white fill, blur picks up what is behind it, bright top and bottom edge. Buttons on a solid card skip the blur, which has nothing to pick up there. */
+:root[data-look="light"]:root:root :is(.top .mtog,.top .sbtn,.top .addb,.sec .sacts .addb,.sec .sacts .sbtn,.fab,.sthead .sbtn,.libtop .sbtn,.libtop .addb,.stbtns .addb,.upd,.donebtn,.undob,.findbox input,.r .c-fb .sbtn,.srow .sbtn,.srow .seg,.secpanel .tpstep .sbtn,.secpanel .tprec:not([aria-pressed="true"]),.lrow .lfb .sbtn){background:var(--gfill);box-shadow:var(--gedge)}
+:root[data-look="light"]:root:root :is(.top .mtog,.top .sbtn,.top .addb,.sec .sacts .addb,.sec .sacts .sbtn,.fab,.sthead .sbtn,.libtop .sbtn,.libtop .addb,.stbtns .addb,.upd,.donebtn,.undob,.findbox input){-webkit-backdrop-filter:blur(4px) saturate(1.7);backdrop-filter:blur(4px) saturate(1.7)}
+:root[data-look="light"]:root:root :is(.top .addb,.sec .sacts .addb)[aria-expanded="true"]{background:rgba(0,0,0,.06)}
+:root[data-look="light"]:root:root :is(.sbtn,.addb,.upd,.donebtn,.undob,.tprec):active:not(:disabled){background:rgba(0,0,0,.06)}
+@media (hover:hover){:root[data-look="light"]:root:root :is(.sbtn,.addb,.upd,.donebtn,.undob,.tprec,.mtog button,.seg button):not([aria-pressed="true"],:disabled,:active):hover{background:rgba(0,0,0,.05);border-radius:999px;filter:none}}
+:root[data-look="light"]:root:root :is(.sbtn:not(.fab),.addb):disabled{opacity:.3}
+/* the selected icon in a switch sits in a circle */
+:root[data-look="light"] .top .mtog>i{width:calc(var(--nav) - 6px);left:calc(3px + (var(--segw) - var(--nav) + 6px) / 2)}
+:root[data-look="light"] .seg.ic button[aria-pressed="true"]::before{width:34px;left:calc(50% - 17px)}
 :root[data-look="light"] :is(.top .mtog svg,.top .sbtn svg,.fab svg){filter:none}
 :root[data-look="light"] :is(.sbtn,.addb)[aria-pressed="true"]{color:var(--ink)}
-:root[data-look="light"] .srow .seg{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.07),inset 0 5px 5px -5px rgba(0,0,0,.06)}
-:root[data-look="light"] .pic .play{color:#fff}
+:root[data-look="light"]:root .pic .play{background:rgba(255,255,255,.74);color:#161618;box-shadow:var(--gedge)}
 :root[data-look="light"] .r .pill{background:rgba(0,0,0,.06);color:var(--ink-2)}
-:root[data-look="light"] .r .c-fb .sbtn{background:var(--gfill);box-shadow:var(--gedge)}
-:root[data-look="light"] .upd{--gfill:#fff}
-:root[data-look="light"] :is(.scard,.r:not(.th),.lrow,.secpanel){--gfill:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.065) 100%)}
+:root[data-look="light"] :is(.scard,.r:not(.th),.lrow,.secpanel){--gfill:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.42) 100%);--gedge:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 4px 5px -3px #fff,inset 0 -4px 5px -3px #fff,0 1px 2px rgba(0,0,0,.05)}
 :root[data-look="light"] .player{background:rgba(255,255,255,.72)}
 :root[data-look="light"] .totpanel{box-shadow:0 12px 32px rgba(0,0,0,.14)}
 :root[data-look="light"] .popscrim.on,:root[data-look="light"] .popscrim{background:rgba(0,0,0,.3)}
 :root[data-look="light"]:root:root .rec{background:#dff3e4;color:#1d6b34}
 :root[data-look="light"]:root:root .rec.hard,:root[data-look="light"] .c-more .warn li::before{background:#fde3e0;color:#b3261e}
 :root[data-look="light"] .c-more .warn b{color:#b3261e}
-:root[data-look="light"] #lib .libhead .chip{background:rgba(255,255,255,.92)}
-:root[data-look="light"] #lib .libhead .chip:not(.star)::before{background:#d9d9de}
+:root[data-look="light"] #lib .libhead .chip{background:linear-gradient(180deg,#f7f7f9,#f9f9fa)}
+:root[data-look="light"] #lib .libhead .chip:not(.star)::before{background:rgba(0,0,0,.06)}
 :root[data-look="light"] #lib .libhead .chip[aria-pressed="true"]:not(.star){color:var(--ink)}
-@media (hover:hover){:root[data-look="light"] #lib .libhead .chip:not([aria-pressed="true"]):hover{background:#ececef}}
+@media (hover:hover){:root[data-look="light"] #lib .libhead .chip:not([aria-pressed="true"]):hover{background:#ebebed}}
 .srow .seg.ic{grid-template-columns:repeat(3,1fr)}
 .seg.ic button{display:grid;place-items:center;padding:0}
 .seg.ic svg{display:block;width:18px;height:18px}
@@ -2155,7 +2161,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.36';
+  var APP_VERSION = '1.1.37';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
