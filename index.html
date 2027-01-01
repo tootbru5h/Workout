@@ -10,12 +10,12 @@
 <script src="js/gym-cloud.js"></script>
 <script>document.documentElement.setAttribute('data-theme','dark');</script>
 <meta name="color-scheme" content="dark">
-<title>🏋️ Workout plan 1.1</title>
+<title>Workout</title>
 <meta name="claude:search" content="Workout planner for gym, yoga and neck routines. Pick a length, shuffle and like moves, then press play for a full-screen guided session with voice, exercise photos, a thumbnail strip and a timeline. Dark, clean, glass-style buttons.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gym plan">
+<meta name="apple-mobile-web-app-title" content="Workout">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-light-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-light-48.png">
@@ -2115,7 +2115,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.27';
+  var APP_VERSION = '1.1.28';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';

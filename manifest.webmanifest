@@ -1,6 +1,6 @@
 {
- "name": "Gym Session Planner",
- "short_name": "Gym plan",
+ "name": "Workout",
+ "short_name": "Workout",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
