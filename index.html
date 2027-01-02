@@ -1465,6 +1465,9 @@ html:has(body.playing){overflow:hidden}
   }
   var NPOOL = {"ny1a": ["Diaphragmatic breathing", "Shoulder shrugs", "Overhead reach"], "ny1b": ["Shoulder circles", "Chin nods", "Elbow circles"], "ny2a": ["Thoracic extension over a towel", "Chair thoracic extension", "Upper back stretch", "Middle back stretch"], "ny2b": ["Open book rotation", "Thread the needle", "Seated spinal twist", "Dynamic back stretch"], "ny2c": ["Cat-cow", "Sphinx pose", "Child\u2019s pose"], "ny3a": ["Levator scapulae stretch", "Side neck stretch", "Chin to chest stretch"], "ny3b": ["Gentle neck turns", "Chin tuck stretch", "Isometric neck press, sides"], "ny3c": ["Upper neck release", "Doorway chest stretch", "Wall chest opener", "Chest stretch"], "ny4a": ["Lying chin tuck", "Wall chin tuck", "Isometric neck press, front and back", "Isometric neck press, sides"], "ny4b": ["Wall angels", "Shoulder blade squeeze", "Elbows back", "Arm circles"], "ny4c": ["Prone Y raise", "Prone T arm reach", "Superman lift"]};
   Object.keys(NPOOL).forEach(function(k){ LIB[k] = NPOOL[k].map(function(n){ var e = findEx(n); return e ? {n:e.n, db:e.db, reps:e.reps, f:e.f, cue:e.cue, eq:e.eq} : null; }).filter(Boolean); });
+  /* more to choose from in the yoga sections that could run out. Always at the end: picks are stored by position. */
+  var YMORE = {cy1a:['Diaphragmatic breathing'], cy4a:['Levator scapulae stretch','Chin to chest stretch'], cy4b:['Gentle neck turns','Upper neck release']};
+  Object.keys(YMORE).forEach(function(k){ YMORE[k].forEach(function(n){ var e = findEx(n); if(e) LIB[k].push({n:e.n, db:e.db, reps:e.reps, f:e.f, cue:e.cue, eq:e.eq}); }); });
   LIB["d1s1"].push(S("Barbell back squat","Barbell Squat","6-8","Legs","Bar on the upper back, sit between the hips, chest tall."));
   LIB["d1s1"].push(S("Front barbell squat","Front Barbell Squat","6-8","Legs","Bar on the front shoulders, elbows high, stay upright."));
   LIB["d1s1"].push(S("Wide-stance barbell squat","Wide Stance Barbell Squat","6-8","Legs","Toes slightly out, knees track over the toes."));
@@ -1773,11 +1776,11 @@ html:has(body.playing){overflow:hidden}
         for(i = 0; i < lib.length; i++){ if(lib[i].n === 'Treadmill run' && ok(lib[i]) && !disliked(lib[i])){ pick = i; state.picks[d][s.id] = i; break; } }
       }
       if(pick < 0 && typeof st === 'number' && st >= 0 && st < lib.length && ok(lib[st])){
-        /* a repeated or disliked move also stays when the pool has nothing better, instead of being drawn again on every redraw */
+        /* a disliked move also stays when the pool has nothing better, instead of being drawn again on every redraw. A repeated one never stays. */
         var rank = function(e){ return used[e.n] ? 3 : disliked(e) ? 2 : 1; }, mine = rank(lib[st]);
-        if(mine === 1 || (!s.xn && !lib.some(function(e){ return ok(e) && rank(e) < mine; }))) pick = st;
+        if(mine === 1 || (mine < 3 && !s.xn && !lib.some(function(e){ return ok(e) && rank(e) < mine; }))) pick = st;
       }
-      for(var tr = [[0,1],[1,1],[0,0],[1,0],[2,1],[2,0],[3,0]], t = 0; pick < 0 && t < (s.xn ? 4 : tr.length); t++){
+      for(var tr = [[0,1],[1,1],[0,0],[1,0],[2,1],[2,0]], t = 0; pick < 0 && t < (s.xn ? 4 : tr.length); t++){
         /* a move with a picture goes before one without */
         var cand = []; tier = tr[t][0];
         for(i = 0; i < lib.length; i++){
@@ -1887,16 +1890,16 @@ html:has(body.playing){overflow:hidden}
   }
   function reroll(d, s){
     var lib = LIB[s.lib], cur = idxOf(d, s), used = usedNames(d, s.id), other = otherNames(d);
-    var t0 = [], t1 = [], t2 = [], t3 = [];
+    var t0 = [], t1 = [], t3 = [];
     lib.forEach(function(e, i){
       if(i === cur || !ok(e)) return;
+      if(used[e.n]) return; /* never the same move twice in a day */
       if(disliked(e)) t3.push(i);
-      else if(used[e.n]) t2.push(i);
       else if(other[e.n]) t1.push(i);
       else t0.push(i);
     });
     var pics = function(a){ return a.filter(function(i){ return hasPic(lib[i]); }); };
-    var from = [pics(t0), pics(t1), t0, t1, pics(t2), t2, t3].filter(function(a){ return a.length; })[0] || [];
+    var from = [pics(t0), pics(t1), t0, t1, t3].filter(function(a){ return a.length; })[0] || [];
     if(!from.length) return;
     state.picks[d][s.id] = wpick(lib, from, d);
   }
@@ -2347,7 +2350,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.44';
+  var APP_VERSION = '1.1.45';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2786,17 +2789,22 @@ html:has(body.playing){overflow:hidden}
     return fetch('index.html?t=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ var m = /APP_VERSION = '([\d.]+)'/.exec(t); if(!m) throw 0; return m[1]; });
   }
   var TRIED = 'gym-update-tried';
+  function reopen(v){ save(); setTimeout(function(){ if(window.claude && window.claude.use) location.reload(); else location.replace(location.pathname + '?v=' + v); }, 350); }
   pop.addEventListener('click', function(e){
     var b = e.target.closest('[data-upd]'); if(!b || b._busy) return; b._busy = true;
     var say = function(t, ms){ b.textContent = t; if(ms) setTimeout(function(){ b.textContent = 'Check for update'; b._busy = false; }, ms); };
     say('Checking\u2026');
-    Promise.race([latest(), new Promise(function(y, n){ setTimeout(n, 9000); })]).then(function(v){
+    Promise.race([latest(), new Promise(function(y, n){ setTimeout(n, 11000); })]).then(function(v){
       if(!newerThan(v, APP_VERSION)){ say('You have the latest version', 2600); return; }
       var tried = ''; try{ tried = sessionStorage.getItem(TRIED); sessionStorage.setItem(TRIED, v); }catch(x){}
       if(tried === v){ say('Version ' + v + ' is ready: close the app and reopen it', 6000); return; }
-      say('Loading version ' + v + '\u2026'); save();
-      setTimeout(function(){ if(window.claude && window.claude.use) location.reload(); else location.replace(location.pathname + '?v=' + v); }, 350);
-    }).catch(function(){ say('Couldn\u2019t check, try again', 2600); });
+      say('Loading version ' + v + '\u2026'); reopen(v);
+    }).catch(function(){
+      /* A failed connection stays failed until the page loads again, so checking once more is no use. Reload instead: that also brings the newest version. */
+      var at = 0; try{ at = +sessionStorage.getItem(TRIED + '-at') || 0; sessionStorage.setItem(TRIED + '-at', Date.now()); }catch(x){ at = Date.now(); }
+      if(Date.now() - at < 120000){ say('Close the app and reopen it', 6000); return; }
+      say('Reloading\u2026'); reopen(Date.now());
+    });
   });
   /* Tapping the strip at the top scrolls to the top, like the status bar in iOS apps (a web page never hears taps on the real one). Buttons in the strip keep working; what has scrolled underneath it does not react. */
   function topStrip(e){
