@@ -625,7 +625,7 @@ button.hrow{cursor:pointer}
 .top .mtog button,.seg button{position:relative;transform:none!important}
 .top .mtog button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:none;color:var(--tx)}
 .seg button[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;border-radius:999px;background:var(--selbg);pointer-events:none}
-.seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pm .pmask .no{font-weight:400}
+.seg button,.tab,.addb,.chip,.donebtn,.rec,.ord .on,.lh .sub,.ticks button[aria-pressed="true"],.pm .pmexit,.pm .pmask .ok,.pmask .no{font-weight:400}
 
 /* navigation buttons only: 44px on phones, 40px on larger screens (icons 25 and 23). Buttons in lists and cards keep their own size. */
 :root{--nav:46px;--navi:26px;--segw:46px;--segi:20px;--bar:max(60px,calc(var(--nav) + 16px))}
@@ -755,8 +755,8 @@ html:has(body.playing){overflow:hidden}
 .pmask b{font-size:17px;font-weight:600}
 .pmask p{margin:6px 8px 20px;font-size:15px;line-height:1.45;color:#9d9da3}
 .pm .pmask .ok{display:block;width:100%;height:40px;border-radius:999px;background:var(--ink);color:#000;font-size:15px;font-weight:400}
-.pm .pmask .no{display:block;width:100%;height:40px;margin-top:10px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);font-size:15px;font-weight:400}
-@media (hover:hover){.pm .pmask .ok:hover{background:#fff}.pm .pmask .no:hover{background:rgba(var(--w),.15)}}
+.pmask .no{display:block;width:100%;height:40px;margin-top:10px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);font-size:15px;font-weight:400}
+@media (hover:hover){.pm .pmask .ok:hover{background:#fff}.pmask .no:hover{background:rgba(var(--w),.15)}}
 @media (min-width:700px){.pmhead b{font-size:28px}.pmhead span{font-size:17px}.pmhello b{font-size:48px}.pmhello span{font-size:21px}.pmtip{font-size:18px}.pm .pmpp{width:84px;height:84px}.pmpp svg{width:34px;height:34px}.pmmid{gap:24px}.pmstrip{height:132px}.pm .pmstrip button{width:158px;height:90px}.pm .pmstrip button[aria-current="true"]{width:212px;height:120px}}
 @media (max-height:480px){.pmstrip{height:78px}.pm .pmstrip button{width:88px;height:50px}.pm .pmstrip button[aria-current="true"]{width:120px;height:70px}.pmmid{top:42%}}
 @media (prefers-reduced-motion:reduce){.pmshot img.b{animation:none}}
@@ -814,6 +814,13 @@ html:has(body.playing){overflow:hidden}
 }
 @media (min-width:700px){.zinfo b{font-size:28px}.zinfo span{font-size:17px}}
 @media (max-height:480px){.zinfo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}.zm .pmstrip{margin-top:8px}}
+/* why a move was disliked: the exit panel of play mode, on top of everything */
+#why{position:fixed;z-index:200;overscroll-behavior:contain;touch-action:none}
+#why[hidden]{display:none}
+#why>div{background:var(--panel);color:var(--tx)}
+#why>div:focus{outline:none}
+#why p{color:var(--tx2)}
+#why .no{border:0;padding:0 16px;color:var(--tx);font-family:inherit;cursor:pointer}
 /* the picture flies between its card and the full screen */
 .zfly{transform-origin:0 0}
 .zfly>*{position:absolute;inset:0;width:100%;height:100%}
@@ -875,7 +882,7 @@ html:has(body.playing){overflow:hidden}
 :root{--tx:#f2f2f4;--tx2:#9d9da3;--panel:#1c1c1e;--chev:#66666c;--w:255,255,255}
 :root[data-look="light"]:root:root:root{color-scheme:light;--bg:#f4f4f6;--canvas:#f4f4f6;--edge:#f4f4f6;--band:#f4f4f6;--field:#ececef;--field-hover:#e3e3e7;--chip:#eeeef1;--line:#e6e6ea;--line-strong:#dadade;--row-hover:#fafafb;--knob:#fff;--track:#d9d9de;--ink:#161618;--ink-2:#55555b;--ink-3:#6a6a70;--acc:#2b7de9;--sel:#e6f0fe;--card:#fff;--card-h:#fbfbfc;--tx:#161618;--tx2:#6a6a70;--panel:#fff;--chev:#a3a3aa;--w:0,0,0;--selbg:rgba(0,0,0,.06);
   --gfill:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.42) 100%);--gact:rgba(0,0,0,.06);--gedge:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 4px 5px -3px #fff,inset 0 -4px 5px -3px #fff,0 1px 2px rgba(0,0,0,.05)}
-:root[data-look="light"]:root:root:root .pm{color-scheme:dark;--bg:#121214;--canvas:#121214;--field:#222225;--field-hover:#2c2c30;--chip:#2c2c30;--line:#242427;--line-strong:#2a2a2a;--band:#121214;--row-hover:#1a1a1c;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.1);--card-h:rgba(255,255,255,.13);--gfill:rgba(255,255,255,.1);--ink:#ececec;--ink-2:#b4b4b4;--ink-3:#8f8f8f;--acc:#4da3ff;--tx:#f2f2f4;--tx2:#9d9da3;--panel:#1c1c1e;--chev:#66666c;--w:255,255,255;--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#121214;--selbg:rgba(0,0,0,.42)}
+:root[data-look="light"]:root:root:root :is(.pm,.dk){color-scheme:dark;--bg:#121214;--canvas:#121214;--field:#222225;--field-hover:#2c2c30;--chip:#2c2c30;--line:#242427;--line-strong:#2a2a2a;--band:#121214;--row-hover:#1a1a1c;--knob:#2a2a2a;--track:#2e2e2e;--card:rgba(255,255,255,.1);--card-h:rgba(255,255,255,.13);--gfill:rgba(255,255,255,.1);--ink:#ececec;--ink-2:#b4b4b4;--ink-3:#8f8f8f;--acc:#4da3ff;--tx:#f2f2f4;--tx2:#9d9da3;--panel:#1c1c1e;--chev:#66666c;--w:255,255,255;--gfill:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.1) 100%);--gedge:inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 5px 5px -5px rgba(255,255,255,.34),inset 0 -5px 5px -5px rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);--gact:rgba(255,255,255,.13);--edge:#121214;--selbg:rgba(0,0,0,.42)}
 /* one glass for every control: white fill, blur picks up what is behind it, bright top and bottom edge. Buttons on a solid card skip the blur, which has nothing to pick up there. */
 :root[data-look="light"]:root:root :is(.top .mtog,.top .sbtn,.top .addb,.sec .sacts .addb,.sec .sacts .sbtn,.fab,.sthead .sbtn,.libtop .sbtn,.libtop .addb,.stbtns .addb,.upd,.donebtn,.undob,.findbox input,.r .c-fb .sbtn,.srow .sbtn,.srow .seg,.secpanel .tpstep .sbtn,.secpanel .tprec:not([aria-pressed="true"]),.lrow .lfb .sbtn){background:var(--gfill);box-shadow:var(--gedge)}
 :root[data-look="light"]:root:root :is(.top .mtog,.top .sbtn,.top .addb,.sec .sacts .addb,.sec .sacts .sbtn,.fab,.sthead .sbtn,.libtop .sbtn,.libtop .addb,.stbtns .addb,.upd,.donebtn,.undob,.findbox input){-webkit-backdrop-filter:blur(4px) saturate(1.7);backdrop-filter:blur(4px) saturate(1.7)}
@@ -887,9 +894,10 @@ html:has(body.playing){overflow:hidden}
 :root[data-look="light"]:root:root :is(.sbtn,.addb):is(:hover,:active,:focus){filter:none}
 :root[data-look="light"] :is(.top .mtog svg,.top .sbtn svg,.fab svg){filter:none}
 :root[data-look="light"] :is(.sbtn,.addb)[aria-pressed="true"]{color:var(--ink)}
+:root[data-look="light"] #why:not(.dk)>div{background:var(--bg)} /* glass needs something other than white behind it */
 :root[data-look="light"]:root .pic .play{background:rgba(255,255,255,.74);color:#161618;box-shadow:var(--gedge)}
 :root[data-look="light"] .r .pill{background:rgba(0,0,0,.06);color:var(--ink-2)}
-:root[data-look="light"] :is(.scard,.r:not(.th),.lrow,.secpanel){--gfill:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.42) 100%);--gedge:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 4px 5px -3px #fff,inset 0 -4px 5px -3px #fff,0 1px 2px rgba(0,0,0,.05)}
+:root[data-look="light"] :is(.scard,.r:not(.th),.lrow,.secpanel,#why:not(.dk)>div){--gfill:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.42) 100%);--gedge:inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 4px 5px -3px #fff,inset 0 -4px 5px -3px #fff,0 1px 2px rgba(0,0,0,.05)}
 :root[data-look="light"] .player{background:rgba(255,255,255,.72)}
 :root[data-look="light"] .totpanel{box-shadow:0 12px 32px rgba(0,0,0,.14)}
 :root[data-look="light"] .popscrim.on,:root[data-look="light"] .popscrim{background:rgba(0,0,0,.3)}
@@ -984,6 +992,7 @@ html:has(body.playing){overflow:hidden}
 <div class="pop" id="pop" role="dialog" aria-label="Settings"></div>
 <div class="pop" id="lib" role="dialog" aria-label="Exercises"></div>
 <div class="pop" id="wk" role="dialog" aria-label="Workout"></div>
+<div class="pmask" id="why" role="dialog" aria-modal="true" aria-labelledby="whyT" hidden><div tabindex="-1"><b id="whyT">What’s wrong?</b><p></p><button type="button" class="no" data-why="shy">Uncomfortable</button><button type="button" class="no" data-why="hurt">It hurts</button><button type="button" class="no" data-why="no">Don’t like it</button><button type="button" class="no" data-why="">Skip</button></div></div>
 <div class="pop" id="menu" role="dialog" aria-label="Workout type"></div>
 <script>
 (function(){
@@ -1619,7 +1628,7 @@ html:has(body.playing){overflow:hidden}
   function libMode(){ var m = DAYS[state.day].mode; return m === 'neck' ? 'yoga' : m; }
 
   var KEY = 'gym-planner-v3';
-  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, lord:{}, alt:{}, zoom:100, view:'condensed', look:'dark', sec:[{},{},{},{},{}], planAt:Date.now(), used:[0,0,0,0,0], done:[], yv:2};
+  var state = {mode:'gym', day:0, last:{gym:0,yoga:2,neck:4}, mins:{gym:75,yoga:30,neck:10}, picks:[{},{},{},{},{}], eq:{}, fb:{}, why:{}, lord:{}, alt:{}, zoom:100, view:'condensed', look:'dark', sec:[{},{},{},{},{}], planAt:Date.now(), used:[0,0,0,0,0], done:[], yv:2};
   var LOCALFRESH = true;
   /* A plan (exercises, swaps and times) stays until it is completed. The day after that, this clears it so a new one is drawn.
      state.used[d] is the completion that was last followed by a new plan. */
@@ -1637,7 +1646,7 @@ html:has(body.playing){overflow:hidden}
   try{
     var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(sv && sv.picks && sv.picks.length >= 2){
-      state.eq = sv.eq || {}; state.fb = sv.fb || {}; state.lord = (sv.lord && typeof sv.lord === 'object') ? sv.lord : {};
+      state.eq = sv.eq || {}; state.fb = sv.fb || {}; state.why = (sv.why && typeof sv.why === 'object') ? sv.why : {}; state.lord = (sv.lord && typeof sv.lord === 'object') ? sv.lord : {};
       for(var qi = 0; qi < DAYS.length; qi++){
         state.picks[qi] = (sv.picks[qi] && typeof sv.picks[qi] === 'object') ? sv.picks[qi] : {};
         state.sec[qi] = (sv.sec && sv.sec[qi] && typeof sv.sec[qi] === 'object') ? sv.sec[qi] : {};
@@ -1674,7 +1683,7 @@ html:has(body.playing){overflow:hidden}
   applyView();
   function planSnap(){ return JSON.stringify([state.picks, state.sec, state.mins, state.alt]); }
   var PS = planSnap();
-  function save(){
+  function save(){ tidyWhy();
     var ps = planSnap(); if(ps !== PS){ PS = ps; state.planAt = Date.now(); }
     try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} cloudSoon();
   }
@@ -1685,6 +1694,37 @@ html:has(body.playing){overflow:hidden}
   function matOn(){ return isY(DAYS[state.day].mode) ? state.eq.matY !== false : state.eq.mat !== false; }
   function ok(ex){ return ex.eq.every(function(k){ return k === 'mat' ? matOn() : eqOn(k); }); }
   function disliked(ex){ return state.fb[ex.n] === -1; }
+  /* What a dislike says about other moves. state.why[name]: shy (uncomfortable), hurt, or no (just not liked).
+     shy lowers moves that put you on display in the same way, hurt and no lower the same kind of movement, a like raises it. Every answer adds up. */
+  var WHYS = {shy:'Uncomfortable', hurt:'It hurts', no:'Don’t like it'};
+  var SHOWN = {
+    hips:/hip thrust|glute bridge|hip lift|pull-through|hip raise|hip extension|kickback|pelvic tilt|hamstring curl|side leg raise|good morning|back extension/i,
+    fours:/cat-c|kneeling arm drill|child’s pose|thread the needle|glute kickback/i,
+    floor:/superman|dead bug|scissor kick|reverse crunch|heel touch|open book|floor press|lying chin tuck|sphinx/i,
+    walk:/walk/i,
+    hang:/pull-up|hanging|dead hang|inverted row/i
+  };
+  var KINDS = /squat|lunge|step-up|deadlift|leg press|press|row|fly|push-up|pulldown|pull-up|shrug|rotation|raise|curl|crunch|plank|bridge|thrust|kickback|walk|chop|side bend|stretch|run|bike/ig;
+  function tidyWhy(){ Object.keys(state.why).forEach(function(n){ if(state.fb[n] !== -1 || !WHYS[state.why[n]]) delete state.why[n]; }); }
+  function shownAs(n){ return Object.keys(SHOWN).filter(function(k){ return SHOWN[k].test(n); }); }
+  function kindOf(n){ return (n.toLowerCase().replace(/flyes/, 'fly').match(KINDS) || []); }
+  function shares(a, b){ return a.some(function(x){ return b.indexOf(x) >= 0; }); }
+  /* one table per draw: how much each answer so far raises or lowers a move */
+  function taste(gym){
+    var say = Object.keys(state.fb).filter(function(n){ return state.fb[n] === 1 || state.why[n]; }).map(function(n){ return {n:n, up:state.fb[n] === 1, why:state.why[n], s:shownAs(n), k:kindOf(n)}; });
+    /* hip moves start low until one is liked */
+    var hips = gym && !say.some(function(x){ return x.up && x.s.indexOf('hips') >= 0; });
+    return function(n){
+      var s = shownAs(n), k = kindOf(n), m = hips && s.indexOf('hips') >= 0 ? .2 : 1;
+      say.forEach(function(x){
+        if(x.n === n) return;
+        if(x.up){ if(shares(k, x.k)) m *= 1.25; if(gym && shares(s, x.s)) m *= 2; }
+        else if(x.why === 'shy'){ if(gym && shares(s, x.s)) m *= .2; else if(!x.s.length && shares(k, x.k)) m *= .6; }
+        else if(shares(k, x.k)) m *= x.why === 'hurt' ? .35 : .7;
+      });
+      return Math.min(3, Math.max(.01, m));
+    };
+  }
   /* Resolve each slot in order. Keep the stored pick when it is usable and not disliked, otherwise take the best option: available, unused and not disliked first. */
   function otherNames(d){
     var out = {}, mode = DAYS[d].mode;
@@ -1697,8 +1737,8 @@ html:has(body.playing){overflow:hidden}
     });
     return out;
   }
-  function wpick(lib, from){
-    var w = from.map(function(i){ var e = lib[i], q = e.eq || [], b = 3; if(q.some(function(k){ return MACHK[k]; })) b = 1; else if(q.some(function(k){ return k === 'cable' || k === 'trx' || k === 'bar'; })) b = 5; if(e.cool && q.indexOf('mat') >= 0 && matOn()) b = Math.max(b, 4); return b * (state.fb[e.n] === 1 ? 3 : 1); });
+  function wpick(lib, from, d){
+    var like = taste(!isY(DAYS[d].mode)), w = from.map(function(i){ var e = lib[i], q = e.eq || [], b = 3; if(q.some(function(k){ return MACHK[k]; })) b = 1; else if(q.some(function(k){ return k === 'cable' || k === 'trx' || k === 'bar'; })) b = 5; if(e.cool && q.indexOf('mat') >= 0 && matOn()) b = Math.max(b, 4); return b * (state.fb[e.n] === 1 ? 3 : 1) * like(e.n); });
     var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, k = 0;
     while(k < from.length - 1 && r >= w[k]){ r -= w[k]; k++; }
     return from[k];
@@ -1727,7 +1767,7 @@ html:has(body.playing){overflow:hidden}
           if(tier === 2 && used[e.n]) continue;
           cand.push(i);
         }
-        if(cand.length){ pick = wpick(lib, cand); state.picks[d][s.id] = pick; }
+        if(cand.length){ pick = wpick(lib, cand, d); state.picks[d][s.id] = pick; }
       }
       out[s.id] = pick;
       if(pick >= 0) used[lib[pick].n] = true;
@@ -1836,7 +1876,7 @@ html:has(body.playing){overflow:hidden}
     });
     var from = t0.length ? t0 : t1.length ? t1 : t2.length ? t2 : t3;
     if(!from.length) return;
-    state.picks[d][s.id] = wpick(lib, from);
+    state.picks[d][s.id] = wpick(lib, from, d);
   }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -2160,7 +2200,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.39';
+  var APP_VERSION = '1.1.40';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2200,7 +2240,7 @@ html:has(body.playing){overflow:hidden}
     [[1, 'Liked'], [-1, 'Disliked']].forEach(function(grp){
       var list = fbList(grp[0]);
       h += groupHtml(grp[1] + ' ' + list.length, list.length ? list.map(function(n, i){
-        return '<div class="srow"><span class="sl">' + esc(n) + '</span><button class="sbtn" type="button" data-fbclear="' + grp[0] + ':' + i + '" aria-label="Remove feedback for ' + esc(n) + '">' + XICON + '</button></div>';
+        return '<div class="srow"><span class="sl">' + esc(n) + '</span>' + (state.why[n] ? '<span class="sv">' + WHYS[state.why[n]] + '</span>' : '') + '<button class="sbtn" type="button" data-fbclear="' + grp[0] + ':' + i + '" aria-label="Remove feedback for ' + esc(n) + '">' + XICON + '</button></div>';
       }).join('') : '<div class="srow"><span class="sv">None</span></div>');
     });
     return h + '<div class="stbtns">' + (CLOUD.ref ? '' : '<button class="addb wf" type="button" data-fbsync="1">Reload saved feedback</button>') + '<button class="addb wf" type="button" data-fbcopy="1">Copy feedback</button></div><div class="lbot"></div></div>';
@@ -2469,7 +2509,7 @@ html:has(body.playing){overflow:hidden}
   function cardClick(e){
     var pc = e.target.closest('.pic'); if(pc){ if(!e.target.closest('.play')) openZoom(pc); return true; }
     var b = e.target.closest('[data-fbn]');
-    if(b){ var n = b.getAttribute('data-fbn'), w = +b.getAttribute('data-fbw'); var undo = state.fb[n] === w; if(undo) delete state.fb[n]; else state.fb[n] = w; save(); syncFb(); joinFb(b.parentNode, w > 0 ? 0 : 1, !undo, render); return true; }
+    if(b){ var n = b.getAttribute('data-fbn'), w = +b.getAttribute('data-fbw'); var undo = state.fb[n] === w; if(undo) delete state.fb[n]; else state.fb[n] = w; save(); syncFb(); joinFb(b.parentNode, w > 0 ? 0 : 1, !undo, function(){ if(state.fb[n] === -1 && !undo) askWhy(n, render); else render(); }); return true; }
     var card = e.target.closest('[data-open]'); if(card && !e.target.closest('button,a,input,.c-more')){ toggleCard(card); return true; }
     return false;
   }
@@ -2569,7 +2609,7 @@ html:has(body.playing){overflow:hidden}
     if(sy){ sy.textContent = 'Loading'; cloudLoad(0); setTimeout(function(){ if(pop.classList.contains('on')) renderPop(); }, 1800); return; }
     var cp = e.target.closest('[data-fbcopy]');
     if(cp){
-      var text = 'Liked: ' + (fbList(1).join(', ') || 'none') + '\nDisliked: ' + (fbList(-1).join(', ') || 'none');
+      var text = 'Liked: ' + (fbList(1).join(', ') || 'none') + '\nDisliked: ' + (fbList(-1).map(function(n){ return n + (state.why[n] ? ' (' + WHYS[state.why[n]].toLowerCase() + ')' : ''); }).join(', ') || 'none');
       var done = function(msg){ cp.textContent = msg; setTimeout(function(){ cp.textContent = 'Copy feedback'; }, 1500); };
       try{ navigator.clipboard.writeText(text).then(function(){ done('Copied'); }, function(){ done('Copy not allowed'); }); }
       catch(err){ done('Copy not allowed'); }
@@ -2795,8 +2835,10 @@ html:has(body.playing){overflow:hidden}
       if(off) delete state.fb[x.name]; else state.fb[x.name] = w;
       var nav = Z.nav, rbox = fb.parentNode;
       save(); syncFb(); markFb(rbox, state.fb[x.name]);
-      joinFb(rbox, w > 0 ? 0 : 1, !off, function(){
-        var swap = w < 0 && !off && sl && state.fb[x.name] === -1;
+      var asked = false;
+      joinFb(rbox, w > 0 ? 0 : 1, !off, function next(){
+        var bad = w < 0 && !off && state.fb[x.name] === -1, swap = bad && sl;
+        if(bad && !asked){ asked = true; askWhy(x.name, next, true); return; }
         if(swap) reroll(x.d, sl);
         render(); if(!swap || Z.nav !== nav) return;
         /* a disliked move is swapped in the workout, so show the one that took its place */
@@ -3079,11 +3121,17 @@ html:has(body.playing){overflow:hidden}
     if(fb){
       var w = +fb.getAttribute('data-pmfb'), off = state.fb[st.name] === w, sl = st.info.slot ? slotById(st.info.d, st.info.slot) : null;
       if(off) delete state.fb[st.name]; else state.fb[st.name] = w;
-      if(w < 0 && !off && sl) reroll(st.info.d, sl);
-      render();
+      if(w > 0 || off) render(); else save();
       [el('pmFb'), el('pmRate')].forEach(function(box, n){
         markFb(box, state.fb[st.name]);
-        joinFb(box, w > 0 ? 0 : 1, !off, n ? null : function(){ if(w < 0 && !off && G.on && G.q[G.i] === st && state.fb[st.name] === -1) step(1); });
+        joinFb(box, w > 0 ? 0 : 1, !off, n ? null : function(){
+          if(w > 0 || off || !G.on || G.q[G.i] !== st || state.fb[st.name] !== -1) return;
+          var was = G.paused; if(!was) setPaused(true);
+          askWhy(st.name, function(){
+            if(sl) reroll(st.info.d, sl); render(); if(!G.on) return;
+            if(!was) setPaused(false); if(G.q[G.i] === st) step(1);
+          }, true);
+        });
       });
       return;
     }
@@ -3218,8 +3266,8 @@ html:has(body.playing){overflow:hidden}
       save(); markFb(fbox, state.fb[ex.n]);
       /* the thumbs move first, then the card is redrawn (or swapped, after a dislike) */
       joinFb(fbox, lk ? 0 : 1, !undo, function(){
-        if(dl && state.fb[ex.n] === -1) reroll(d, sl);
-        render(); if(pop.classList.contains('on')) renderPop();
+        var go = function(){ if(dl && state.fb[ex.n] === -1) reroll(d, sl); render(); if(pop.classList.contains('on')) renderPop(); };
+        if(dl && state.fb[ex.n] === -1) askWhy(ex.n, go); else go();
       });
       return;
     }
@@ -3238,6 +3286,23 @@ html:has(body.playing){overflow:hidden}
     var card = e.target.closest('[data-open]');
     if(card && !e.target.closest('button,a,input,.c-more')) toggleCard(card);
   });
+  var whyEl = document.getElementById('why'), WHY = null;
+  /* asks what was wrong with a disliked move. then() runs after the answer, or after skipping */
+  function askWhy(n, then, dark){
+    WHY = {n:n, then:then, from:document.activeElement}; whyEl.querySelector('p').textContent = n; whyEl.classList.toggle('dk', !!dark); whyEl.hidden = false;
+    whyEl.firstChild.focus({preventScroll:true});
+  }
+  function tellWhy(v){
+    if(!WHY) return; var w = WHY; WHY = null; whyEl.hidden = true;
+    if(WHYS[v] && state.fb[w.n] === -1){ state.why[w.n] = v; save(); }
+    if(w.from && w.from.isConnected) w.from.focus({preventScroll:true}); w.then();
+  }
+  whyEl.addEventListener('click', function(e){ var b = e.target.closest('[data-why]'); if(b) tellWhy(b.getAttribute('data-why')); else if(e.target === whyEl) tellWhy(''); });
+  window.addEventListener('keydown', function(e){
+    if(!WHY) return; e.stopPropagation();
+    if(e.key === 'Escape'){ e.preventDefault(); tellWhy(''); }
+    if(e.key === 'Tab'){ var l = [].slice.call(whyEl.querySelectorAll('button')), i = l.indexOf(document.activeElement); e.preventDefault(); l[i < 0 ? (e.shiftKey ? l.length - 1 : 0) : (i + (e.shiftKey ? l.length - 1 : 1)) % l.length].focus(); }
+  }, true);
   function markFb(box, v){ [1, -1].forEach(function(w, i){ if(box.children[i]) box.children[i].setAttribute('aria-pressed', String(v === w)); }); }
   /* Like and dislike slide together into the chosen one, and apart again when it is undone. k: 0 like, 1 dislike. on: together. done runs after the movement. */
   function joinFb(box, k, on, done){
@@ -3313,7 +3378,7 @@ html:has(body.playing){overflow:hidden}
 
   /* Ratings, equipment and filter order are also kept in a private per-person doc, so they survive cleared browser storage and follow you across devices. */
   var CLOUD = {ref:null, last:'', busy:false, dirty:false, t:0};
-  function cloudBody(){ return {fb:state.fb, eq:state.eq, lord:state.lord, plan:{at:state.planAt, picks:state.picks, sec:state.sec, mins:state.mins, alt:state.alt, used:state.used}, done:state.done}; }
+  function cloudBody(){ return {fb:state.fb, why:state.why, eq:state.eq, lord:state.lord, plan:{at:state.planAt, picks:state.picks, sec:state.sec, mins:state.mins, alt:state.alt, used:state.used}, done:state.done}; }
   function cloudSoon(){
     if(!CLOUD.ref) return;
     clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudPush, 700);
@@ -3345,7 +3410,7 @@ html:has(body.playing){overflow:hidden}
         var fb = Object.assign({}, rem.fb || {}, state.fb);
         Object.keys(was).forEach(function(k){ if(!(k in state.fb)) delete fb[k]; });
         var changed = JSON.stringify(fb) !== JSON.stringify(state.fb);
-        state.fb = fb;
+        state.fb = fb; if(rem.why && typeof rem.why === 'object') state.why = Object.assign({}, rem.why, state.why); tidyWhy();
         if(rem.eq && !Object.keys(state.eq).length && Object.keys(rem.eq).length){ state.eq = rem.eq; changed = true; }
         if(rem.lord && !Object.keys(state.lord).length && Object.keys(rem.lord).length){ state.lord = rem.lord; changed = true; }
         var rp = rem.plan;
