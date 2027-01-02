@@ -190,9 +190,7 @@ a{color:inherit}
 .lh2{display:flex;align-items:center;gap:14px;padding:22px 0 10px}
 .gi{width:34px;height:34px;border-radius:9px;background:var(--field);display:grid;place-items:center;flex:none;color:var(--ink)}
 .libacts{display:flex;gap:8px}
-.chip.star{width:40px;padding:0;justify-content:center}
-.chip.star[aria-pressed="true"]{background:#1d6b34;color:#fff}
-.chip.star[aria-pressed="true"] svg{fill:currentColor}
+.chip.find{width:40px;padding:0;justify-content:center}
 .chip.pen{width:40px;padding:0;justify-content:center}
 .ord{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ord .gi{width:34px;height:34px}
@@ -786,9 +784,7 @@ html:has(body.playing){overflow:hidden}
 /* filters on the Exercises page: no live blur (it stuttered while scrolling), and the highlight fades from one to the next */
 #lib .libhead .chip{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),rgba(24,24,26,.88);box-shadow:var(--gedge);color:var(--ink);transition:color .26s ease}
 #lib .libhead .chip::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--ink);opacity:0;transition:opacity .26s ease;pointer-events:none}
-#lib .libhead .chip.star::before{background:#1d6b34}
 #lib .libhead .chip[aria-pressed="true"]{color:var(--bg)}
-#lib .libhead .chip.star[aria-pressed="true"]{color:#fff}
 #lib .libhead .chip[aria-pressed="true"]::before{opacity:1}
 @media (hover:hover){#lib .libhead .chip:not([aria-pressed="true"]):hover{background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)),rgba(24,24,26,.88)}}
 /* enlarged photo: play mode's screen without the parts that belong to playing */
@@ -861,21 +857,27 @@ html:has(body.playing){overflow:hidden}
 .pager .scroll::after,.stbody::after,:is(#lib,#wk)::after{content:"";position:absolute;left:0;top:0;width:1px;height:calc(100% + 1px);visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.popscrim,.popscrim.on{transition:none}}
 /* search on the Exercises page */
-.libtop .finder{grid-column:3;justify-self:end}
-.libtop .finder svg{margin-left:0}
-.libtop .finder svg+svg,.finding .libtop .finder svg:first-child{display:none}
-.finding .libtop .finder svg+svg{display:block}
 .nope{display:none!important}
-.findbox{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + (var(--bar) - var(--nav)) / 2);left:calc(max(16px,env(safe-area-inset-left,0px)) + var(--nav) + 8px);right:calc(max(16px,env(safe-area-inset-right,0px)) + var(--nav) + 8px);max-width:640px;margin:0 auto;visibility:hidden;opacity:0;transform:translateX(24px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
-.finding .findbox{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .3s var(--ease),visibility 0s}
-.findbox input{display:block;width:100%;height:var(--nav);box-sizing:border-box;margin:0;padding:0 18px;border:0;border-radius:999px;outline:none;-webkit-appearance:none;appearance:none;font:400 17px var(--ui);color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62);box-shadow:var(--gedge)}
+/* search lives in the filter row: its round button grows into the field */
+.libhead>.libin{position:relative}
+.findbox{position:absolute;z-index:1;left:0;top:6px;width:40px;height:40px;color:var(--ink);visibility:hidden;opacity:0;pointer-events:none;transition:width .42s var(--ease),opacity .2s ease .16s,visibility 0s linear .42s}
+.finding .findbox{width:100%;visibility:visible;opacity:1;pointer-events:auto;transition:width .42s var(--ease),opacity .12s ease,visibility 0s}
+.findbox>svg{position:absolute;z-index:1;left:11px;top:11px;pointer-events:none}
+.findbox input{display:block;width:100%;height:40px;box-sizing:border-box;margin:0;padding:0 44px 0 40px;border:0;border-radius:999px;outline:none;-webkit-appearance:none;appearance:none;font:400 16px var(--ui);color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)),rgba(20,20,22,.1);-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(.62);backdrop-filter:blur(10px) saturate(190%) brightness(.62);box-shadow:var(--gedge)}
+.fx{position:absolute;right:0;top:0;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-3);cursor:pointer}
+.fx svg{width:18px;height:18px}
 .findbox input::placeholder{color:var(--ink-3)}
 .findbox input::-webkit-search-cancel-button{display:none}
-#lib .sctitle{transition:opacity .2s}
-#lib.finding .sctitle{opacity:0}
-.finding .chips{display:none}
+.libhead .chips{transition:opacity .2s ease,visibility 0s}
+.finding .libhead .chips{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s ease,visibility 0s linear .14s}
+/* into the list: the back button fades and the filters glide up into its row */
+#lib .libhead{--lift:calc(var(--bar) / 2 + 26px)}
+#lib .libhead>.libin{transition:transform var(--dur) var(--ease)}
+#lib .libtop .sbtn{transition:opacity .28s ease,scale var(--dur) var(--ease),visibility 0s}
+#lib.tuck .libhead>.libin{transform:translateY(calc(-1 * var(--lift)))}
+#lib.tuck .libtop .sbtn{opacity:0;scale:.8;visibility:hidden;pointer-events:none;transition:opacity .2s ease,scale var(--dur) var(--ease),visibility 0s linear .2s}
 .nohit{margin:28px 0;text-align:center;font-size:15px;color:var(--ink-3)}
-@media (prefers-reduced-motion:reduce){.findbox,.finding .findbox{transition:none}}
+@media (prefers-reduced-motion:reduce){.findbox,.finding .findbox,.libhead .chips,#lib .libhead>.libin,#lib .libtop .sbtn{transition:none!important}}
 .appver .upd{display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:0 18px;height:40px;border-radius:999px;background:var(--gfill);box-shadow:var(--gedge);font-size:15px}
 .appver .clipby{margin-top:16px}
 /* light look. Photos and play mode keep the dark look, so the picture stays the brightest thing on screen. */
@@ -2200,7 +2202,7 @@ html:has(body.playing){overflow:hidden}
   var BACK = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   /* Shown at the bottom of Settings. Raise the last number with EVERY change to this page, however small, and mention it in the reply. */
-  var APP_VERSION = '1.1.40';
+  var APP_VERSION = '1.1.41';
   var EASE = 'cubic-bezier(0.32,0.72,0,1)', DUR = 450; /* same as --ease and --dur */
   function popHtml(){
     return '<div class="sthead"><button class="sbtn" type="button" data-pclose="1" aria-label="Close">' + XICON + '</button></div><div class="stbody"><h2 class="sctitle">Settings</h2><div class="stcol">' + popInner() + '<p class="appver">Version ' + APP_VERSION + '<button class="addb wf upd" type="button" data-upd="1">Check for update</button>' + (Object.keys(CLIPS).length ? CLIPBY.replace('Exercise video by', 'Some videos by') : '') + '</p></div></div>';
@@ -2308,7 +2310,7 @@ html:has(body.playing){overflow:hidden}
     var onG = g.filter(function(x){ return x.avail; }), offG = g.filter(function(x){ return !x.avail; });
     return onG.concat(offG, late);
   }
-  var LIBREC = false, STAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8 6.7 19.6l1.1-5.8L3.5 9.7l5.9-.8z"/></svg>';
+
   var LIBEDIT = false, PENCIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
   var UPI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', DNI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var GRIP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
@@ -2324,7 +2326,7 @@ html:has(body.playing){overflow:hidden}
     if(ox && document.getElementById('chips')) document.getElementById('chips').scrollLeft = ox;
     libEl.style.setProperty('--lhh', (libEl.querySelector('.libhead').offsetHeight + 4) + 'px');
     fitRows(libEl); watch(libEl); findNow();
-    libEl.scrollTop = keep ? t : 0; if(keep) libSpy();
+    libEl.scrollTop = keep ? t : 0; TUCK.y = libEl.scrollTop; if(!keep) tuck(false); if(keep) libSpy();
   }
   function libMove(k, d){
     var mode = libMode(), ks = libGroups(mode).map(function(x){ return x.k; }), i = ks.indexOf(k), j = i + d;
@@ -2371,13 +2373,13 @@ html:has(body.playing){overflow:hidden}
     return h + '<div class="lbot"></div></div>';
   }
   /* Search on the Exercises page: by name, body part or equipment. "video" finds every exercise that has a looping video. */
-  var LIBKEY = [], LIBFIND = false, LIBQ = '';
+  var LIBKEY = [], LIBFIND = false, LIBQ = '', GLASS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>';
   function plainText(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function findNow(){
     var box = document.getElementById('libFind'); if(!box || LIBPAGE || LIBEDIT) return;
     var ws = LIBFIND ? plainText(LIBQ).split(' ').filter(Boolean) : [], any = 0;
     libEl.classList.toggle('finding', LIBFIND); box.tabIndex = LIBFIND ? 0 : -1; if(box.value !== LIBQ) box.value = LIBQ;
-    var fb = libEl.querySelector('.finder'); fb.setAttribute('aria-label', LIBFIND ? 'Close search' : 'Search'); fb.title = LIBFIND ? 'Close search' : 'Search';
+    libEl.querySelector('.fx').tabIndex = box.tabIndex;
     [].forEach.call(libEl.querySelectorAll('.r[data-open]'), function(r, i){
       var key = LIBKEY[i] || '', hit = ws.every(function(w){ return key.indexOf(w) >= 0 || (w.length > 3 && /s$/.test(w) && key.indexOf(w.slice(0, -1)) >= 0); });
       r.classList.toggle('nope', !hit); if(hit) any++;
@@ -2386,8 +2388,7 @@ html:has(body.playing){overflow:hidden}
     document.getElementById('libNone').hidden = any > 0;
   }
   function findOpen(on){
-    if(on && LIBREC){ LIBREC = false; renderLib(false); }
-    LIBFIND = on; LIBQ = ''; findNow(); libEl.scrollTop = 0;
+    LIBFIND = on; LIBQ = ''; tuck(false); findNow(); libEl.scrollTop = 0;
     var box = document.getElementById('libFind'); if(on) box.focus({preventScroll:true}); else { box.blur(); SPY = ''; libSpy(); }
   }
   libEl.addEventListener('input', function(e){ if(e.target.id === 'libFind'){ LIBQ = e.target.value; findNow(); libEl.scrollTop = 0; } });
@@ -2398,7 +2399,7 @@ html:has(body.playing){overflow:hidden}
     if(LIBEDIT) return libEditHtml(mode);
     var groups = libGroups(mode), body = '', chips = '';
     LIBX = []; LIBKEY = [];
-    if(LIBREC) groups = groups.map(function(gr){ return {k:gr.k,label:gr.label,avail:gr.avail,list:gr.list.filter(isRec)}; }).filter(function(gr){ return gr.list.length; });
+
     groups.forEach(function(gr){
       gr.list.sort(function(a, b){ return a.n.localeCompare(b.n); });
       var th = '<span class="gi">' + libIcon(gr.k, 18) + '</span>';
@@ -2412,9 +2413,9 @@ html:has(body.playing){overflow:hidden}
     });
     chips += '<button class="chip pen" type="button" data-ledit="1" aria-label="Reorder filters" title="Reorder filters">' + PENCIL + '</button>';
     return '<h2 class="sctitle">' + 'Exercises</h2><div class="libhead"><div class="libtop"><button class="sbtn" type="button" data-lclose="1" aria-label="Back to settings">' + BACK + '</button>' +
-      '<button class="sbtn finder" type="button" data-lfind="1" aria-label="Search" title="Search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>' + XICON + '</button></div>' +
-      '<div class="findbox"><input id="libFind" type="search" placeholder="Search" aria-label="Search exercises" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" tabindex="-1"></div>' +
-      '<div class="libin"><nav class="chips" id="chips" aria-label="Filter"><button class="chip star" type="button" data-lrec="1" aria-pressed="' + LIBREC + '" aria-label="Recommended only" title="Recommended only">' + STAR + '</button><button class="chip" type="button" data-lk="all" aria-pressed="true">All</button>' + chips + '</nav></div></div>' +
+      '</div>' +
+      '<div class="libin"><nav class="chips" id="chips" aria-label="Filter"><button class="chip find" type="button" data-lfind="1" aria-label="Search" title="Search">' + GLASS + '</button><button class="chip" type="button" data-lk="all" aria-pressed="true">All</button>' + chips + '</nav>' +
+      '<div class="findbox">' + GLASS + '<input id="libFind" type="search" placeholder="Search" aria-label="Search exercises" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" tabindex="-1"><button class="fx" type="button" data-lfind="1" aria-label="Close search" title="Close search" tabindex="-1">' + XICON + '</button></div></div></div>' +
       '<div class="libin">' + body + '<p class="nohit" id="libNone" hidden>No exercises found</p><div class="lbot"></div></div>';
   }
   var COVERT = 0;
@@ -2446,9 +2447,23 @@ html:has(body.playing){overflow:hidden}
     chips.querySelectorAll('.chip[data-lk]').forEach(function(c){ var on = c.getAttribute('data-lk') === k; if((c.getAttribute('aria-pressed') === 'true') !== on) c.setAttribute('aria-pressed', String(on)); if(on) act = c; });
     if(act) rowTo(chips, act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2);
   }
+  /* Scrolling into the list tucks the back button away and the filters take its place. Scrolling the other way, or arriving at the top, brings it back. */
+  var TUCK = {y:0, up:0};
+  function tuck(on){ libEl.classList.toggle('tuck', on); TUCK.up = 0; }
+  function headLine(){ /* where the list starts to show below the header, tucked or not */
+    var head = libEl.querySelector('.libhead'), top = head.querySelector('.libtop'), t = head.getBoundingClientRect(); if(!libEl.classList.contains('tuck')) return t.bottom;
+    return t.bottom - ((top.offsetHeight - parseFloat(getComputedStyle(top).paddingTop)) / 2 + 26) * t.height / head.offsetHeight;
+  }
+  function tuckSee(){
+    var y = libEl.scrollTop, d = y - TUCK.y, end = libEl.scrollHeight - libEl.clientHeight; TUCK.y = y;
+    if(LIBPAGE || LIBEDIT || y < 24){ tuck(false); return; }
+    if(SPYLOCK || y > end - 2) return; /* the bounce at the end is not scrolling back */
+    if(d > 0){ TUCK.up = 0; if(y > 64) tuck(true); }
+    else if(d < 0){ TUCK.up -= d; if(TUCK.up > 14) tuck(false); }
+  }
   function libSpy(){
     var head = libEl.querySelector('.libhead'); if(!head || LIBPAGE || LIBEDIT || LIBFIND) return;
-    var line = head.getBoundingClientRect().bottom + 8, cur = 'all';
+    var line = headLine() + 8, cur = 'all';
     if(libEl.scrollTop >= 4) [].some.call(libEl.querySelectorAll('.lsec'), function(sec){ if(sec.getBoundingClientRect().top > line) return true; cur = sec.id.slice(3); return false; });
     markChip(cur);
   }
@@ -2499,6 +2514,7 @@ html:has(body.playing){overflow:hidden}
   var libTick = 0;
   libEl.addEventListener('scroll', function(e){
     if(e.target !== libEl) return;
+    tuckSee();
     /* after a tap on a filter that filter stays lit until the list has arrived */
     if(SPYLOCK){ clearTimeout(SPYIDLE); SPYIDLE = setTimeout(function(){ SPYLOCK = false; }, 160); return; }
     if(!libTick) libTick = requestAnimationFrame(function(){ libTick = 0; if(!SPYLOCK) libSpy(); });
@@ -2528,13 +2544,15 @@ html:has(body.playing){overflow:hidden}
     if(rs){ if(state.lord) delete state.lord[libMode()]; save(); renderLib(true); return; }
     var mv = e.target.closest('[data-lmv]');
     if(mv){ var pr = mv.getAttribute('data-lmv').split(':'); libMove(pr[0], +pr[1]); return; }
-    if(e.target.closest('[data-lrec]')){ LIBREC = !LIBREC; renderLib(false); libEl.scrollTop = 0; return; }
     var ck = e.target.closest('[data-lk]');
     if(ck){
       var k = ck.getAttribute('data-lk');
       SPYLOCK = true; clearTimeout(SPYIDLE); SPYIDLE = setTimeout(function(){ SPYLOCK = false; }, 400); markChip(k);
       if(k === 'all') libEl.scrollTo({top:0, behavior:'smooth'});
-      else { var sec = document.getElementById('ls-' + k); if(sec) libEl.scrollTo({top: libEl.scrollTop + sec.getBoundingClientRect().top - libEl.querySelector('.libhead').offsetHeight, behavior:'smooth'}); }
+      else {
+        var sec = document.getElementById('ls-' + k), at = function(){ return libEl.scrollTop + sec.getBoundingClientRect().top - headLine(); };
+        if(sec){ tuck(true); if(at() < 64) tuck(false); libEl.scrollTo({top:at(), behavior:'smooth'}); }
+      }
       return;
     }
   });
